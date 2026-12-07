@@ -62,56 +62,99 @@ export const MENU: MenuItem[] = [
   {
     label: "智能体解决方案",
     href: "/agents",
-    minWidth: 760,
+    minWidth: 900,
     cols: 3,
-    // 2026-10-13：菜单只放搜索与 AI 提问最多的 5 个方案（百度联想 + GEO 监测题排序）+ 4 个智能体；
-    // 其余方案在 /solutions 总览、页脚与方案间互链里承接，不删页。
-    // 2026-10-13：/agents 动画总览保留为菜单根与首项；/solutions 为按业务目标的全量列表。
+    // 2026-12-07：按身份重排（docs/SOLUTIONS-ARCHITECTURE-PLAN.md §四，管理者已确认）。
+    // 顶部名称与链接不变；中间三列：企业转型（给一把手）/ 物业公司 · 设施服务商 / 楼宇业主 · 园区运营方。
+    // 部门用 DropItem.links 下挂系统与方案；四个智能体群挪进物业公司身份页。
     groups: [
       {
         items: [
-          { label: "物业管理智能体矩阵（总览）", href: "/agents", small: "四个智能体群，从服务设计、运营管理、质量评估到服务优化" },
+          { label: "智能体解决方案（总览）", href: "/solutions", small: "按企业转型、物业公司、楼宇业主三种入口找" },
         ],
       },
       {
-        // 2026-10-27：加「按系统找」列（docs/PRODUCT-SYSTEMS.md）：用户先找「要买的系统」，再看「要达成的目标」。
-        heading: "按系统找",
+        heading: "企业转型",
         items: [
-          { label: "业主小程序与物业工单", href: "/products/fmclaw/connectors/owner" },
-          { label: "物业收费系统", href: "/products/fmclaw/connectors/billing" },
-          { label: "停车场管理系统", href: "/products/fmclaw/connectors/parking" },
-          { label: "门禁与访客管理", href: "/products/fmclaw/connectors/access" },
-          { label: "楼宇自控与设备能耗", href: "/products/fmclaw/connectors/building" },
-          { label: "安保巡更与消防巡查", href: "/products/fmclaw/connectors/patrol" },
-          { label: "品质巡查与飞行检查", href: "/products/fmclaw/connectors/quality" },
-          { label: "工时管理与考勤排班", href: "/products/fmclaw/connectors/workforce" },
-          { label: "合同与供应商结算", href: "/products/fmclaw/connectors/contracts" },
-          { label: "全部系统 →", href: "/products/fmclaw/connectors" },
+          { label: "降本增效与人员成本", href: "/solutions/cost", small: "编制、排班、考勤、算薪一条线" },
+          { label: "服务品质管理", href: "/solutions/quality", small: "定标准、管执行、评质量、做优化" },
+          { label: "管理流程自动化", href: "/products/fmclaw/workflow-engine", small: "跨部门流程交给工作流引擎" },
+          { label: "供应商与分包管理", href: "/solutions/subcontract", small: "按合同核量、对账、结算" },
+          { label: "先用一场 Demo Day 验证 →", href: "/workshop/demo-day" },
         ],
       },
       {
-        heading: "按业务目标",
+        heading: "物业公司 · 设施服务商",
         items: [
-          { label: "降本增效与人员成本", href: "/solutions/cost" },
-          { label: "服务品质管理", href: "/solutions/quality" },
-          { label: "设备巡检管理", href: "/solutions/inspection" },
-          { label: "报事报修与投诉", href: "/solutions/customer" },
-          { label: "集团智能问数", href: "/solutions/ask-data" },
-          { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
+          { label: "物业公司怎么用（总览）", href: "/solutions/property-companies" },
+          { label: "客服部", href: "/solutions/property-companies#customer", links: [
+            { label: "报事报修与投诉", href: "/solutions/customer" },
+            { label: "业主小程序与工单", href: "/products/fmclaw/connectors/owner" },
+          ] },
+          { label: "工程部", href: "/solutions/property-companies#engineering", links: [
+            { label: "设备巡检", href: "/solutions/inspection" },
+            { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
+          ] },
+          { label: "秩序维护部", href: "/solutions/property-companies#security", links: [
+            { label: "巡更", href: "/products/fmclaw/connectors/patrol" },
+            { label: "消防巡查", href: "/products/fmclaw/connectors/fire-patrol" },
+            { label: "门禁", href: "/products/fmclaw/connectors/access" },
+            { label: "停车", href: "/products/fmclaw/connectors/parking" },
+          ] },
+          { label: "环境部", href: "/solutions/property-companies#environment", links: [
+            { label: "服务感知", href: "/products/fmclaw/connectors/sensing" },
+            { label: "质量评估智能体群", href: "/solutions/assessment" },
+          ] },
+          { label: "品质部", href: "/solutions/property-companies#quality", links: [
+            { label: "品质巡查与飞行检查", href: "/products/fmclaw/connectors/quality" },
+          ] },
+          { label: "财务与经营部", href: "/solutions/property-companies#finance", links: [
+            { label: "收费", href: "/products/fmclaw/connectors/billing" },
+            { label: "合同结算", href: "/products/fmclaw/connectors/contracts" },
+            { label: "采购", href: "/solutions/procurement" },
+          ] },
+          { label: "人力行政", href: "/solutions/property-companies#hr", links: [
+            { label: "考勤排班", href: "/products/fmclaw/connectors/workforce" },
+            { label: "人员薪酬", href: "/solutions/payroll" },
+          ] },
+          { label: "信息化部", href: "/solutions/property-companies#it", links: [
+            { label: "数据治理", href: "/solutions/data-governance" },
+            { label: "智能问数", href: "/solutions/ask-data" },
+            { label: "报表大屏", href: "/products/fmclaw/connectors/reports" },
+          ] },
         ],
       },
       {
-        heading: "四个智能体群",
+        heading: "楼宇业主 · 园区运营方",
         items: [
-          { label: "服务设计智能体群", href: "/solutions/service-design", small: "服务标准 · 人员编制 · 项目预算" },
-          { label: "运营管理智能体群", href: "/solutions/operations", small: "现场感知 · 审批 · 调度派单" },
-          { label: "质量评估智能体群", href: "/solutions/assessment", small: "保洁质检 · 拍照抄表 · 隐患识别" },
-          { label: "服务优化智能体群", href: "/solutions/optimization", small: "报告 · 复盘 · 结算" },
+          { label: "楼宇业主怎么用（总览）", href: "/solutions/owners" },
+          { label: "信息化部", href: "/solutions/owners#it", links: [
+            { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
+            { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
+            { label: "数据治理", href: "/solutions/data-governance" },
+          ] },
+          { label: "物业 / 设施管理部（行政后勤）", href: "/solutions/owners#fm", links: [
+            { label: "物业服务监督与考核", href: "/solutions/property-service-oversight" },
+            { label: "服务感知", href: "/products/fmclaw/connectors/sensing" },
+            { label: "设备巡检", href: "/solutions/inspection" },
+          ] },
+          { label: "经营与资产管理部", href: "/solutions/owners#asset", links: [
+            { label: "停车", href: "/products/fmclaw/connectors/parking" },
+            { label: "能耗", href: "/products/fmclaw/connectors/building" },
+            { label: "智能问数", href: "/solutions/ask-data" },
+          ] },
+          { label: "采购与供应链部", href: "/solutions/owners#purchase", links: [
+            { label: "合同与供应商结算", href: "/products/fmclaw/connectors/contracts" },
+            { label: "供应商对账", href: "/solutions/vendor" },
+          ] },
+          { label: "只想把物业服务交出去？看 AI 物业服务 →", href: "/ai-service" },
         ],
       },
       {
         items: [
-          { label: "查看全部 15 个解决方案 →", href: "/solutions", small: "分包、采购、对账、薪酬、数据治理等" },
+          { label: "全部方案 →", href: "/solutions" },
+          { label: "全部系统（工具箱）→", href: "/products/fmclaw/connectors" },
+          { label: "物业管理智能体矩阵 →", href: "/agents" },
         ],
       },
     ],

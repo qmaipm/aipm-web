@@ -2,83 +2,106 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { SolPage, SolHero, SolSection, SolCompare, SolNums, SolAside, SolSteps, SolVerdict, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolNums, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
+import { HandoffLane } from "../_tpl/Diagrams";
 
+// 供应商与分包管理（2026-12-07 重写，原「服务分包管理」，路径不变）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-4。
+// 企业转型写法：一条跨部门流程（出勤与服务记录 → 按合同核量 → 对账 → 结算）。
+// 原页的示例指标（182 h、98.6% 等）与「260 人/天/月」不在 §4a 白名单，已删除。财务部门的对账细节仍在 /solutions/vendor。
 export const metadata: Metadata = pageMetadata("/solutions/subcontract", {
-  title: "服务分包管理 · 智能体解决方案 | 启盟科技",
+  title: "物业供应商与分包管理 · 按合同核量、对账、结算 | 启盟科技",
   description:
-    "出勤、服务、质量考核不再靠人一项项算。系统在多维度上自动考核，支持飞书、钉钉、企微与原有业务系统的自定义数据源，AI 结合所有数据按你的规则，通过 FMClaw 工作流自动输出服务账单。",
+    "物业外包供应商与分包管理方案：出勤与服务记录自动采集，按合同条款核量，对账和结算用同一份记录，多家供应商用同一套标准比较。超级工厂 4 家保洁供应商同尺衡量。",
 });
 
-const metrics = [
-  { l: "出勤工时", v: "182 h" },
-  { l: "在场工时", v: "176 h" },
-  { l: "服务签到率", v: "98.6%" },
-  { l: "工单及时结单率", v: "95.2%" },
-  { l: "及时接单率", v: "97.4%" },
-  { l: "服务质量评分", v: "4.6 / 5" },
-];
-const sources = ["飞书", "钉钉", "企微", "原有业务系统"];
-
-const flow = [
-  { meta: "账单规则", title: "理清账单规则", body: "梳理现有合同的内容：合同总额、人数要求、工时要求、考核项、考核规则等，把账单规则说清楚。" },
-  { meta: "数据", title: "汇总所有数据", body: "多维度考核指标，加上飞书、钉钉、企微与原有业务系统的自定义数据源，全部汇总到一处。" },
-  { meta: "输出", title: "自动出账单", body: "AI 按规则结合所有数据计算，通过 FMClaw 的工作流自动输出对应的服务账单。" },
+const LANE = [
+  { t: "服务记录", before: "供应商自报出勤和工作量", agent: "工牌和点位记录出勤、服务与时长" },
+  { t: "按合同核量", before: "项目经理对着合同一项项核", agent: "合同条款变成核算规则，自动核量", human: "确认规则" },
+  { t: "对账", before: "财务和供应商来回对表", agent: "差异自动列出，附记录依据" },
+  { t: "结算", before: "人工出账单，月底才定", agent: "按考核结果生成账单草稿", human: "审批付款" },
 ];
 
 export default function Page() {
   return (
     <SolPage>
       <SolHero
-        crumb="服务分包管理"
-        title={["考核规则说清楚，", "账单 AI 自动出"]}
-        lead={<>出勤、服务、质量考核不再靠人一项项算，自动计算考核结果数据，通过 FMClaw 工作流<b>自动输出服务账单</b>。</>}
-        secondary={{ href: "#flow", label: "看它怎么算" }}
-        proof={["多维度考核", "自定义数据源", "账单自动输出"]}
+        crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
+        crumb="供应商与分包管理"
+        title={["供应商做了多少，", "按记录结算"]}
+        lead={<>外包考核要项目、品质、财务三方一起核。<b>服务记录、合同核量、对账、结算接在同一份数据上，账单有依据。</b></>}
+        cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
+        secondary={{ href: "#lane", label: "看这条流程" }}
+        proof={["出勤与服务自动记录", "按合同条款核量", "多家供应商同一把尺子"]}
         image={{ src: "/cases/cover-reconciliation.png", alt: "外包保洁人员在开放办公区作业，过程数据自动计入考核（场景示意）" }}
       />
 
-      <SolSection title="考核与账单，从一堆人手算到系统自动出" img={{ src: "/scene/vd-invoice.webp", alt: "财务人员对照供应商账单和电脑核对金额" }} tone="mist" split>
-        <SolCompare labels={["过去", "现在 · 系统 + AI"]} rows={[
-          {
-            before: <><b>考核全靠人算</b>：出勤数据、服务数据、质量考核都要人来做，统计周期长、易出错，得 5–6 个岗位的人协同才干得下来。</>,
-            after: <><b>系统算，AI 出账单</b>：系统在多维度上自动考核，AI 结合所有数据按你的规则计算，通过 FMClaw 工作流自动输出服务账单。</>,
-          },
+      <SolSection id="lane" title="一条跨部门流程，从服务记录到结算"
+        sub="过去每一步换一个部门，数字靠对表。现在智能体全程参与，人在两个节点做决定。">
+        <HandoffLane
+          label="供应商结算流程：服务记录、按合同核量、对账、结算；过去部门接力，现在智能体全程参与"
+          steps={LANE}
+          caption={<>相关系统：<Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/products/fmclaw/connectors/workforce">工时与考勤</Link> · <Link href="/products/fmclaw/connectors/contracts">合同与供应商结算</Link></>}
+        />
+      </SolSection>
+
+      <SolSection id="dims" title="考核看哪几项" tone="mist" split
+        img={{ src: "/scene/vd-invoice.webp", alt: "财务人员对照供应商账单和电脑核对金额" }}
+        sub="合同里写了什么，就按什么核。下面是常见的四类。">
+        <SolSteps items={[
+          { meta: "出勤", title: "人有没有到", body: "合同人数、出勤工时、在场工时。" },
+          { meta: "服务", title: "服务做没做够", body: "点位频次、停留时长、漏做次数。" },
+          { meta: "质量", title: "做得好不好", body: "照片评分、问题整改时效。", href: "/solutions/quality", linkText: "服务品质管理" },
+          { meta: "响应", title: "工单办没办完", body: "及时接单率、及时完成率。" },
+        ]} />
+        <SolAside title="考核数据还能从这些地方补" body="合同之外的考核项，可以从现有渠道接入。" items={["飞书", "钉钉", "企业微信", "原有业务系统"]}
+          href="/products/fmclaw/connectors#platforms" linkText="渠道怎么接" />
+      </SolSection>
+
+      <SolSection id="hard" title="难在哪"
+        sub="系统能算账，难的是下面两件事。所以这件事要一把手推动。">
+        <SolCols items={[
+          { title: "服务要有记录", body: "供应商自报的数不能直接用。点位和工牌要先部署，记录才算数。", href: "/products/fmclaw/connectors/sensing", linkText: "服务感知" },
+          { title: "合同要跟着改", body: "按结果付费，合同条款要写清考核项和计算方式，和供应商提前谈好。" },
         ]} />
       </SolSection>
 
-      <SolSection title="考核维度，系统自动算"
-        sub="系统内置多维度考核指标，覆盖出勤、在场、签到、接单、结单到质量评分。">
-        <SolNums items={metrics} />
-        <SolAside
-          title="嵌入自定义数据源"
-          body="需要更多维度？接入自定义数据源补充考核内容，覆盖到这些渠道："
-          items={sources}
-          href="/products/fmclaw/connectors#platforms"
-          linkText="钉钉、飞书、企业微信怎么接，了解更多"
-        />
-        <SolMore>同一套考核数据，也支撑 <Link href="/solutions/quality">服务质量管理</Link> 与 <Link href="/solutions/payroll">人员薪酬管理</Link>。</SolMore>
+      <SolSection id="numbers" title="公开的结果" tone="mist">
+        <SolNums cols={2} items={[
+          { v: "4 家", l: "上海某新能源汽车超级工厂，600 多位保洁人员的供应商交付同尺衡量" },
+          { v: "近 90 个", l: "全球化共享办公企业，10 多家供应商在全国社区用同一套标准考核" },
+        ]} note="口径见对应案例页。" />
+        <SolMore><Link href="/cases/gigafactory-4-vendor-cleaning">超级工厂案例</Link> · <Link href="/cases/coworking-supplier-reconciliation">共享办公案例</Link></SolMore>
       </SolSection>
 
-      <SolSection id="flow" title="描述好规则，账单 AI 来出" tone="mist" split
-        sub="AI 结合所有数据与考核，通过 FMClaw 的工作流，高效自动化地输出服务账单。">
-        <SolSteps items={flow} />
-        <SolVerdict>你只需把考核规则说清楚，账单 AI 自动出</SolVerdict>
+      <SolSection id="start" title="怎么开始" split
+        img={{ src: "/scene/pg-launch.webp", alt: "项目负责人在现场向合作工程师讲解运行看板" }}
+        sub="带一份外包合同和上个月的账单来，用一场 Demo Day 看哪些项能自动核。">
+        <SolSteps items={[
+          { meta: "Demo Day · 半天到 1 天", title: "带一份合同来验证", body: "把合同条款写成核算规则，对着真实记录算一遍。", href: "/workshop/demo-day", linkText: "Demo Day" },
+          { meta: "FDE 服务", title: "工程师到现场陪着跑", body: "点位部署、规则配置、账单流程一起落地。", href: "/workshop/fde", linkText: "FDE 服务" },
+        ]} />
+        <SolMore>财务对账的细节见 <Link href="/solutions/vendor">供应商管理与自动对账</Link> · 业主方考核物业公司，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link></SolMore>
       </SolSection>
 
       <SeoFaq
-        heading="供应商管理与 OBC，你可能想问"
-        serviceName="服务分包管理"
-        serviceDesc="用 OBC 成果导向合约与过程数据，管好外包供应商。"
+        heading="供应商与分包管理，常被问到的问题"
+        serviceName="物业供应商与分包管理"
+        serviceDesc="出勤与服务记录自动采集，按合同条款核量，对账和结算用同一份记录，多家外包供应商用同一套标准考核。"
         items={[
-          { q: "怎么管好物业的外包供应商？", a: "关键是从“数人头”转向“看结果”：用智能服务记录采集到岗、工时、达标等过程数据，按可衡量的成果（OBC 指标）对供应商考核、对账。" },
-          { q: "什么是 OBC 成果导向合约？", a: "OBC(Outcome-Based Contracting)以可衡量的绩效成果作为合同要求与付费依据，而非人员编制数量；它给供应商创新激励，也让甲方买到确定的结果。" },
-          { q: "供应商对账成本高怎么办？", a: "用过程数据自动统计替代手工收集与人情分，可显著降低对账成本与误差（公开案例中某用户对账成本减少约 260 人/天/月）。" },
+          { q: "怎么管好物业的外包供应商？", a: "关键是从数人头转向看结果：用服务感知和智能工牌采集到岗、工时、服务频次等过程数据，按合同里可衡量的成果考核和对账。多家供应商用同一套标准，交付好坏放在一起比。" },
+          { q: "什么是 OBC 成果导向合约？", a: "OBC（Outcome-Based Contracting）以可衡量的绩效成果作为合同要求与付费依据，而不是人员编制数量。它给供应商改进的动力，也让甲方买到确定的结果。前提是成果能被记录和核验。" },
+          { q: "外包服务账单怎么自动生成？", a: "先把合同条款整理成核算规则：合同总额、人数与工时要求、考核项和扣分方式。系统把出勤、服务、质量、工单数据按规则计算，通过 FMClaw™ 工作流生成账单草稿，差异附记录依据，最后由人审批付款。" },
+          { q: "供应商对账成本高怎么办？", a: "用过程记录替代手工收集和人情分。双方看到的是同一份服务记录，差异自动列出并附依据，对账从逐项核对变成只看差异。" },
+          { q: "供应商与分包管理和供应商对账页有什么区别？", a: "本页讲整条流程：从服务记录、合同核量到对账结算，适合需要一把手推动的转型。供应商管理与自动对账页讲财务部门的对账细节：按合同核量、对比历史与市场、圈出异常。" },
         ]}
       />
 
-      <SolEnd title={["把一次真实的分包考核，", "交给 AI 出账单"]} sub="从你的一个真实业务开始。"
-        alt={<>分包之外的物料与供应商，见 <Link href="/solutions/procurement">采购管理</Link> 与 <Link href="/solutions/vendor">供应商管理与自动对账</Link> · <Link href="/solutions">全部解决方案</Link></>} />
+      <SolEnd
+        title={["带一份外包合同来，", "看账单能不能自动出"]}
+        sub="从一家供应商、一类服务开始。"
+        cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
+        alt={<>分包之外的物料，见 <Link href="/solutions/procurement">采购管理</Link> · <Link href="/solutions">全部方案</Link></>}
+      />
     </SolPage>
   );
 }
