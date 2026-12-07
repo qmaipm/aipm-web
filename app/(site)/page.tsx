@@ -218,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ④ 一套 AI 能力 · 三种交付方式 */}
+      {/* ④ 一套 AI 能力 · 四种交付方式（2026-12-07 加入智慧楼宇 AI 改造，排第二：明年主方向） */}
       <section className="h-band mist" id="delivery">
         <div className="wrap">
           <div className="h-sechead">
@@ -228,14 +228,22 @@ export default function Home() {
             <Link href="/products/fmclaw" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-platform.webp" alt="傍晚的园区：清洁机器人与四足巡检机器人在无人广场上自主作业" loading="lazy" width={900} height={600} /></div>
               <div className="dc-num">Ⅰ</div>
-              <h3>FMClaw™ 平台与智能体交付</h3>
+              <h3><span className="nb">FMClaw™ 平台</span><span className="nb">与智能体交付</span></h3>
               <p>客户保留自己的运营团队，启盟提供平台、FDE、数据治理和智能体生产落地。</p>
               <div className="dc-fit"><span>适合</span>物业公司 · 集团客户 · 业主自用</div>
               <span className="go">了解 FMClaw™ <ArrowR s={14} /></span>
             </Link>
+            <Link href="/solutions/smart-building" className="h-dc reveal">
+              <div className="h-cardimg"><img src="/home/deliver-building.webp" alt="两位工程师在弱电机房里对照系统图纸" loading="lazy" width={900} height={600} /></div>
+              <div className="dc-num">Ⅱ</div>
+              <h3>智慧楼宇 AI 改造</h3>
+              <p>不换系统、不动设备。把楼里已建的子系统接进来，在靠人工巡检的部位加装传感器补盲，智能体把告警、派单、复核跟到结果。</p>
+              <div className="dc-fit"><span>适合</span>楼宇业主 · 集成商 · 弱电总包 · 设计院</div>
+              <span className="go">了解智慧楼宇 AI 改造 <ArrowR s={14} /></span>
+            </Link>
             <Link href="/ai-service" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-managed.webp" alt="一位运营管理者通过多块屏幕同时管理多个物业项目" loading="lazy" width={900} height={600} /></div>
-              <div className="dc-num">Ⅱ</div>
+              <div className="dc-num">Ⅲ</div>
               <h3>爱物管 AI 物业服务</h3>
               <p>由爱物管作为履约主体，直接交付可量化、可追溯的物业服务结果。</p>
               <div className="dc-fit"><span>适合</span>园区 · 写字楼 · 商业综合体 · 政府办公</div>
@@ -243,7 +251,7 @@ export default function Home() {
             </Link>
             <Link href="/cobuild" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-cobuild.webp" alt="城区航拍：住宅、产业园与河道交织的地方城市肂理" loading="lazy" width={900} height={600} /></div>
-              <div className="dc-num">Ⅲ</div>
+              <div className="dc-num">Ⅳ</div>
               <h3>人工智能产业共建</h3>
               <p>以地方国有物业和园区场景为起点，让技术、团队和产业能力在本地持续运营。</p>
               <div className="dc-fit"><span>适合</span>地方政府 · 国资平台 · 城投产投</div>
