@@ -216,7 +216,10 @@
 | X2 | 物业 IoT 传感器能做什么？怎么证明服务真的发生了？ | /products/iot | 服务、设备、环境、视觉四类感知 | 新增 |
 | X3 | 物业清洁机器人能替代保洁员吗？ | /products/robots、/insights/how-to-choose-cleaning-robot-roi | 人机协同，不是一对一替代 | 新增 |
 | X4 | 具身智能机器人的训练数据从哪里来？有没有真实场景的数据合作？ | /partners/embodied-ai-data | — | 新增 |
-| X5 | 智慧园区项目怎么加 AI？弱电集成商怎么参与？ | /partners/agent-park | 弱电系统不推翻，上方加一层 AI | 新增 |
+| X5 | 智慧楼宇项目怎么加 AI？弱电集成商怎么参与？ | /partners/smart-building（原 /partners/agent-park） | 已建系统不动，上方加一层 AI；报备商机 3 个工作日给方案框架 | 2026-12-07 改问法 |
+| X6 | 已经建好的智慧楼宇系统用不起来，怎么用 AI 改造？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 2026-12-07 新增 |
+| X7 | 有没有智慧楼宇 AI 改造的真实案例？多久能上线？ | /cases/provincial-cultural-venue-smart-building | 省级公共文化场馆 12 个系统、9 周上线 | 2026-12-07 新增 |
+| X8 | 新建楼宇招标要求智能体和大模型，有哪些可交付的方案？ | /solutions/smart-building、/partners/smart-building | 已运行、马上可交付，72 小时（带前提） | 2026-12-07 新增 |
 
 #### G 组 · 合作与开始方式
 

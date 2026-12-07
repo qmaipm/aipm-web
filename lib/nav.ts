@@ -97,6 +97,7 @@ export const MENU: MenuItem[] = [
           { label: "设备巡检管理", href: "/solutions/inspection" },
           { label: "报事报修与投诉", href: "/solutions/customer" },
           { label: "集团智能问数", href: "/solutions/ask-data" },
+          { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
         ],
       },
       {
@@ -110,7 +111,7 @@ export const MENU: MenuItem[] = [
       },
       {
         items: [
-          { label: "查看全部 14 个解决方案 →", href: "/solutions", small: "分包、采购、对账、薪酬、数据治理等" },
+          { label: "查看全部 15 个解决方案 →", href: "/solutions", small: "分包、采购、对账、薪酬、数据治理等" },
         ],
       },
     ],
@@ -179,7 +180,7 @@ export const MENU: MenuItem[] = [
         heading: "合作方向",
         items: [
           { label: "物业委托管理发展伙伴", href: "/partners/delegated-operation", small: "酒店开发 / 选址 / 经纪 · 报备保护 · 持续分润" },
-          { label: "智能体园区伙伴", href: "/partners/agent-park", small: "智能体园区招标，带着 FMClaw 去应" },
+          { label: "智慧楼宇 AI 伙伴", href: "/partners/smart-building", small: "楼宇 AI 化改造，带着 FMClaw 去应标与交付" },
           { label: "行业智能体伙伴计划", href: "/partners/program", small: "Refer · Sell · Deliver · Build 四种路径" },
           { label: "具身智能与物理 AI 数据合作", href: "/partners/embodied-ai-data", small: "第一视角数据 · 环境语义 · 实训场" },
         ],
@@ -278,6 +279,7 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
       { label: "人工智能产业共建", href: "/cobuild" },
       { label: "生态伙伴", href: "/partners" },
       { label: "委托管理发展伙伴", href: "/partners/delegated-operation" },
+      { label: "智慧楼宇 AI 伙伴", href: "/partners/smart-building" },
       { label: "具身智能数据合作", href: "/partners/embodied-ai-data" },
       { label: "关于启盟科技", href: "/company" },
       { label: "新闻动态", href: "/news" },

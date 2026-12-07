@@ -1,0 +1,23 @@
+/* 智慧楼宇 AI 改造：四层结构（代码绘制，文字可检索）。
+   色板沿用 sol 模板：墨色线条分隔 + 唯一强调色蓝。新增两层用浅蓝底，已建两层用白底细线。 */
+.sbx-stack{list-style:none;margin:0;padding:0;border-top:1px solid var(--s-ink)}
+.sbx-layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 36px;padding:24px 24px 24px 0;border-bottom:1px solid var(--s-line);position:relative}
+.sbx-layer.is-new{background:#F1F6FF;padding-left:24px;border-bottom-color:#D9E6FA}
+.sbx-layer .h{display:flex;flex-direction:column;gap:6px}
+.sbx-layer .t{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--s-ink)}
+.sbx-layer .o{font-size:12.5px;font-weight:600;color:var(--s-mut)}
+.sbx-layer.is-new .o{color:var(--blue-ink)}
+.sbx-layer .b{display:flex;flex-direction:column;gap:12px}
+.sbx-layer .d{margin:0;font-size:14.5px;line-height:1.7;color:var(--s-ink-2)}
+.sbx-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sbx-chips li{font-size:13.5px;line-height:1;padding:8px 12px;border-radius:999px;border:1px solid var(--s-line);background:#fff;color:var(--s-ink)}
+.sbx-layer.is-new .sbx-chips li{border-color:#CFE0FA}
+.sbx-chips li.is-add{border-style:dashed;border-color:var(--blue-ink);color:var(--blue-ink)}
+.sbx-legend{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--s-mut)}
+.sbx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1px solid var(--s-line);background:#fff}
+.sbx-legend i.n{background:#F1F6FF;border-color:#CFE0FA}
+.sbx-legend i.a{border:1px dashed var(--blue-ink)}
+@media(max-width:760px){
+  .sbx-layer{grid-template-columns:1fr;padding:20px 0}
+  .sbx-layer.is-new{padding:20px 16px}
+}

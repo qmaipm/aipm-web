@@ -55,10 +55,11 @@ export default function Page() {
       ]}
       ui={{ src: "/images/agents/op-sensor.webp", alt: "现场感知界面：传感器在线状态、停留时长与趋势曲线", caption: "真实界面 · 现场感知：设备与传感器的在线状态和趋势曲线（数据已脱敏）", w: 2000, h: 990 }}
       cases={[
+        { scene: "省级公共文化场馆 · 智慧楼宇", result: <><b>12 个已建系统</b>只读接入一个平台，9 周上线</>, href: "/cases/provincial-cultural-venue-smart-building" },
         { scene: "国内一条地铁线 · 全线机房", result: <>30 余个车站、<b>3400 多个机房</b>日修日检逐次核验</>, href: "/cases/metro-3400-rooms-daily-inspection" },
         { scene: "头部互联网大厂总部 · 100 多个机房", result: <>运行班组达标率从 <b>35% 到 98%</b>，AI 拍照识别读数准确率 99% 以上</>, href: "/cases/fmclaw-equipment-inspection" },
       ]}
-      reads={[{ href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }]}
+      reads={[{ href: "/solutions/smart-building", title: "智慧楼宇 AI 改造：不换系统，已建楼宇加一层 AI" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }]}
       serviceDesc="楼宇自控与设备能耗系统：空调、照明、给排水、电梯、消防、水电表与视频数据统一接入；同比环比自动分析，异常直接生成工单；有接口的设备可远程下发指令。"
       faq={[
         { q: "楼宇自控系统闲置了，怎么盘活？", a: "多数闲置不是设备坏了，而是没人看、改不动、和别的系统不通。盘活的办法是先把数据接出来：不改原有控制逻辑，把各子系统的数据接进同一个平台，由 AI 做比对和告警分诊，真正要处理的事直接派单。用起来之后，再按需要逐步做远程调控。" },

@@ -336,6 +336,9 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   "campus-cctv-photo-ai-review": [
     { href: "/ai-service/security", label: "AI 安保服务" },
     { href: "/ai-service/facility", label: "AI 设施设备服务" },
+  ],  "provincial-cultural-venue-smart-building": [
+    { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
+    { href: "/products/fmclaw/connectors/building", label: "楼宇自控连接器" },
   ],
 };
 
@@ -357,6 +360,7 @@ const AGENT_LINKS: Record<string, { href: string; label: string }[]> = {
   "restroom-quality": [OP, QA],
   "fmclaw-equipment-inspection": [QA, OP],
   "campus-cctv-photo-ai-review": [QA],
+  "provincial-cultural-venue-smart-building": [OP],
 };
 
 export default function CaseShell({ slug, children }: { slug: string; children: React.ReactNode }) {

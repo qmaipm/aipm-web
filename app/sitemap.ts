@@ -30,7 +30,7 @@ const ROUTES = [
   "/partners",
   "/partners/delegated-operation",
   "/partners/delegated-operation/project",
-  "/partners/agent-park",
+  "/partners/smart-building",
   "/partners/program",
   "/partners/embodied-ai-data",
   "/contact",

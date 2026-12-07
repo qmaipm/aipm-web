@@ -76,9 +76,9 @@ const GROUPS: {
     id: "for-park",
     img: "/cases/guide-park.jpg",
     imgAlt: "现代智慧园区的步道上，一台室外清洁机器人正在作业",
-    who: "如果你在规划园区或国有物业的智能化",
-    what: "这个项目面对的是招不到人、人手不够，以及人工成本降不下来。人、AI、机器人、传感器合成一套运营，智能化升级在原预算内启动。",
-    slugs: ["30w-park-ai-property-manager-robot"],
+    who: "如果你在规划园区、公共建筑或智慧楼宇的智能化",
+    what: "两个项目：一座 30 万㎡ 园区面对招不到人、人工成本降不下来，人、AI、机器人、传感器合成一套运营；一座省级公共文化场馆把 12 个已建系统接进一个平台，不换系统，9 周上线。",
+    slugs: ["30w-park-ai-property-manager-robot", "provincial-cultural-venue-smart-building"],
   },
 ];
 

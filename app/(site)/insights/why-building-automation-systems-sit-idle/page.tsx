@@ -91,6 +91,9 @@ export default function Page() {
         数据接出来，是在设备能正常工作的前提下。以下情况要先修或加装：控制器、传感器已经损坏或长期离线；老设备没有任何数据接口，需要加装表计或传感器；关键回路的传感器读数长期不准。这些问题，接数据的过程中会被一一列出来，正好作为维修清单。
       </p>
       <p>
+        如果楼里不只楼宇自控，还有消防、安防、门禁、停车、变配电等多套已建系统，可以整体来做，见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>。一座省级公共文化场馆用这种做法，把 12 个已建系统接进一个平台，9 周完成上线，过程见 <Link href="/cases/provincial-cultural-venue-smart-building">案例</Link>。
+      </p>
+      <p>
         设备巡检本身有没有做到位，是另一个问题，见 <Link href="/insights/how-to-stop-equipment-inspection-going-through-motions">物业设备巡检走过场，怎么解决</Link>。
       </p>
 
