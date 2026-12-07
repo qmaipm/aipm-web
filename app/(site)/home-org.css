@@ -1,0 +1,84 @@
+/* ============================================================
+   首页 · 组织变革段（#product，2026-12-07 重写）
+   读者：替一把手研究 AI 落地的人。版式：例子（过去 / 现在 + 真实界面）→ 两件难事 → 87 条 → 三层表。
+   浅色，线条分隔为主；「人只核对和签字」用全站唯一的人决策色（琥珀）。
+   ============================================================ */
+.solhome #product .og-for{margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+.solhome #product .og-for::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--h-green)}
+
+/* 例子：过去 / 现在 + 界面 */
+.solhome .og-case{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px;align-items:start}
+.solhome .og-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--h-line)}
+.solhome .og-row.is-now{border-top:1px solid var(--h-ink)}
+.solhome .og-lab{font-size:15px;font-weight:800;color:var(--h-ink);line-height:1.4}
+.solhome .og-lab em{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--h-mut)}
+.solhome .og-row.is-now .og-lab em{color:var(--accent-ink)}
+.solhome .og-row ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.solhome .og-row li{position:relative;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--h-line)}
+.solhome .og-row.is-past li{background:#F1F3F2;border-color:#E3E7E5}
+.solhome .og-row li i{display:block;margin-bottom:2px;font-style:normal;font-size:12px;font-weight:600;color:var(--h-mut);line-height:1.4}
+.solhome .og-row li b{display:block;font-size:14px;font-weight:700;line-height:1.4;color:var(--h-ink)}
+.solhome .og-row.is-past li b{color:var(--h-ink-2)}
+.solhome .og-row li span{display:block;margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--h-ink-2)}
+.solhome .og-row.is-past li span{color:var(--h-mut)}
+.solhome .og-row li.is-human{border-color:#E8C9A2;background:#FFF8EF}
+.solhome .og-row li.is-human b{color:var(--h-human-ink)}
+.solhome .og-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:20px 0 0;border-top:1px solid var(--h-line)}
+.solhome .og-time b{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.03em;color:var(--h-ink);font-variant-numeric:tabular-nums}
+.solhome .og-time b:first-child{color:var(--h-mut);font-weight:600}
+.solhome .og-time i{font-style:normal;color:#B7C0BC;font-size:22px}
+.solhome .og-time span{flex-basis:100%;font-size:13px;color:var(--h-mut)}
+.solhome .og-shot{margin:0}
+.solhome .og-shot img{display:block;width:100%;height:auto;border:1px solid var(--h-line);border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(11,23,20,.06)}
+.solhome .og-shot figcaption{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--h-mut)}
+
+/* 两件难事 */
+.solhome .og-h3{margin:72px 0 0;font-size:clamp(20px,2.1vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--h-ink)}
+.solhome .og-hard{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.solhome .og-hard>div{padding-top:20px;border-top:1px solid var(--h-ink)}
+.solhome .og-hard .no{font-size:13px;font-weight:600;color:var(--h-mut)}
+.solhome .og-hard h4{margin:6px 0 0;font-size:18px;font-weight:700;line-height:1.4;color:var(--h-ink)}
+.solhome .og-hard p{margin:8px 0 0;font-size:15px;line-height:1.75;color:var(--h-ink-2);max-width:46ch}
+.solhome .og-hard p b{color:var(--h-ink);font-weight:700}
+
+/* 87 条 */
+.solhome .og-scale{margin-top:48px;padding:26px 30px;border-radius:14px;background:#fff;border:1px solid var(--h-line);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 36px;align-items:center}
+.solhome .og-big{display:flex;align-items:baseline;gap:6px;padding-right:36px;border-right:1px solid var(--h-line)}
+.solhome .og-big b{font-size:clamp(56px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.solhome .og-big span{font-size:18px;font-weight:700;color:var(--accent-ink)}
+.solhome .og-scale-t h4{margin:0;font-size:18px;font-weight:800;color:var(--h-ink)}
+.solhome .og-scale-t p{margin:8px 0 0;font-size:14.5px;line-height:1.7;color:var(--h-ink-2);max-width:62ch}
+
+/* 三层表 */
+.solhome .og-tier{margin-top:24px;border-top:1px solid var(--h-ink)}
+.solhome .og-tr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr);gap:16px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--h-line)}
+.solhome .og-th{padding:12px 0;font-size:13px;font-weight:600;color:var(--h-mut)}
+.solhome .og-tr span{font-size:15px;color:var(--h-ink-2)}
+.solhome .og-tr b{display:block;font-size:16px;font-weight:700;color:var(--h-ink)}
+.solhome .og-tr em{display:block;margin-top:3px;font-style:normal;font-size:13px;color:var(--h-mut)}
+.solhome .og-tr.is-top{background:linear-gradient(90deg,rgba(0,88,204,.06),rgba(0,88,204,.015));border-bottom:2px solid var(--accent-ink);padding-left:14px;padding-right:14px;margin:0 -14px}
+.solhome .og-tr.is-top b,.solhome .og-tr.is-top span{color:var(--h-ink);font-weight:700}
+.solhome .og-tr.is-top em{color:var(--h-ink-2);font-weight:400}
+.solhome .og-links{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.solhome .og-links a{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--accent-ink)}
+.solhome .og-links a .ar{transition:transform .2s}
+.solhome .og-links a:hover .ar{transform:translateX(3px)}
+.solhome #product .h-ws-cta{margin-top:40px}
+.solhome .og-foot{margin:18px 0 0;font-size:13.5px;line-height:1.7;color:var(--h-mut)}
+.solhome .og-foot a{color:var(--accent-ink);font-weight:600}
+
+@media(max-width:980px){
+  .solhome .og-case{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .solhome .og-row{grid-template-columns:1fr;gap:10px}
+  .solhome .og-row ol{grid-template-columns:1fr}
+  .solhome .og-hard{grid-template-columns:1fr;gap:28px}
+  .solhome .og-scale{grid-template-columns:1fr;padding:22px 20px}
+  .solhome .og-big{padding-right:0;border-right:0;padding-bottom:12px;border-bottom:1px solid var(--h-line)}
+  .solhome .og-th{display:none}
+  .solhome .og-tr{grid-template-columns:1fr;gap:6px}
+  .solhome .og-tr span[data-k]::before{content:attr(data-k) "：";color:var(--h-mut);font-weight:400}
+  .solhome .og-h3{margin-top:56px}
+}

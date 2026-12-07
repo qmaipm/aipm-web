@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./home.css";
 import "./home-2610.css";
 import "./home-sb.css";
+import "./home-org.css";
 import VisionStage from "./VisionStage";
 import MoatStats from "./MoatStats";
 import { getArticle } from "./insights/articles";
@@ -60,7 +61,7 @@ export default function Home() {
                 FMClaw™ 连接模型、数据、系统、IoT 和机器人，已经在真实物业与设施管理项目中部署运行。
               </p>
               <div className="cta-row reveal">
-                <Link href="/#product" className="btn btn-primary">看 FMClaw™ 怎么干活 <ArrowD /></Link>
+                <Link href="/#product" className="btn btn-primary">看一条流程怎么自己跑完 <ArrowD /></Link>
                 <Link href="/workshop" className="btn btn-ghost">从一个真实问题开始 <ArrowR /></Link>
               </div>
               <p className="h-deployed reveal">
@@ -252,38 +253,88 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ⑤ FMClaw™ 产品 · 暗场 */}
+      {/* ⑤ 组织变革 · 一条管理流程（2026-12-07 重写，原「不是回答一个问题，而是把一件事接着干完」）。
+          读者：替一把手研究 AI 落地的人（总裁办/战略、数字化、运营、财务人力）。他们要带回去的是：一个例子、两件难事、一笔规模、一个判断。
+          例子用水电费审批（工作流页已发布：5—7 天 → 约 30 分钟）；规模用 §4a 白名单 114 / 87。爱物管数字不放这里（下方案例区已有），只链接。
+          「三层」与对比页同一口径，首页不点名对方产品。 */}
       <section className="h-band" id="product">
         <div className="wrap">
           <div className="h-sechead">
-            <h2 className="h-h2  reveal"><span className="nb">不是回答一个问题，</span><span className="nb">而是把一件事接着干完</span></h2>
-            <p className="h-sub  reveal">
-              一条生产工作流，不只有模型。它还需要<b>数据、工具、权限、审批、异常处理和执行反馈</b>。
-              FMClaw™ 把这些环节放在同一个平台里。
+            <p className="og-for reveal">如果你正在帮老板研究 AI 怎么落地，这一段可以直接带回去。</p>
+            <h2 className="h-h2 reveal"><span className="nb">AI 时代的组织变革，</span><span className="nb">从一条管理流程开始</span></h2>
+            <p className="h-sub reveal">
+              员工用上 AI，省的是几分钟。<b>一条管理流程自己跑完，岗位和编制才会变。</b>以每个项目每月都要做的水电费审批为例。
             </p>
           </div>
-          <Scene src="/scene/home-pm.webp" alt="项目经理走过写字楼大堂，在平板上查看工作进度，身后保洁与安保正在作业" />
-          <div className="h-prod reveal">
-            <div className="h-pc"><div className="pc-k">100+</div><h3>行业工作流</h3>
-              <p>覆盖物业与设施管理中的巡检、工单、客服、品质、结算和运营分析。</p></div>
-            <div className="h-pc"><div className="pc-k">4</div><h3>专业 Agent 协同</h3>
-              <p>从服务设计、运营执行、质量评估到持续优化，环节之间自动衔接。</p></div>
-            <div className="h-pc"><div className="pc-k">1</div><h3>模型、数据和工具统一调度</h3>
-              <p>底层模型可以持续升级，上层工作流和业务体验保持稳定。</p></div>
+
+          <div className="og-case reveal">
+            <div className="og-flow">
+              <div className="og-row is-past">
+                <span className="og-lab">过去<em>三个岗位接力</em></span>
+                <ol>
+                  <li><i>工程人员</i><b>抄表</b><span>逐个点位纸笔或手机记录</span></li>
+                  <li><i>工程经理</i><b>汇总</b><span>手工整理材料，异常难发现</span></li>
+                  <li><i>项目、区域、总部</i><b>逐级审批</b><span>逐级传递，依据不全</span></li>
+                </ol>
+              </div>
+              <div className="og-row is-now">
+                <span className="og-lab">现在<em>智能体全程参与</em></span>
+                <ol>
+                  <li><b>数据自动进入</b><span>IoT 仪表上报，手机 AI 识别读数</span></li>
+                  <li><b>自动汇总</b><span>生成标准审批表，标出缺失和异常</span></li>
+                  <li className="is-human"><b>人只核对和签字</b><span>附环比同比和风险提示，授权人员确认</span></li>
+                </ol>
+              </div>
+              <div className="og-time"><b>5—7 天</b><i aria-hidden="true">→</i><b>约 30 分钟</b><span>准备审批材料的时间（单项目实际结果）</span></div>
+            </div>
+            <figure className="og-shot">
+              <picture>
+                <source media="(max-width: 760px)" srcSet="/products/fmclaw/v2/console-workbench-m.webp" />
+                <img src="/products/fmclaw/v2/console-workbench.webp" alt="FMClaw™ 审批工作台真实界面：左侧是待审批事项，右侧是各个智能体今日运行情况" loading="lazy" width={2080} height={1564} />
+              </picture>
+              <figcaption>真实界面 · 审批工作台：材料备齐后进入待办，授权人员确认（数据已脱敏）</figcaption>
+            </figure>
           </div>
-          <ol className="h-flow reveal" aria-label="FMClaw 工作流：异常发现、分析判断、人工审批、创建任务、执行跟踪、验收关闭">
-            {["异常发现", "分析判断", "人工审批", "创建任务", "执行跟踪", "验收关闭"].map((s, i) => (
-              <li key={s} className={s === "人工审批" ? "human" : undefined} style={{ ["--i" as string]: i }}>
-                <span className="fl-dot" aria-hidden="true" />
-                <span className="fl-lab">{s}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="h-prodnote reveal">支持多模型接入与场景路由。</p>
+
+          <h3 className="og-h3 reveal">这么简单的一条流程，难的不是 AI</h3>
+          <div className="og-hard reveal">
+            <div>
+              <span className="no">01</span>
+              <h4>数据要接得进来</h4>
+              <p>仪表、抄表、收费、工单分散在不同系统里。数据本体把它们统一成同一套项目、设备和口径，智能体才算得对。</p>
+            </div>
+            <div>
+              <span className="no">02</span>
+              <h4>流程的边界要有人来打破</h4>
+              <p>抄表、汇总、审批分属不同部门和层级。谁不再做、谁只签字、按什么考核，要重新定。<b>这件事只有一把手能定。</b></p>
+            </div>
+          </div>
+
+          <div className="og-scale reveal">
+            <div className="og-big"><b>87</b><span>条</span></div>
+            <div className="og-scale-t">
+              <h4>水电费审批只是其中一条</h4>
+              <p>在接入最完整的项目里，87 条工作流在线运行；行业工作流共上线 114 条，覆盖巡检、工单、客服、品质、结算和运营分析。</p>
+            </div>
+          </div>
+
+          <h3 className="og-h3 reveal">AI 自动化有三层，第三层才会改变组织</h3>
+          <div className="og-tier reveal" role="table" aria-label="AI 自动化的三层：省下什么、谁能推动">
+            <div className="og-tr og-th" role="row"><span role="columnheader">自动化到哪一层</span><span role="columnheader">省下什么</span><span role="columnheader">谁能推动</span></div>
+            <div className="og-tr" role="row"><span role="cell"><b>一个动作</b><em>一句话建单、查数</em></span><span role="cell" data-k="省下">一个人几分钟</span><span role="cell" data-k="推动">员工自己</span></div>
+            <div className="og-tr" role="row"><span role="cell"><b>一张工单</b><em>发现异常，派给一个岗位</em></span><span role="cell" data-k="省下">一个部门的跑腿</span><span role="cell" data-k="推动">部门负责人</span></div>
+            <div className="og-tr is-top" role="row"><span role="cell"><b>一条管理流程</b><em>从发现到结算自己跑完，人只做确认和审批</em></span><span role="cell" data-k="省下">岗位和编制</span><span role="cell" data-k="推动">一把手</span></div>
+          </div>
+          <p className="og-links reveal">
+            <Link href="/products/fmclaw/compare">和通用智能体、单点 AI 工具有什么区别，一页看懂 <ArrowR s={13} /></Link>
+            <Link href="/company/aipm-validation">我们先在自己的物业公司里验证了这条路 <ArrowR s={13} /></Link>
+          </p>
+
           <div className="h-ws-cta reveal">
-            <Link href="/products/fmclaw" className="btn btn-primary">了解 FMClaw™ <ArrowR /></Link>
-            <a href={FMCLAW_URL} className="btn btn-ghost">进入 FMClaw</a>
+            <Link href="/workshop/demo-day" className="btn btn-primary">带一条跨部门流程来，看它能不能自己跑完 <ArrowR /></Link>
+            <Link href="/products/fmclaw/workflow-engine" className="btn btn-ghost">看 114 条工作流怎么跑</Link>
           </div>
+          <p className="og-foot reveal">一把手定方向、打破边界、按结果考核；具体先做哪一条，从一线找。见 <Link href="/insights/ai-transformation-bottom-up">AI 转型的动力，为什么应该从一线长出来</Link>。</p>
         </div>
       </section>
 
@@ -511,6 +562,14 @@ export default function Home() {
           {
             q: "我们是业主方或园区，不是物业公司，也能合作吗？",
             a: "能。除了把平台授权给物业公司自用，还有两种方式面向业主方与政企园区：由爱物管提供 AI 物业服务，或以产业基金共建的方式与地方国资合作。",
+          },
+          {
+            q: "AI 转型为什么需要一把手亲自推动？",
+            a: "因为真正能降本的是管理流程自动化，而管理流程是跨部门的。以水电费审批为例，抄表、汇总、审批分属工程、项目、区域和总部，流程自动跑完之后，谁不再做、谁只签字、按什么考核都要重新定，这只有一把手能拍板。员工自己用 AI 能省几分钟，改变不了岗位和编制。具体先做哪一条流程，建议从一线找：数据现成、每月都在跑、跨部门的那条。",
+          },
+          {
+            q: "FMClaw 和通用智能体有什么区别？",
+            a: "区别在自动化到哪一层。AI 自动化可以分三层：一个动作（帮一个人做完一次操作）、一张工单（一个异常派给一个岗位）、一条管理流程（从发现到验收自己跑完，人只做确认和审批）。通用智能体的典型用法是帮一个人做完一次操作；FMClaw 做的是第三层，靠的是行业数据本体把多套系统的数据统一起来。在接入最完整的项目里，87 条工作流在线运行。和具体产品的逐项对比见「产品对比」页。",
           },
           {
             q: "已经建好的智慧楼宇，能直接加 AI 吗？",
