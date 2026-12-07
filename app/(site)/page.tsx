@@ -85,18 +85,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ② 愿景 · 全页唯一深色段（2026-12-07 改为「三步走」）：① 盘活楼宇 Building AI → ② 数据本地流通、智能体办事 → ③ 项目大脑带机器人与具身智能上岗。
-          画布三幕与三章同步（见 VisionStage.tsx）。用户原话里的两个禁用词已改写为「一路跟到结果」「带……上岗」。 */}
+      {/* ② 愿景 · 全页唯一深色段（2026-12-07 三步走；同日按 wording 审计重写）。
+          分层：这里是人看层，章节标题是判断短句，正文每章 ≤60 字、不堆关键词；画布里的字是纯视觉标签（爬虫读不到）。
+          GEO 层放在页尾 FAQ「智慧楼宇、AI 智能体和机器人是什么关系」：定义句、完整系统清单、本地化部署都写在那里。
+          口径对齐 /products/fmclaw/ontology：项目大脑 = 行业数据本体 + 行业模型，不写「经验沉淀成项目大脑」。 */}
       <VisionStage
         en="Make intelligence ambient in the physical world"
         zh={<><span className="nb">让智能，</span><span className="nb">走进物理世界</span></>}
-        note={<>我们分三步走：先把楼宇盘活，再让数据流通、智能体办事，最后由项目大脑带机器人上岗。物业与设施管理无处不在，是这三步最自然的落点。</>}
+        note={<>从一栋楼开始：先接通楼里的系统，再让智能体办事，最后让机器人上岗。</>}
         chapters={[
-          { no: "01 楼宇", title: "Building AI：先把楼宇盘活", body: <>楼里已建的暖通、照明、安防、门禁、能耗等系统，和今后还要投入的智能设施，统一接进 FMClaw™ 行业数据本体；靠人工巡检的部位，加装传感器补盲。上一代的智能化投资不再闲置，数据开始流通。</>, link: <><Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link><Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link></> },
-          { no: "02 智能体", title: "数据流通起来，智能体把事办完", body: <>楼宇与业务数据在本体上统一建模、本地流通。AI 智能体接手物业服务、设备运维、产业与用户服务，从发现问题、派单处理到复核，一路跟到结果。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
-          { no: "03 机器人", title: "项目大脑，带机器人和具身智能上岗", body: <>智能体在本体上跑出来的经验，沉淀成项目大脑。它知道该去哪、先做什么、做到什么算完，再去调度机器人和具身智能。这些现场数据，也在为<Link href="/partners/embodied-ai-data">具身智能与物理 AI 提供训练数据</Link>。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
+          { no: "01 楼宇", title: "接通楼里已有的系统", body: <>暖通、安防、门禁、能耗这些已建系统，和以后新增的设备，统一接进 FMClaw™ 行业数据本体。人工巡检的盲区，加装传感器补上。</>, link: <><Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link><Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link></> },
+          { no: "02 智能体", title: "智能体把事情办完", body: <>数据接通后，智能体接手物业服务、设备运维和产业与用户服务。从发现问题到复核都有记录，人只做判断。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
+          { no: "03 机器人", title: "项目大脑指挥机器人", body: <>项目大脑掌握每个空间、每台设备的状态和规则。机器人和具身智能接进来，就知道该去哪、做什么、做到什么算完。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
         ]}
-        close="每一步都在为下一步攒数据：楼宇盘活了，智能体才有事可办；智能体跑熟了，机器人才知道该做什么。"
+        close="三步共用一个 FMClaw™ 行业数据本体，后一步不用重新接数据。"
         film={
           <Link className="h-mission-film" href="/company/master-plan">
             <span className="h-mission-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
@@ -583,6 +585,10 @@ export default function Home() {
           {
             q: "已经建好的智慧楼宇，能直接加 AI 吗？",
             a: "能，而且不用换系统。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统只读接入 FMClaw™，原来靠人工巡检的部位加装传感器补盲，数据本体和项目大脑统一治理数据，智能体自动派单、复核、关单。数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证；一座省级公共文化场馆接入 12 个已建系统，9 周完成上线。",
+          },
+          {
+            q: "启盟科技的智慧楼宇、AI 智能体和机器人是什么关系？",
+            a: "是同一条路上的三步，共用一个 FMClaw™ 行业数据本体。第一步是智慧楼宇 AI 改造：楼宇自控、暖通、照明、消防、安防、门禁、停车、能耗等已建系统，和以后新增的设备，统一接入本体。原来靠人工巡检的部位，加装传感器补盲。第二步，AI 智能体在本体上处理物业服务、设备运维和产业与用户服务，从发现问题、派单处理到复核都有记录。第三步，项目大脑掌握空间、设备的状态和管理规则，再去调度机器人和具身智能。平台支持本地化部署。",
           },
           {
             q: "AI 物业不是概念吗，有实际跑起来的项目吗？",

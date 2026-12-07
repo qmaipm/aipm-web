@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /**
  * 首页愿景段（2026-12-07 第二版）：全站唯一的深色重点段，讲启盟「三步走」。
  * 2.5D 等轴场景，滚动驱动，三幕与左侧三章同步：
- *   ① 盘活楼宇（Building AI）：玻璃楼体里各管各的子系统依次点亮，沿楼层接进中央竖井；
+ *   ① 盘活楼宇（Building AI）：玻璃楼体里各自独立的子系统依次点亮，沿楼层接进中央竖井；
  *      顶上虚线的一层是「今后新增的系统」，最后接入。窗户随之亮起（楼活了）。
  *      竖井出楼，汇入右上方的「FMClaw™ 行业数据本体」：空间 / 设备 / 工单 / 人员 / 能耗 / 合同 六类实体。
  *   ② 智能体办事：本体下方的智能体面板，三条业务线循环「发现 → 派单 → 处理 → 复核」，
@@ -405,7 +405,7 @@ export default function VisionStage({
       font(500, 11);
       ctx.textAlign = "right";
       const capA = clamp(1 - a * 2.4), capB = clamp((a - 0.5) / 0.3);
-      ctx.fillStyle = wht(0.42 * capA); ctx.fillText("各管各的", labX, markers[NF].p.y - 26);
+      ctx.fillStyle = wht(0.42 * capA); ctx.fillText("各自独立", labX, markers[NF].p.y - 26);
       ctx.fillStyle = col(BLUE, 0.9 * capB); ctx.fillText("已接入本体", labX, markers[NF].p.y - 26);
       markers.forEach((m, i) => {
         const k = kM(i);
@@ -433,7 +433,7 @@ export default function VisionStage({
       if (!narrow && spineK > 0.5) {
         font(500, 10.5); ctx.textAlign = "center";
         ctx.fillStyle = wht(0.42 * clamp((spineK - 0.5) * 2));
-        ctx.fillText("实时接入 · 本地流通", (coreX + HX) / 2, 42);
+        ctx.fillText("实时接入", (coreX + HX) / 2, 42);
       }
       markers.forEach((m, i) => {
         if (kM(i) < 1) return;
@@ -660,9 +660,9 @@ export default function VisionStage({
         ctx.fillText("FMClaw™ 行业数据本体", 668, 16);
         font(500, 11);
         const s1 = clamp(1 - b * 2), s2 = clamp(b * 2 - 1) * clamp(1 - c * 2), s3 = clamp(c * 2 - 1);
-        const t1 = narrow ? "统一建模 · 本地流通" : "楼宇数据统一建模，本地流通";
-        const t2 = narrow ? "智能体在本体上办事" : "AI 智能体在本体上办事";
-        const t3 = narrow ? "项目大脑 · 调度机器人" : "项目大脑：调度机器人与具身智能";
+        const t1 = narrow ? "楼里的系统都接进来" : "楼里的系统，统一接进本体";
+        const t2 = "智能体在本体上办事";
+        const t3 = narrow ? "项目大脑指挥机器人" : "项目大脑指挥机器人和具身智能";
         ctx.fillStyle = wht(0.56 * kO * s1); ctx.fillText(t1, 668, 34);
         ctx.fillStyle = wht(0.6 * s2); ctx.fillText(t2, 668, 34);
         ctx.fillStyle = col(BLUE, 0.95 * s3); ctx.fillText(t3, 668, 34);
