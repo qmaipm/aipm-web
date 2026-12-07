@@ -181,7 +181,7 @@ export default function ConnectorsPage() {
             <li><b>结果写回原系统</b>工单结果写回在用的工单系统，不另起一套台账。</li>
           </ul>
         </div>
-        <SolMore>具体做法见 <Link href={sysHref("owner")}>业主小程序与工单</Link>（群消息成单、超时升级）和 <Link href="/solutions/ask-data">物业智能问数</Link>（跨系统查数）。为什么协同平台和行业系统谁也离不开谁，见 <Link href="/insights/general-platform-vs-industry-agent">这篇行业研究</Link>；和腾讯 WorkBuddy 等产品的逐项对比，见 <Link href="/products/fmclaw/compare">产品对比</Link>。</SolMore>
+        <SolMore>具体做法见 <Link href={sysHref("owner")}>业主小程序与工单</Link>（群消息成单、超时升级）和 <Link href="/solutions/ask-data">物业智能问数</Link>（跨系统查数）。为什么协同平台和行业系统谁也离不开谁，见 <Link href="/insights/general-platform-vs-industry-agent">这篇行业研究</Link>；和腾讯 WorkBuddy 等产品的区别，见 <Link href="/products/fmclaw/compare">产品对比</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="能做什么，有授权" img={{ src: "/scene/approve-phone.webp", alt: "区域经理在手机上确认一笔申请" }} tone="mist"

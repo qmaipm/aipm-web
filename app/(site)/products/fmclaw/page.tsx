@@ -175,7 +175,7 @@ const FAQ = [
   },
   {
     q: "AI 物业经理和万物云灵石、碧桂园服务零号、腾讯 WorkBuddy 有什么区别？",
-    a: "区别在自动化到哪一层。按各家公开资料，WorkBuddy 的物业技能帮一线人员一句话完成一次操作；零号助理的统一入口主要提供系统知识问答；灵石让摄像头等硬件发现异常后生成工单、调度对应岗位。它们让一个岗位更快。AI 物业经理自动化的是跨岗位的整条管理流程，前提是行业数据本体：数据由系统接入、统一口径，边用边治。逐项对比与出处见官网「产品对比」页。",
+    a: "区别在自动化到哪一层。按各家公开资料，WorkBuddy 的物业技能帮一线人员一句话完成一次操作；零号助理的统一入口主要提供系统知识问答；灵石让摄像头等硬件发现异常后生成工单、调度对应岗位。它们让一个岗位更快。AI 物业经理自动化的是跨岗位的整条管理流程，前提是行业数据本体：数据由系统接入、统一口径，边用边治。一页看懂的对比见官网「产品对比」页，逐项对比与出处见研究文章《国内有哪些 AI 物业产品》。",
   },
   {
     q: "能不能接现有系统？需要替换钉钉、飞书或企业微信吗？",
@@ -310,7 +310,7 @@ export default function Page() {
           </div>
 
           <SolMore>
-            和万物云灵石、碧桂园服务零号、腾讯 WorkBuddy 的逐项对比，见 <Link href="/products/fmclaw/compare">产品对比</Link>。
+            和万物云灵石、碧桂园服务零号、腾讯 WorkBuddy 的区别，见 <Link href="/products/fmclaw/compare">产品对比</Link>；逐项对比与出处见 <Link href="/insights/ai-property-products-in-china#side-by-side">研究文章</Link>。
             延伸阅读：<Link href="/insights/property-agent-vs-traditional-software">物业智能体与传统软件的区别</Link>、
             <Link href="/insights/general-platform-vs-industry-agent">通用平台与行业智能体怎么选</Link>、
             <Link href="/insights/ai-property-products-in-china">国内有哪些 AI 物业产品（2026 清单）</Link>、

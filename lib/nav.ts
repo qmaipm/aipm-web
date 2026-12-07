@@ -45,7 +45,6 @@ export const MENU: MenuItem[] = [
             ],
           },
           { label: "控制台", href: "/products/fmclaw/agent-runtime", small: "权限、运行、审计与人工接管" },
-          { label: "产品对比", href: "/products/fmclaw/compare", small: "和灵石、零号、WorkBuddy 的区别" },
         ],
       },
       {

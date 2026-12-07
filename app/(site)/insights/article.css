@@ -200,3 +200,10 @@
 .isd .prose .isd-src-list{margin:0 0 16px;padding-left:20px}
 .isd .prose .isd-src-list li{margin:6px 0;font-size:15px;line-height:1.7;color:var(--d-ink-2)}
 .isd .prose .isd-src-list a{margin-left:4px}
+/* 2026-12-07 逐项对比表（五列，从产品对比页迁入） */
+.isd .isd-matrix--cmp thead th:nth-child(1){width:13%}
+.isd .isd-matrix--cmp thead th:nth-child(2){width:24%}
+.isd .isd-matrix--cmp thead th:nth-child(n+3){width:21%}
+.isd .isd-matrix--cmp td:nth-child(2){color:var(--d-ink);font-weight:600}
+.isd .prose .isd-cmp-src li{font-size:14px}
+@media(max-width:700px){.isd .isd-matrix--cmp td{grid-template-columns:96px minmax(0,1fr)}}
