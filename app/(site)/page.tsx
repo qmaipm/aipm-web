@@ -85,17 +85,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ② 愿景 · 全页唯一深色段：滚动驱动，物理世界被三层智能依次点亮 */}
+      {/* ② 愿景 · 全页唯一深色段（2026-12-07 改为「三步走」）：① 盘活楼宇 Building AI → ② 数据本地流通、智能体办事 → ③ 项目大脑带机器人与具身智能上岗。
+          画布三幕与三章同步（见 VisionStage.tsx）。用户原话里的两个禁用词已改写为「一路跟到结果」「带……上岗」。 */}
       <VisionStage
         en="Make intelligence ambient in the physical world"
         zh={<><span className="nb">让智能，</span><span className="nb">走进物理世界</span></>}
-        note={<>物理世界里的智能，不只有一种形态。AI 参与管理与决策，机器人承担标准化劳动，IoT 让空间持续可感知。物业与设施管理无处不在，是三种智能最自然的交汇点，也是启盟科技选择的起点。</>}
+        note={<>我们分三步走：先把楼宇盘活，再让数据流通、智能体办事，最后由项目大脑带机器人上岗。物业与设施管理无处不在，是这三步最自然的落点。</>}
         chapters={[
-          { no: "01 管理", title: "AI 智能体", body: <>巡检、工单、客服、品质、结算和运营分析，由 AI 参与执行与判断。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
-          { no: "02 劳动", title: "机器人与具身智能", body: <>清洁、巡逻、安防和巡检，由机器人与现场人员协同完成。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
-          { no: "03 感知", title: "IoT 与物理 AI", body: <>设备、环境、能耗、人流和空间状态，被持续感知并转化为 AI 可以理解的数据。这张感知网络，也在为<Link href="/partners/embodied-ai-data">具身智能与物理 AI 提供训练数据</Link>。</>, link: <Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link> },
+          { no: "01 楼宇", title: "Building AI：先把楼宇盘活", body: <>楼里已建的暖通、照明、安防、门禁、能耗等系统，和今后还要投入的智能设施，接进同一个数据底座。上一代的智能化投资不再闲置，数据开始流通。</>, link: <Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link> },
+          { no: "02 智能体", title: "数据流通起来，智能体把事办完", body: <>行业数据在本地高效流通。AI 智能体接手物业服务、设备运维、产业与用户服务，从发现问题、派单处理到复核，一路跟到结果。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
+          { no: "03 机器人", title: "项目大脑，带机器人和具身智能上岗", body: <>智能体在项目里跑出来的经验，沉淀成项目大脑。它知道该去哪、先做什么、做到什么算完，再去调度机器人和具身智能。这些现场数据，也在为<Link href="/partners/embodied-ai-data">具身智能与物理 AI 提供训练数据</Link>。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
         ]}
-        close="物业与设施管理，不是智能的终点，而是智能进入物理世界的起点。"
+        close="每一步都在为下一步攒数据：楼宇盘活了，智能体才有事可办；智能体跑熟了，机器人才知道该做什么。"
         film={
           <Link className="h-mission-film" href="/company/master-plan">
             <span className="h-mission-film__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
