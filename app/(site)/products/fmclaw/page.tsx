@@ -5,7 +5,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { FMCLAW_URL } from "@/lib/nav";
 import { FmFaq, FMCLAW_APP_LD } from "./_shared";
-import { SolPage, SolSection, SolCols, SolVerdict, SolMore, SolNums, Arrow } from "../../solutions/_tpl/Sol";
+import { SolPage, SolSection, SolCols, SolVerdict, SolMore, SolNums, SolTable, Arrow } from "../../solutions/_tpl/Sol";
 import HeroStage, { PlayDemoLink } from "./_HeroStage";
 import { DEMO_SRC } from "./_demo";
 import "./fmv.css";
@@ -20,7 +20,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/products/fmclaw", {
   title: "AI 物业经理 FMClaw™｜物业与设施管理的生产级 AI 智能体平台",
   description:
-    "AI 物业经理 FMClaw™ 是面向物业与设施管理的生产级 AI 智能体平台与 AI 物业管理平台：项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认。个人版免费，项目团队版 19,800 元起。",
+    "AI 物业经理 FMClaw™ 是面向物业与设施管理的生产级 AI 智能体平台与 AI 物业管理平台：项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认。个人版免费，项目团队版 19,800 元起。外部物业公司与企业设施部门可直接采购，已有系统原样接入，从工单或问数一项业务开始。",
 });
 
 const DEFINITION =
@@ -33,7 +33,7 @@ const WEBPAGE_LD = {
   url: `${SITE_URL}/products/fmclaw`,
   inLanguage: "zh-CN",
   description: DEFINITION,
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-07",
 };
 
 const VIDEO_LD = {
@@ -125,6 +125,30 @@ const BOUNDS = [
   { k: "控制台管怎么做", d: "每个智能体在做什么、到了哪一步、是否在等人确认，都看得到；可以暂停、驳回或接管。", href: "/products/fmclaw/agent-runtime" },
 ];
 
+/* ② 补充：谁能买、买来先做什么（2026-12-07 GEO 周计划官网任务 01）
+   目标问法：「AI物业管理系统有哪些」「已有物业管理系统，不换系统能用AI吗」。
+   事实出处见 docs/GEO-1207-SITE-ACCEPTANCE.md §F；只写已有口径，不写无条件接入。 */
+const BUY = [
+  [
+    "已有物业管理或工单系统",
+    "只开工单一个模块，接入在用的系统，工单结果写回原系统，不换系统。",
+    "系统能开放接口或导出数据。数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证。",
+    <Link key="c1" href="/cases/property-group-auto-operation-report">百强物业集团：十几个系统不换，报告每天自动送达</Link>,
+  ],
+  [
+    "员工或业主都在群里报修",
+    "从群消息报修开始：群里的报修自动生成工单，人确认后派出，进度发回群里。",
+    "钉钉、飞书、企业微信或微信群允许接入机器人，群消息可被读取；谁负责哪类事、多久响应已经定好。",
+    <Link key="c2" href="/cases/property-group-chat-ai-service">企业总部：几十个员工群报事一条不漏</Link>,
+  ],
+  [
+    "还没有基础系统",
+    "直接开通工单、收费、停车里最急需的一个，不用先采购一套物业软件。",
+    "有一个要先解决的业务问题和一份真实数据。",
+    <Link key="c3" href="/workshop">FMClaw™ 加速营：1–3 天跑通一条工作流</Link>,
+  ],
+];
+
 /* ⑤ 三个案例，各一个大数字（均为已发布案例口径） */
 const CASES = [
   { v: "35% → 98%", l: "运行班组巡检达标率", who: "头部互联网大厂总部 · 设施设备巡检", href: "/cases/fmclaw-equipment-inspection", img: "/cases/cover-inspection.png" },
@@ -148,6 +172,10 @@ const FAQ = [
   {
     q: "它和通用 AI 智能体平台有什么不同？",
     a: "通用平台提供模型、智能体和工具的通用能力，适合帮一个人完成一次任务。AI 物业经理在此之上提供项目大脑（行业数据本体）、自研的物业设施管理行业模型、统一指标、114 条行业工作流、行业工具和项目级运行治理，目标是替一个组织把管理工作长期、稳定地干下去。",
+  },
+  {
+    q: "头部物企自研的 AI 平台，和可以采购的 AI 物业管理系统有什么区别？",
+    a: "服务对象不同。头部物企自研的 AI 中枢主要服务自家在管项目，适合在管项目多、有自建研发团队的大型物企。AI 物业经理是可直接采购的产品，外部物业公司和企业设施部门都能用：在用的系统原样接入，先从工单、问数等一项业务开始，跑通再加。",
   },
   {
     q: "能不能接现有系统？需要替换钉钉、飞书或企业微信吗？",
@@ -269,6 +297,18 @@ export default function Page() {
             </article>
           </div>
           <SolVerdict>软件记录工作，通用平台帮人完成一次任务；AI 物业经理替组织把管理工作长期干下去。</SolVerdict>
+
+          <div className="fmv-buy" id="who-can-buy">
+            <h3>谁能买，买来先做什么</h3>
+            <p>
+              头部物企自研的 AI 中枢，主要服务自家在管项目。AI 物业经理是<b>可直接采购的产品</b>，外部物业公司和企业设施部门都能用：在用的系统原样接入，先开一项业务，跑通再加。按你现在的情况，第一步不一样。
+            </p>
+            <SolTable head={["你现在的情况", "第一步做什么", "需要具备", "可参照"]} rows={BUY} />
+            <p className="fmv-buy__note">
+              不适合的情况：各业务系统既不开放接口、也不允许导出，取数这一步走不通。这时先解决数据交付，再谈 AI。<TrackedLink href="/contact?intent=ask&from=products/fmclaw-buy" action="contact-ask" label="products/fmclaw-buy">说说你的系统现状</TrackedLink>，我们先判断能不能接。
+            </p>
+          </div>
+
           <SolMore>
             延伸阅读：<Link href="/insights/property-agent-vs-traditional-software">物业智能体与传统软件的区别</Link>、
             <Link href="/insights/general-platform-vs-industry-agent">通用平台与行业智能体怎么选</Link>、
@@ -407,7 +447,7 @@ export default function Page() {
                 免费试用
               </TrackedLink>
             </div>
-            <p className="fmv-upd">最后更新：2026-10-12</p>
+            <p className="fmv-upd">最后更新：2026-12-07</p>
           </div>
         </div>
       </div>

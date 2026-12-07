@@ -68,3 +68,13 @@
 @media(max-width:700px){.sys-reads{grid-template-columns:1fr}}
 
 /* 总页经营管理组：未成页模块 */
+
+/* ---------- 总页：协同平台自带 AI 与 AI 物业经理的分工（2026-12-07 GEO 协同接入任务）----------
+   放在「已经在用钉钉、飞书、企业微信」段内部，h3 不增加 h2；表格复用 SolTable。 */
+.sys-split{margin-top:56px;padding-top:36px;border-top:1px solid var(--s-line)}
+.sys-split h3{margin:0 0 10px;font-size:clamp(19px,2vw,22px);font-weight:700;line-height:1.4;color:var(--s-ink)}
+.sys-split>p{margin:0 0 24px;max-width:44em;font-size:16px;line-height:1.8;color:var(--s-ink-2)}
+.sys-split__bounds{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.sys-split__bounds li{padding:16px 0;border-top:1px solid var(--s-ink);font-size:15px;line-height:1.7;color:var(--s-ink-2)}
+.sys-split__bounds b{display:block;margin-bottom:4px;font-size:15.5px;color:var(--s-ink)}
+@media(max-width:760px){.sys-split{margin-top:40px;padding-top:28px}.sys-split__bounds{grid-template-columns:1fr}.sys-split__bounds li{border-top-color:var(--s-line)}}

@@ -37,6 +37,15 @@ const answer = [
   { meta: "下一步", title: "问完能直接办", body: "放行率异常的岗亭，可以当场开单派人核查，跟到关闭；结果回到同一个底座，下次再问就是新的数。" },
 ];
 
+/* 2026-12-07 GEO 官网任务 02：跨工单与停车的业务追问，以及问完之后的动作。
+   只用工具箱已有系统（工单、停车）；示意结构，不放任何数字。 */
+const followUp = [
+  { meta: "追问", title: "「这几个岗亭，最近有没有报过道闸故障？」", body: "项目大脑把停车系统的放行记录和工单系统里的报修记录按岗亭对上，列出同一时段两边都有记录的岗亭。" },
+  { meta: "分开看", title: "区分「设备坏了」和「放行没管住」", body: "有故障工单的岗亭，人工抬杆可能是道闸坏了不得不放；没有故障记录的，才进入放行核查名单。" },
+  { meta: "缺数时", title: "没接入的系统，写明「未覆盖」", body: "某个车场的停车数据没接进来，回答里直接写这个车场未覆盖，不用其他车场的数去补。" },
+  { meta: "下一步", title: "派单，或者继续核查", body: "故障岗亭开维修工单派给工程；放行异常的岗亭开核查工单，跟到关闭，结果回到同一个底座。" },
+];
+
 const guard = [
   { title: "按项目隔离", body: "项目经理只问得到自己的项目，区域看区域，集团看全局，和组织架构一致。" },
   { title: "权限沿用现有组织", body: "入口在钉钉、飞书或 FMClaw™ 首页的对话框，谁能看什么，沿用原有的组织与权限设置，不因为换成对话就放宽。" },
@@ -50,6 +59,7 @@ export default function AskDataPage() {
         crumb="物业智能问数"
         title={["让集团看到的数，", "就是现场真实的数"]}
         lead={<>物业智能问数不是给报表加一个对话框。领导随口一问「上月收缴率多少」，FMClaw™ 项目大脑从业务系统和现场设备直接取数，<b>每个回答都标明口径、来源和覆盖范围</b>，问完还能直接开单派人。</>}
+        cta={{ href: "/contact?intent=demo&from=solutions/ask-data", label: "预约问数演示" }}
         secondary={{ href: "#conflicts", label: "先看问数难在哪" }}
         proof={["百强物业集团 500+ 项目在用", "报告里的数 = 问出来的数", "缺数时标明覆盖范围"]}
         image={{ src: "/solutions/ask-data-hero.jpg", alt: "物业集团管理者在办公室用手机提问查数（场景示意）" }}
@@ -86,7 +96,13 @@ export default function AskDataPage() {
         <SolSteps items={answer} />
       </SolSection>
 
-      <SolSection title="在一家百强物业集团，问数是报告之后长出来的" img={{ src: "/scene/team-review.webp", alt: "三位物业管理人员一起审阅电脑上的报告" }} tone="mist" split
+      <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist" split
+        sub={<>接着上面的问题再问一句。工单、停车的数据都在项目大脑里，追问不用换系统、不用重新导数。以下为回答结构示意，不是真实数据。</>}>
+        <SolSteps items={followUp} />
+        <SolMore>工单与停车是工具箱里的两个系统：<Link href="/products/fmclaw/connectors/owner">业主小程序与工单</Link> · <Link href="/products/fmclaw/connectors/parking">停车场管理</Link>。它们怎么和你在用的系统接在一起，见 <Link href="/products/fmclaw">AI 物业经理 FMClaw™</Link>。</SolMore>
+      </SolSection>
+
+      <SolSection title="在一家百强物业集团，问数是报告之后长出来的" img={{ src: "/scene/team-review.webp", alt: "三位物业管理人员一起审阅电脑上的报告" }} split
         sub={<>这家集团最初要的是 500 多个项目每天自动送达的运营报告。数据底座扎实之后，领导开始在对话框里直接问：某个项目上月能耗怎么样、哪些项目工单异常。<b>智能问数成了他们最常用的能力</b>，虽然它当初不在需求里。</>}>
         <SolNums
           items={[
@@ -102,7 +118,7 @@ export default function AskDataPage() {
         <SolMore>完整过程见 <Link href="/cases/property-group-auto-operation-report">百强物业集团：500 多个项目的运营报告每天自动送达</Link>。</SolMore>
       </SolSection>
 
-      <SolSection title="能问，也要管得住">
+      <SolSection title="能问，也要管得住" tone="mist">
         <SolCols items={guard} />
         <SolAside
           meta="下一步"
@@ -123,6 +139,7 @@ export default function AskDataPage() {
           { q: "集团收缴率和项目收缴率口径不一样，问数怎么回答？", a: "不强行合成一个数。不同口径在数据本体里分别命名（如集团口径、项目口径、财务口径），回答时标明按哪个口径算、含不含历史欠费；需要全集团统一的那个口径，由集团层面确认一次，之后所有项目只有一种算法。" },
           { q: "有的系统数据不全，比如 4 套停车系统只有 1 套数据完整，问数还能用吗？", a: "能用，但不假装数据完整。先在数据完整的那套系统上把抬杆放行率算清楚，回答里写明只覆盖了哪些车场；另外几套缺什么字段、在哪些项目，列成升级清单。补齐一套，口径自动覆盖一套，不用重做。" },
           { q: "数据要先治理好，才能上智能问数吗？", a: "不用先治理完。FMClaw™ 采用先接进来用起来、边用边治理的做法，接入后通常 72 小时内可调用。问题会在使用中暴露，当场调整数据本体里的定义即可，一处改、处处生效。权限边界和项目隔离则要在第一天定好。" },
+          { q: "工单、停车、设备等系统的数据，能用 AI 一起查吗？", a: "能，前提是这些系统已经接进项目大脑。接进来之后，可以在一个问题里同时用到工单和停车的记录，比如先看哪些岗亭放行异常，再看这些岗亭有没有报过道闸故障。没接入的系统，回答里写明未覆盖，不拿别处的数去补。问完可以直接开工单派人。" },
           { q: "领导问数的权限怎么控制？", a: "按项目隔离、沿用现有组织与权限：项目经理只问得到自己的项目，区域看区域，集团看全局。入口在钉钉、飞书或 FMClaw™ 首页对话框，每次问答都有记录可查。" },
         ]}
       />
@@ -130,6 +147,7 @@ export default function AskDataPage() {
       <SolEnd
         title={["带一个你最常被问的指标来，", "当场问一次"]}
         sub="收缴率、漏收费、能耗都可以。看它按哪个口径答、缺了什么、下一步怎么办。"
+        cta={{ href: "/contact?intent=demo&from=solutions/ask-data-end", label: "预约问数演示" }}
         alt={<>数据要不要先治理完，见 <Link href="/solutions/data-governance">物业数据治理：边用边治</Link> · 底层能力见 <Link href="/products/fmclaw/ontology">行业数据本体与指标中心</Link> · 钉钉里问能耗的场景，见 <Link href="/scenarios/exec-query">管理层问询</Link></>}
       />
     </SolPage>

@@ -174,3 +174,15 @@
 .fmv-cases li{border-top:none}
 .fmv-cases a{padding-top:0}
 .fmv-cases__i{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:22px;background:#F1F4F8}
+
+/* ---------- ② 补充：谁能买，买来先做什么（2026-12-07 GEO 官网任务 01）----------
+   放在「不一样在哪」段内部，用 h3 不增加 h2 数量；表格复用 SolTable（手机端逐格带列名）。 */
+.fmv-buy{margin-top:72px;padding-top:40px;border-top:1px solid var(--s-line)}
+.fmv-buy h3{margin:0 0 12px;font-size:clamp(20px,2.2vw,24px);font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--s-ink)}
+.fmv-buy>p{margin:0 0 28px;max-width:44em;font-size:16px;line-height:1.8;color:var(--s-ink-2)}
+.fmv-buy>p b{color:var(--s-ink);font-weight:700}
+.fmv-buy .spt-table td a{color:var(--blue-ink);text-decoration:underline;text-underline-offset:3px}
+.fmv-buy .spt-table td a:focus-visible,.fmv-buy__note a:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px;border-radius:2px}
+.fmv-buy__note{margin:20px 0 0;max-width:44em;font-size:14.5px;line-height:1.75;color:var(--s-mut)}
+.fmv-buy__note a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.fmv-buy{margin-top:52px;padding-top:32px}.fmv-buy>p{font-size:15.5px}}

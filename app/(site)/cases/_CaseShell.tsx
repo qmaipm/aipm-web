@@ -314,9 +314,10 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/ai-service/cleaning", label: "AI 清洁服务" },
     { href: "/cobuild", label: "政企共建人工智能产业" },
   ],
+  // 2026-12-07 GEO：补回工单页（原来只有工单页 → 本案例单向），名称对齐工具箱现行命名
   "property-group-chat-ai-service": [
     { href: "/ai-service/customer-service", label: "AI 客服管家" },
-    { href: "/products/fmclaw/connectors", label: "第三方平台连接器" },
+    { href: "/products/fmclaw/connectors/owner", label: "业主小程序与工单系统" },
   ],
   "property-group-auto-operation-report": [
     { href: "/products/fmclaw/ontology", label: "FM 数据本体" },
