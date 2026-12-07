@@ -58,6 +58,7 @@ const ROUTES = [
   "/products/fmclaw/connectors/contracts",
   "/products/fmclaw/connectors/space",
   "/products/fmclaw/agent-runtime",
+  "/products/fmclaw/compare",
   "/products/iot",
   "/products/robots",
   "/solutions",

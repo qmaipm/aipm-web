@@ -45,6 +45,7 @@ export const MENU: MenuItem[] = [
             ],
           },
           { label: "控制台", href: "/products/fmclaw/agent-runtime", small: "权限、运行、审计与人工接管" },
+          { label: "产品对比", href: "/products/fmclaw/compare", small: "和灵石、零号、WorkBuddy 的区别" },
         ],
       },
       {
@@ -210,6 +211,7 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
       { label: "AI 物业经理 FMClaw™", href: "/products/fmclaw" },
       { label: "项目大脑", href: "/products/fmclaw/ontology" },
       { label: "工作流引擎", href: "/products/fmclaw/workflow-engine" },
+      { label: "产品对比", href: "/products/fmclaw/compare" },
       { label: "AI 物业管理系统（工具箱）", href: "/products/fmclaw/connectors" },
       { label: "业主小程序与工单", href: "/products/fmclaw/connectors/owner" },
       { label: "物业收费系统", href: "/products/fmclaw/connectors/billing" },

@@ -1,0 +1,32 @@
+/* 产品横向对比页（2026-12-07）。全部样式 scoped 在 .cmpx 内，只补模板没有的：
+   五列对比表的列宽与首列强调、FAQ 段斑马纹、资料来源段。 */
+
+/* 五列表：首列为对比项，第二列为我方（只加粗不上色，避免营销感） */
+.cmpx #table .spt-table{table-layout:fixed;font-size:14.5px;line-height:1.7}
+.cmpx #table .spt-table thead th:nth-child(1){width:13%}
+.cmpx #table .spt-table thead th:nth-child(2){width:24%;color:var(--s-ink)}
+.cmpx #table .spt-table thead th:nth-child(n+3){width:21%}
+/* 行标题允许换行：模板默认 nowrap，长标题会压到第二列 */
+.cmpx #table .spt-table tbody th{white-space:normal;word-break:normal}
+.cmpx #table .spt-table td:nth-child(2){color:var(--s-ink);font-weight:600;background:#F7FAFF}
+.cmpx #table .spt-table th,.cmpx #table .spt-table td{padding:16px 14px;overflow-wrap:anywhere}
+@media(max-width:1024px){.cmpx #table .spt-table{font-size:14px}.cmpx #table .spt-table th,.cmpx #table .spt-table td{padding:14px 10px}}
+@media(max-width:700px){
+  /* 模板把表格转成卡片后，caption 仍按 table-caption 排，会被挤成 28px 窄条；改为普通块放到卡片之后 */
+  .cmpx #table .spt-table{display:flex;flex-direction:column}
+  .cmpx #table .spt-table tbody{order:1}
+  .cmpx #table .spt-table caption{order:2;display:block;width:auto;padding-top:12px}
+  .cmpx #table .spt-table td:nth-child(2){background:none;padding:10px 12px;margin-left:-12px;margin-right:-12px;border-left:3px solid var(--s-blue)}
+}
+
+/* 斑马纹：when（白）之后 FAQ 走雾灰，资料来源回白 */
+.cmpx .seo-faq{background:var(--s-mist);border-top:none}
+
+/* 资料来源 */
+.cmpx-src{padding:72px 0 24px;background:var(--s-paper)}
+.cmpx-src h2{margin:0 0 18px;font-size:20px;font-weight:700;color:var(--s-ink)}
+.cmpx-src ol{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:14px;line-height:1.7;color:var(--s-ink-2);max-width:60em}
+.cmpx-src p{margin:20px 0 0;max-width:52em;font-size:13.5px;line-height:1.75;color:var(--s-mut)}
+.cmpx-src a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cmpx-src a:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px;border-radius:2px}
+@media(max-width:700px){.cmpx-src{padding:56px 0 16px}}

@@ -212,6 +212,19 @@ const OWNER_CTA = {
   label: "申请业主项目诊断",
 };
 const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
+  // 2026-12-07 数据治理与数据本体
+  "data-governance-before-ai": {
+    title: "带一个口径打架的指标来，当场边用边治一次",
+    description: "收缴率、漏收费都可以。看问题在哪暴露、怎么调、调完谁跟着变。",
+    href: "/solutions/data-governance",
+    label: "看物业数据治理",
+  },
+  "what-is-property-data-ontology": {
+    title: "看项目大脑怎么把十几个系统的数据读成一套业务",
+    description: "已有系统和 IoT 原样接入，口径统一后，问数、报告和工作流用的是同一个数。",
+    href: "/products/fmclaw/ontology",
+    label: "看项目大脑",
+  },
   // 2026-10-29 经营管理系统第二批文章
   "how-to-set-inventory-alert": {
     title: "库存到线自动提采购，比完价再给你批",
