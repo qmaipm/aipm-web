@@ -119,7 +119,7 @@ export default function SmartBuildingPage() {
           href="/partners/smart-building"
           linkText="集成商与设计院，看智慧楼宇 AI 伙伴"
         />
-        <SolMore>延伸阅读：<Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
+        <SolMore>延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">改造方案的五个步骤</Link> · <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq

@@ -58,6 +58,18 @@ export function FigRow({
 
 // 文章 → AI 物业服务工种页回链（内链闭环：研究文章把读者引向对应服务页）
 const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
+  "smart-building-systems-list": [
+    { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
+    { href: "/products/fmclaw/connectors/building", label: "楼宇自控连接器" },
+  ],
+  "ibms-bms-bas-difference": [
+    { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
+    { href: "/products/fmclaw/ontology", label: "行业数据本体" },
+  ],
+  "smart-building-ai-retrofit-plan": [
+    { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
+    { href: "/partners/smart-building", label: "智慧楼宇 AI 伙伴" },
+  ],
   "ai-applications-and-solutions-in-property-management": [
     { href: "/products/fmclaw", label: "FMClaw™ 平台" },
     { href: "/agents", label: "物业管理智能体矩阵" },
@@ -212,6 +224,25 @@ const OWNER_CTA = {
   label: "申请业主项目诊断",
 };
 const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
+  // 2026-12-07 智慧楼宇专项：业主读者导向方案页，CTA 不放价格
+  "smart-building-systems-list": {
+    title: "带一份楼里的系统清单来，看哪些能先用起来",
+    description: "有哪些子系统、哪家厂商、哪些部位还靠人巡检，列出来就够。",
+    href: "/solutions/smart-building",
+    label: "看智慧楼宇 AI 改造",
+  },
+  "ibms-bms-bas-difference": {
+    title: "已有的 IBMS 不用换，在上面加一层",
+    description: "把告警派单、复核、数据恢复才关单这一段接上。",
+    href: "/solutions/smart-building",
+    label: "看智慧楼宇 AI 改造",
+  },
+  "smart-building-ai-retrofit-plan": {
+    title: "省级公共文化场馆：12 个已建系统，9 周上线",
+    description: "接进来、补盲点、管起来，看一个已上线项目的完整过程。",
+    href: "/cases/provincial-cultural-venue-smart-building",
+    label: "看案例",
+  },
   // 2026-12-07 数据治理与数据本体
   "data-governance-before-ai": {
     title: "带一个口径打架的指标来，当场边用边治一次",

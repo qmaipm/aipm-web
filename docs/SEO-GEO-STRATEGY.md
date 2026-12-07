@@ -247,6 +247,9 @@
 | 智慧楼宇 AI / 智慧楼宇改造 / 智慧楼宇系统 / 楼宇 AI 化改造 | /solutions/smart-building | 业主：信息化、设施运维、标准化（SOP）部门 |
 | 智慧楼宇案例 / 文博场馆智慧运维 / 公共建筑智慧运维 | /cases/provincial-cultural-venue-smart-building | 业主决策者 |
 | 智慧楼宇 集成商 AI / 招标 智能体 大模型 楼宇 | /partners/smart-building（原 /partners/agent-park，301） | 集成商、弱电总包、设计院 |
+| 智慧楼宇包括哪些系统 / 智慧楼宇系统有哪些 / 智慧楼宇什么意思 | /insights/smart-building-systems-list | 业主、学习研究 |
+| IBMS 和 BMS / IBMS 系统和 BAS 系统区别 / IBMS 系统是什么 | /insights/ibms-bms-bas-difference | 信息化、设施运维 |
+| 智慧楼宇改造方案 / 智慧楼宇改造项目 | /insights/smart-building-ai-retrofit-plan | 业主三部门、集成商 |
 | 楼宇自控 闲置 / 楼宇自控 盘活 | /products/fmclaw/connectors/building、/insights/why-building-automation-systems-sit-idle（均已回链方案页） | 设施运维 |
 
 纪律：
