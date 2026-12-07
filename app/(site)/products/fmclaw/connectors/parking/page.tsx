@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SolTable } from "../../../../solutions/_tpl/Sol";
 import { SysPage } from "../_SysPage";
@@ -56,6 +57,14 @@ export default function Page() {
         sub: "每天固定五项，项目经理看一眼就知道停车场昨天怎么样、今天要处理什么。",
         body: <SolTable head={["日报项目", "写什么"]} rows={REPORT} />,
       }}
+      uses={{
+        rows: [
+          { k: "日报", pm: "每天早上停车日报发到项目经理手机", owner: "车场收入和流量每天有数" },
+          { k: "漏收", pm: "违规抬杆列出来，当天核查", owner: "异常放行有记录，收入差异可追溯" },
+          { k: "车位", pm: "长时间停放提醒，核实僵尸车", owner: "车位使用情况用于经营决策" },
+        ],
+        more: <>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>；物业公司各部门的用法，见 <Link href="/solutions/property-companies">物业公司 · 设施服务商</Link>。</>,
+      }}
       compare={[
         { k: "看数据", before: "项目经理自己登录停车系统查", after: "日报每天早上发到手机上" },
         { k: "写日报", before: "人从系统导数、填模板", after: "AI 自动写好" },
@@ -70,6 +79,7 @@ export default function Page() {
       reads={[{ href: "/insights/parking-daily-report-template", title: "停车场日报怎么写？每天必看的五项数据（附模板）" }, { href: "/insights/parking-fee-evasion-prevention", title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理" }]}
       serviceDesc="停车场管理系统：车牌识别、道闸、临停计费、月卡、访客车；AI 每天自动生成停车日报发给项目经理，含收费、进出流量、在场车辆、长时间停放与违规抬杆。"
       faq={[
+        { q: "物业公司和业主用停车场管理系统，有什么不同？", a: "用的是同一份进出和收费数据。物业公司关心现场：每天的停车日报、违规抬杆核查、长时间停放提醒、道闸故障派单。业主关心经营：车场收入和流量每天有数、异常放行和收入差异可追溯、车位使用情况。两边看到的数一致，不用各自对账。" },
         { q: "停车场管理系统怎么选？", a: "先看三件事：硬件能不能用现有的（道闸、相机）；收费能不能线上、能不能和物业费一起管；数据要不要人去看。如果项目经理没时间登录系统看数据，就选能自动出日报、主动推送的系统，把收费、流量、违规抬杆、长时间停放每天送到手机上。" },
         { q: "停车场日报一般写什么？", a: "常见的是五项：收费情况、车辆进出流量、在场车辆统计、长时间停放车辆、违规抬杆。前两项看经营，后三项看要处理的事。这里的日报每天由 AI 自动生成，早上发给项目经理。" },
         { q: "能防止停车场逃费、漏收吗？", a: "能发现。每一次抬杆都和缴费、放行记录比对，对不上的按时间和出入口列在日报里，便于当天核查。是否追缴、怎么处理，由项目上决定。" },

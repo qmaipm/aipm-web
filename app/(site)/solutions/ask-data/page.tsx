@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
-import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd, SolTable } from "../_tpl/Sol";
 
 // 物业智能问数（2026-10）。与 /solutions/data-governance 成对：本页回答「问数怎么做才可信」，
 // 治理页回答「数据要不要先治理完」。通用词「智能问数」被 ChatBI 厂商占位，本页主打行业词：物业智能问数 / 物业集团 AI 问数。
@@ -118,6 +118,17 @@ export default function AskDataPage() {
         <SolMore>完整过程见 <Link href="/cases/property-group-auto-operation-report">百强物业集团：500 多个项目的运营报告每天自动送达</Link>。</SolMore>
       </SolSection>
 
+      <SolSection id="owner-report" title="业主方也在用：给上级汇报楼里的情况"
+        sub={<>楼宇业主和园区运营方常被问的是能耗、车场和外包服务。系统接进来后，同样一句话问出来，口径与物业公司看到的一致。</>}>
+        <SolTable head={["常被问到", "数据来自"]} rows={[
+          ["上个月哪栋楼能耗最高，比去年怎样", <><Link href="/products/fmclaw/connectors/building">楼宇自控与设备能耗</Link></>],
+          ["车场收入有没有异常放行", <><Link href="/products/fmclaw/connectors/parking">停车场管理系统</Link></>],
+          ["外包服务这周做够了没有", <><Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/solutions/property-service-oversight">监督与考核</Link></>],
+          ["告警有没有处理完", <><Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link></>],
+        ]} />
+        <SolMore>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>。</SolMore>
+      </SolSection>
+
       <SolSection title="能问，也要管得住" tone="mist">
         <SolCols items={guard} />
         <SolAside
@@ -134,6 +145,7 @@ export default function AskDataPage() {
         serviceName="物业智能问数"
         serviceDesc="FMClaw™ 项目大脑从物业业务系统与现场设备直接取数，回答标明口径、来源与覆盖范围，问完可直接开单派人。"
         items={[
+          { q: "楼宇业主能用智能问数给上级汇报吗？", a: "能。楼宇自控、能耗、停车、服务感知这些系统接进项目大脑后，业主方可以直接问能耗同比、车场收入异常、外包服务完成情况、告警处理进度，回答带口径和来源。业主和物业公司看到的是同一份数据，汇报时不用再对数。" },
           { q: "什么是物业智能问数？", a: "物业智能问数，是让物业集团的管理者用一句自然语言直接查经营与运营数据，比如收缴率、能耗、工单异常、停车漏收费，系统从业务系统和现场设备取数作答。可信的回答应包含四部分：结论、按哪个口径算、数据来源与覆盖范围、下一步可以做什么。" },
           { q: "物业智能问数和 ChatBI、问数助手有什么区别？", a: "ChatBI 和多数问数助手是在已经整理好的数仓或预制指标上加一个对话框，预制指标之外往往答不了。FMClaw™ 项目大脑的数来自业务系统和门禁、停车、能耗等现场设备，口径写在数据本体里，回答时标明口径与覆盖范围；问完还能直接开单派人，跟到关闭。" },
           { q: "集团收缴率和项目收缴率口径不一样，问数怎么回答？", a: "不强行合成一个数。不同口径在数据本体里分别命名（如集团口径、项目口径、财务口径），回答时标明按哪个口径算、含不含历史欠费；需要全集团统一的那个口径，由集团层面确认一次，之后所有项目只有一种算法。" },

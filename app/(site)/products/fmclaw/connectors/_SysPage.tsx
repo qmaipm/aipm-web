@@ -26,6 +26,8 @@ export type SysProps = {
   aiImg: { src: string; alt: string };
   /** AI 板块之后的补充内容（如停车日报样表、门禁适用场景） */
   extra?: { title: string; sub?: ReactNode; body: ReactNode };
+  /** 2026-12-07：同一份数据，物业公司与业主两种用法（门禁、停车、楼宇自控）。 */
+  uses?: { rows: { k: string; pm: ReactNode; owner: ReactNode }[]; more?: ReactNode };
   compare: { k: string; before: ReactNode; after: ReactNode }[];
   links: { title: string; body: ReactNode; href?: string; linkText?: string }[];
   ui?: { src: string; alt: string; caption: string; w: number; h: number };
@@ -96,6 +98,14 @@ export function SysPage(p: SysProps) {
       {p.extra && (
         <SolSection title={p.extra.title} sub={p.extra.sub}>
           {p.extra.body}
+        </SolSection>
+      )}
+
+      {p.uses && (
+        <SolSection id="uses" title="物业公司怎么用，业主怎么用" tone={p.extra ? "mist" : undefined}
+          sub="同一份数据，两边看的重点不同。">
+          <SolCompare labels={["物业公司怎么用", "业主怎么用"]} rows={p.uses.rows.map((r) => ({ k: r.k, before: r.pm, after: r.owner }))} />
+          {p.uses.more && <SolMore>{p.uses.more}</SolMore>}
         </SolSection>
       )}
 

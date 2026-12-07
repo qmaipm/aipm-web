@@ -211,3 +211,21 @@
 2. 新建「物业服务监管与考核」页是否同意？它卖的是软件（监管工具），不是物业服务。
 3. 「管理流程自动化」先链工作流引擎页、不新建，是否同意？
 4. 身份页路径用 `/solutions/property-companies` 和 `/solutions/owners` 是否可以？
+
+---
+
+## 七、实施与验收（2026-12-07，一至三期全部完成）
+
+| 项 | 结果 |
+|---|---|
+| 导航 | 只改「智能体解决方案」分组：企业转型 / 物业公司 · 设施服务商（8 部门，`links` 下挂）/ 楼宇业主 · 园区运营方（4 部门）/ 底部三链接。顶部其他栏目、页脚、AI 物业服务未动 |
+| 新建 | `/solutions/property-companies`、`/solutions/owners`、`/solutions/property-service-oversight`（h1 物业服务监督与考核） |
+| 重写 | `/solutions` 总览；`/solutions/cost`、`/quality`、`/subcontract`（改名「供应商与分包管理」，路径不变） |
+| 补段落 | 门禁、停车、楼宇自控三个系统页加「物业公司怎么用，业主怎么用」+ 1 问 FAQ（`_SysPage` 新增可选 `uses`）；智能问数加业主汇报段 + 1 问 FAQ；智慧楼宇加业主部门入口 |
+| 代码绘制图 | `_tpl/Diagrams.tsx`：HubDiagram（部门/已建系统 → 行业数据本体 → 部门）、HandoffLane（跨部门泳道，琥珀 = 人做决定）、EvidenceChain（考核四步）。HTML 文字可检索，窄屏自动改纵向 |
+| 生成图 | 3 张首屏实景图（gpt-image-2.5，4 张参考图），1600×1200 webp；对照表与四象限放大检查：无可读文字、数字、标识 |
+| 真实界面 | 物业公司页用 `app-screenshot.webp`（此前站内未用）；监督考核页用 `qa-system.png` + `op-sensor.webp`；业主页用 `op-sensor.webp` + `cultural-venue-sensor.jpg` |
+| 数字 | 只用 §4a 白名单。草稿箱「降本 10–20%」「投诉率下降 60%」不在白名单，未发布；原分包页示例指标与「260 人/天/月」已删除；爱物管 69→5 带「小规模自营验证」口径 |
+| 措辞 | 不写业主组织名称，统称「业主」；禁用词 0（含原 quality 页「闭环」「管控」已改写）；单句 ≤60 字（description 除外）；无感叹号；无破折号 |
+| 检查 | build28 BUILD_EXIT=0；12 页 1440/390 scrollWidth 无溢出；无页面报错；站内链接 103 个全部 200；FAQPage 各页 5–8 问；三个新页 BreadcrumbList；cases:lint 13/13 |
+| SEO | sitemap 加 3 个新页；llms.txt 改总览描述、加 3 个新页条目 |

@@ -93,6 +93,7 @@ export default function SmartBuildingPage() {
 
       <SolSection title="一栋楼，三个部门各用各的" img={{ src: "/scene/park-lowvolt.webp", alt: "两位工程师在弱电机房对照系统图纸" }}>
         <SolCols items={depts} />
+        <SolMore>按业主方部门看：<Link href="/solutions/owners#it">信息化部</Link> · <Link href="/solutions/owners#fm">物业 / 设施管理部</Link> · <Link href="/solutions/owners#asset">经营与资产管理部</Link>。外包物业怎么考核，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link>。</SolMore>
       </SolSection>
 
       <SolSection id="steps" title="三步上线，接进来、补盲点、管起来" tone="mist" split

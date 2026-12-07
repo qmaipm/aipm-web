@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SysPage } from "../_SysPage";
 
@@ -42,6 +43,14 @@ export default function Page() {
         { title: "异常直接变工单", body: "比如夜间用水突增、某个区域持续漏水，数据可靠的直接生成工单派给工程人员，修好后再核对一次数据。" },
         { title: "有接口就能下发指令", body: "设备有控制接口的，可以远程调空调温度、开关照明；涉及安全和成本的操作，先经人批准再执行。" },
       ]}
+      uses={{
+        rows: [
+          { k: "告警", pm: "异常直接变工单，派到工程人员", owner: "告警有没有处理完，一眼能看到" },
+          { k: "能耗", pm: "夜间空转、用水突增单独标出", owner: "按楼栋、设备、时段看能耗同比环比" },
+          { k: "已建系统", pm: "设备数据和巡检计划放在一起核", owner: "已建系统只读接入，原厂商继续运行" },
+        ],
+        more: <>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link> 与 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>。</>,
+      }}
       compare={[
         { k: "告警", before: "大量告警堆在后台，靠人一条条看", after: "AI 自动比对，按轻重排好，真问题直接派单" },
         { k: "漏水", before: "等巡检或业主报修才发现", after: "用水数据异常自动发现，直接生成工单" },
@@ -62,6 +71,7 @@ export default function Page() {
       reads={[{ href: "/solutions/smart-building", title: "智慧楼宇 AI 改造：不换系统，已建楼宇加一层 AI" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }]}
       serviceDesc="楼宇自控与设备能耗系统：空调、照明、给排水、电梯、消防、水电表与视频数据统一接入；同比环比自动分析，异常直接生成工单；有接口的设备可远程下发指令。"
       faq={[
+        { q: "物业公司和业主用楼宇自控与能耗系统，有什么不同？", a: "用的是同一份设备和能耗数据。物业公司关心运维：设备异常直接变工单，巡检和设备数据一起核。业主关心资产和成本：已建系统只读接入、原厂商继续运行，能耗按楼栋、设备、时段做同比环比，告警是否处理完一眼可见。" },
         { q: "楼宇自控系统闲置了，怎么盘活？", a: "多数闲置不是设备坏了，而是没人看、改不动、和别的系统不通。盘活的办法是先把数据接出来：不改原有控制逻辑，把各子系统的数据接进同一个平台，由 AI 做比对和告警分诊，真正要处理的事直接派单。用起来之后，再按需要逐步做远程调控。" },
         { q: "要换掉原来的楼宇自控系统吗？", a: "不用。原有设备和楼宇自控系统照常运行，只是把数据接进来；有控制接口的设备，可以在授权后远程下发指令。" },
         { q: "能做能耗分析吗？", a: "能。水电表和能耗数据按楼栋、设备、时段自动做同比、环比，能耗突增、夜间空转这类情况单独标出，便于找到浪费在哪。" },
