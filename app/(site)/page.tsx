@@ -92,9 +92,9 @@ export default function Home() {
         zh={<><span className="nb">让智能，</span><span className="nb">走进物理世界</span></>}
         note={<>我们分三步走：先把楼宇盘活，再让数据流通、智能体办事，最后由项目大脑带机器人上岗。物业与设施管理无处不在，是这三步最自然的落点。</>}
         chapters={[
-          { no: "01 楼宇", title: "Building AI：先把楼宇盘活", body: <>楼里已建的暖通、照明、安防、门禁、能耗等系统，和今后还要投入的智能设施，接进同一个数据底座。上一代的智能化投资不再闲置，数据开始流通。</>, link: <Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link> },
-          { no: "02 智能体", title: "数据流通起来，智能体把事办完", body: <>行业数据在本地高效流通。AI 智能体接手物业服务、设备运维、产业与用户服务，从发现问题、派单处理到复核，一路跟到结果。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
-          { no: "03 机器人", title: "项目大脑，带机器人和具身智能上岗", body: <>智能体在项目里跑出来的经验，沉淀成项目大脑。它知道该去哪、先做什么、做到什么算完，再去调度机器人和具身智能。这些现场数据，也在为<Link href="/partners/embodied-ai-data">具身智能与物理 AI 提供训练数据</Link>。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
+          { no: "01 楼宇", title: "Building AI：先把楼宇盘活", body: <>楼里已建的暖通、照明、安防、门禁、能耗等系统，和今后还要投入的智能设施，统一接进 FMClaw™ 行业数据本体；靠人工巡检的部位，加装传感器补盲。上一代的智能化投资不再闲置，数据开始流通。</>, link: <><Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link><Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link></> },
+          { no: "02 智能体", title: "数据流通起来，智能体把事办完", body: <>楼宇与业务数据在本体上统一建模、本地流通。AI 智能体接手物业服务、设备运维、产业与用户服务，从发现问题、派单处理到复核，一路跟到结果。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
+          { no: "03 机器人", title: "项目大脑，带机器人和具身智能上岗", body: <>智能体在本体上跑出来的经验，沉淀成项目大脑。它知道该去哪、先做什么、做到什么算完，再去调度机器人和具身智能。这些现场数据，也在为<Link href="/partners/embodied-ai-data">具身智能与物理 AI 提供训练数据</Link>。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
         ]}
         close="每一步都在为下一步攒数据：楼宇盘活了，智能体才有事可办；智能体跑熟了，机器人才知道该做什么。"
         film={

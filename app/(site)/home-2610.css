@@ -26,7 +26,7 @@
 .solhome .h-vision__ch h3{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:#fff}
 .solhome .h-vision__ch p{margin:4px 0 0;font-size:14px;line-height:1.7;color:rgba(255,255,255,.66)}
 .solhome .h-vision__ch p a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
-.solhome .h-vision__ch .go{display:block;margin-top:6px;opacity:0;transition:opacity .45s ease}
+.solhome .h-vision__ch .go{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px;opacity:0;transition:opacity .45s ease}
 .solhome .h-vision__ch>li.is-on .go,.solhome .h-vision[data-stage="4"] .h-vision__ch .go,.solhome .h-vision:not([data-mode="scroll"]) .h-vision__ch .go{opacity:1}
 .solhome .h-vision__ch .go a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#6FA8FF}
 .solhome .h-vision__art{position:relative;height:min(64vh,580px);min-height:320px}

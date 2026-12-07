@@ -3,54 +3,58 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * 首页愿景段（2026-12-07 重写）：全站唯一的深色重点段，讲启盟「三步走」。
- * 滚动驱动的画布，三幕与左侧三章同步：
- *   ① 盘活楼宇（Building AI）：楼里各管各的子系统（虚线框 = 信息孤岛）依次点亮，
- *      连进同一条「数据底座」；虚线方块是今后还要新增的系统，同样接进来。数据粒子开始流动。
- *   ② 数据流通 · 智能体办事：数据进入 AI 智能体中枢，三条业务线（物业服务 / 设备运维 / 产业与用户服务）
- *      各自循环「发现 → 派单 → 处理 → 复核」，楼里对应位置先亮蓝色告警环，办完亮绿色。
- *   ③ 项目大脑 · 机器人：中枢变成「项目大脑」，沿干线向地面下发指令，
- *      机器人按规划路径出发、到点完成（绿色），具身智能接手现场劳动。
- * 只用一个强调色（蓝）+ 完成色（绿），其余为白色不同透明度。
- * 降级：窄屏 / 无 sticky 空间时，进入视口后自动播放一遍；prefers-reduced-motion 直接静态呈现终态。
+ * 首页愿景段（2026-12-07 第二版）：全站唯一的深色重点段，讲启盟「三步走」。
+ * 2.5D 等轴场景，滚动驱动，三幕与左侧三章同步：
+ *   ① 盘活楼宇（Building AI）：玻璃楼体里各管各的子系统依次点亮，沿楼层接进中央竖井；
+ *      顶上虚线的一层是「今后新增的系统」，最后接入。窗户随之亮起（楼活了）。
+ *      竖井出楼，汇入右上方的「FMClaw™ 行业数据本体」：空间 / 设备 / 工单 / 人员 / 能耗 / 合同 六类实体。
+ *   ② 智能体办事：本体下方的智能体面板，三条业务线循环「发现 → 派单 → 处理 → 复核」，
+ *      楼里对应的系统先亮蓝色告警环，复核后亮绿色。
+ *   ③ 项目大脑：本体中心变成项目大脑（光晕 + 轨道），沿右侧指令线下到现场；
+ *      配送机器人、清洁机器人、四足机器人按规划路径出发，到点打勾。
+ * 全部在 680×580 的设计坐标里绘制，整体等比缩放。只用品牌蓝 + 完成绿 + 窗光暖白。
+ * 降级：窄屏 / 无 sticky 空间时进入视口后自动播放一遍；prefers-reduced-motion 直接静态呈现终态。
  */
 
 type Chapter = { no: string; title: string; body: ReactNode; link: ReactNode };
 type RGB = [number, number, number];
+type Pt = { x: number; y: number };
+type Path = { pts: Pt[]; seg: number[]; len: number };
 
 const BLUE: RGB = [111, 168, 255];
 const GREEN: RGB = [61, 214, 165];
+const WARM: RGB = [255, 228, 186];
 const BG = "#0B1714";
 
-const col = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, a)})`;
-const wht = (a: number) => `rgba(255,255,255,${Math.max(0, a)})`;
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const ease = (v: number) => v * v * (3 - 2 * v);
-const easeIO = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+const DW = 680, DH = 580;
+const K = 54, CX = K * Math.cos(Math.PI / 6), SY = K * 0.5;
+const OX = 210, OY = 330;
+const FA = 3, FB = 2.2;            // 楼体占地（等轴坐标）
+const NF = 8, FH = 0.55;           // 层数 / 层高
+const TOP = NF * FH, GTOP = TOP + FH; // 屋面 / 新增层顶
+const HX = 510, HY = 128, HR = 14, RX = 82, RY = 50; // 本体中心与实体环
+const PX0 = 392, PX1 = 640, PT = 204, RH = 38;      // 智能体面板
+const RAILX = 656;
 
-/* 楼里的子系统：f = 楼层（0 为首层），u = 横向位置（0..1），nu = 今后新增 */
-const SYS: { k: string; f: number; u: number; nu?: boolean }[] = [
-  { k: "暖通", f: 7, u: 0.1 },
-  { k: "照明", f: 6, u: 0.44 },
-  { k: "电梯", f: 5, u: 0.1 },
-  { k: "安防", f: 4, u: 0.48 },
-  { k: "能耗", f: 3, u: 0.12 },
-  { k: "消防", f: 2, u: 0.46 },
-  { k: "门禁", f: 1, u: 0.14 },
-  { k: "停车", f: 0, u: 0.08 },
-  { k: "新增", f: 7, u: 0.6, nu: true },
-  { k: "新增", f: 3, u: 0.62, nu: true },
+const SYS = ["停车", "门禁", "消防", "能耗", "安防", "电梯", "照明", "暖通"]; // 由下到上
+const ENT = [
+  { k: "设备", ang: 0 }, { k: "能耗", ang: 60 }, { k: "工单", ang: 120 },
+  { k: "人员", ang: 180 }, { k: "空间", ang: 240 }, { k: "合同", ang: 300 },
 ];
-/* 三条业务线，n = 对应楼里哪个子系统先报出问题 */
 const LANES = [
-  { k: "物业服务", n: 6 },
-  { k: "设备运维", n: 0 },
-  { k: "产业与用户服务", n: 7 },
+  { k: "物业服务", n: 1 },
+  { k: "设备运维", n: 7 },
+  { k: "产业与用户服务", n: 0 },
 ];
 const STEPS = ["发现", "派单", "处理", "复核"];
 
-type Pt = { x: number; y: number };
-type Path = { pts: Pt[]; seg: number[]; len: number };
+const col = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+const wht = (a: number) => `rgba(255,255,255,${Math.max(0, Math.min(1, a))})`;
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => v * v * (3 - 2 * v);
+const easeIO = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+const iso = (x: number, y: number, z = 0): Pt => ({ x: OX + (x - y) * CX, y: OY + (x + y) * SY - z * K });
+
 const mkPath = (pts: Pt[]): Path => {
   const seg: number[] = [];
   let len = 0;
@@ -73,7 +77,17 @@ const at = (p: Path, u: number): Pt => {
   return p.pts[p.pts.length - 1];
 };
 
-const stageOf = (p: number) => (p < 0.1 ? 0 : p < 0.38 ? 1 : p < 0.62 ? 2 : p < 0.86 ? 3 : 4);
+const stageOf = (p: number) => (p < 0.08 ? 0 : p < 0.38 ? 1 : p < 0.62 ? 2 : p < 0.86 ? 3 : 4);
+
+function mulberry(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 export default function VisionStage({
   en, zh, note, chapters, close, film,
@@ -101,30 +115,124 @@ export default function VisionStage({
     const scrollMode = () => window.matchMedia("(min-width: 981px) and (min-height: 640px)").matches && !reduce;
     sec.dataset.mode = scrollMode() ? "scroll" : "auto";
 
-    /* ---------- 几何 ---------- */
-    type Node = { k: string; nu: boolean; x: number; y: number; toBus: Path; toHub: Path; busFrac: number; order: number; bw: number };
-    type Bot = { kind: "bot" | "clean" | "dog"; a: number; b: number; T: number; o: number };
-    let W = 0, H = 0, dpr = 1, FF = "sans-serif";
-    let narrow = false, s = 1, fs = 12;
-    let bx0 = 0, bx1 = 0, by0 = 0, by1 = 0, fh = 0, busX = 0, busBot = 0, sx = 0, hy = 0, R = 12, cx0 = 0, cx1 = 0;
-    let nodes: Node[] = [];
-    let cards: { cy: number; h: number }[] = [];
-    let bots: Bot[] = [];
-
-    const font = (w: number, size: number) => { ctx.font = `${w} ${size}px ${FF}`; };
-    const rr = (x: number, y: number, w: number, h: number, r: number) => {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    /* ---------- 光点贴图（叠加混合） ---------- */
+    const sprite = (c: RGB) => {
+      const s = document.createElement("canvas");
+      s.width = s.height = 64;
+      const g = s.getContext("2d");
+      if (g) {
+        const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, col(c, 1)); gr.addColorStop(0.22, col(c, 0.5)); gr.addColorStop(1, col(c, 0));
+        g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+      }
+      return s;
     };
-    const line = (x1: number, y1: number, x2: number, y2: number) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    const SB = sprite(BLUE), SG = sprite(GREEN), SW = sprite(WARM);
+
+    /* ---------- 静态几何 ---------- */
+    const markers = Array.from({ length: NF + 1 }, (_, i) => {
+      const z = (i + 0.5) * FH;
+      return { k: i < NF ? SYS[i] : "新增系统", ghost: i === NF, z, p: iso(0.35, FB, z), c: iso(1.5, 1.1, z) };
+    });
+    const coreX = iso(1.5, 1.1, 0).x;
+    const routeTail: Pt[] = [{ x: coreX, y: 52 }, { x: HX, y: 52 }, { x: HX, y: HY - HR }];
+    const spinePath = mkPath([markers[0].c, ...routeTail]);
+    const mFull = markers.map((m) => mkPath([m.p, m.c, ...routeTail]));
+    const mInner = markers.map((m) => mkPath([m.p, m.c]));
+    const ents = ENT.map((e) => {
+      const r = (e.ang * Math.PI) / 180;
+      return { k: e.k, x: HX + RX * Math.cos(r), y: HY + RY * Math.sin(r), cos: Math.cos(r), ang: e.ang };
+    });
+    const entPaths = ents.map((e) => mkPath([{ x: HX, y: HY }, { x: e.x, y: e.y }]));
+    const gCorner = iso(6.2, -2.6);
+    const railPts: Pt[] = [{ x: HX + HR, y: HY }, { x: RAILX, y: HY }, { x: RAILX, y: gCorner.y }, gCorner];
+    const railPath = mkPath(railPts);
+    const zone = [iso(3.6, 0.2), iso(6.2, 0.2), iso(6.2, -2.6), iso(3.6, -2.6)];
+    const busPts: Pt[] = [{ x: HX, y: HY + HR }, { x: HX, y: 196 }, { x: PX0 - 8, y: 196 }, { x: PX0 - 8, y: PT + RH * 2.5 }];
+
+    const rnd = mulberry(11);
+    const windows: { p: Pt; f: number; lit: boolean; side: 0 | 1 }[] = [];
+    for (let f = 0; f < NF; f++) {
+      const z = (f + 0.5) * FH;
+      for (let x = 0.78; x < FA - 0.1; x += 0.3) windows.push({ p: iso(x, FB, z), f, lit: rnd() < 0.46, side: 0 });
+      for (let y = 0.22; y < FB - 0.1; y += 0.3) windows.push({ p: iso(FA, y, z), f, lit: rnd() < 0.46, side: 1 });
+    }
+
+    type Bot = { kind: "bot" | "clean" | "dog"; A: [number, number]; C: [number, number]; B: [number, number]; T: number; o: number };
+    const bots: Bot[] = [
+      { kind: "bot", A: [3.9, 0.0], C: [5.9, 0.0], B: [5.9, -1.0], T: 7600, o: 0 },
+      { kind: "clean", A: [4.0, -2.3], C: [4.0, -1.25], B: [5.2, -1.25], T: 8200, o: 2700 },
+      { kind: "dog", A: [4.9, -2.35], C: [5.95, -2.35], B: [5.95, -1.55], T: 7000, o: 5200 },
+    ];
+
+    /* ---------- 视口 ---------- */
+    let W = 0, H = 0, dpr = 1, sc = 1, offX = 0, offY = 0, narrow = false, FF = "sans-serif";
+    let grid: HTMLCanvasElement | null = null;
+    const fz = (b: number) => (narrow ? b * 1.6 : b * Math.max(1, 0.92 / sc));
+    const font = (w: number, b: number) => { ctx.font = `${w} ${fz(b)}px ${FF}`; };
+    const design = () => ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * offX, dpr * offY);
+
+    const buildGrid = () => {
+      grid = document.createElement("canvas");
+      grid.width = canvas.width; grid.height = canvas.height;
+      const g = grid.getContext("2d");
+      if (!g) return;
+      g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * offX, dpr * offY);
+      g.lineWidth = 1;
+      const segA = (mx: number, my: number) => {
+        const d = Math.hypot((mx - 3) / 6.2, (my - 0.2) / 4.6);
+        return 0.085 * Math.pow(Math.max(0, 1 - d), 1.5);
+      };
+      const inside = (x: number, y: number) => x > -0.01 && x < FA + 0.01 && y > -0.01 && y < FB + 0.01;
+      const st = 0.25;
+      for (let gx = -3; gx <= 9.01; gx += 0.5) {
+        for (let y = -4; y < 5; y += st) {
+          if (inside(gx, y + st / 2)) continue;
+          const a = segA(gx, y + st / 2); if (a < 0.004) continue;
+          const p1 = iso(gx, y), p2 = iso(gx, y + st);
+          g.strokeStyle = wht(a); g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.stroke();
+        }
+      }
+      for (let gy = -4; gy <= 5.01; gy += 0.5) {
+        for (let x = -3; x < 9; x += st) {
+          if (inside(x + st / 2, gy)) continue;
+          const a = segA(x + st / 2, gy); if (a < 0.004) continue;
+          const p1 = iso(x, gy), p2 = iso(x + st, gy);
+          g.strokeStyle = wht(a); g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.stroke();
+        }
+      }
+    };
+
+    const build = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      sc = Math.min(W / DW, H / DH);
+      offX = (W - DW * sc) / 2; offY = (H - DH * sc) / 2;
+      narrow = sc < 0.62;
+      FF = getComputedStyle(sec).fontFamily || FF;
+      buildGrid();
+    };
+
+    /* ---------- 绘图工具 ---------- */
+    const line = (a: Pt, b: Pt) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); };
+    const poly = (pts: Pt[], close = true) => {
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      if (close) ctx.closePath();
+    };
     const dot = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
     const ring = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); };
-    const glow = (x: number, y: number, c: RGB, a: number) => {
-      ctx.fillStyle = col(c, 0.18 * a); dot(x, y, 4.2 * s);
-      ctx.fillStyle = col(c, 0.95 * a); dot(x, y, 1.8 * s);
+    const glow = (s: HTMLCanvasElement, x: number, y: number, r: number, a: number) => {
+      if (a <= 0.003) return;
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, a);
+      ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    };
+    const spark = (x: number, y: number, a: number, s = SB) => {
+      glow(s, x, y, 9, 0.75 * a);
+      ctx.fillStyle = wht(0.95 * a); dot(x, y, 1.3);
     };
     const strokeTo = (p: Path, u: number) => {
       if (u <= 0) return;
@@ -141,332 +249,439 @@ export default function VisionStage({
       }
       ctx.stroke();
     };
-    const check = (x: number, y: number, r: number, a: number) => {
-      ctx.fillStyle = col(GREEN, 0.95 * a); dot(x, y, r);
-      ctx.strokeStyle = `rgba(11,23,20,${a})`; ctx.lineWidth = Math.max(1.4, r * 0.28);
-      ctx.beginPath(); ctx.moveTo(x - r * 0.45, y + r * 0.02); ctx.lineTo(x - r * 0.1, y + r * 0.36); ctx.lineTo(x + r * 0.48, y - r * 0.3); ctx.stroke();
+    const rr = (x: number, y: number, w: number, h: number, r: number) => {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     };
-
-    const build = () => {
-      const r = canvas.getBoundingClientRect();
-      W = r.width; H = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      FF = getComputedStyle(sec).fontFamily || FF;
-      narrow = W < 600;
-      s = Math.max(0.8, Math.min(1.2, W / 680));
-      fs = narrow ? 10.5 : 12;
-
-      bx0 = W * 0.04; bx1 = W * 0.46; by0 = H * 0.09; by1 = H * 0.86; fh = (by1 - by0) / 8;
-      busX = W * 0.505; sx = W * 0.57; hy = by0 + fh * 0.5;
-      R = Math.max(10, Math.min(17, W * 0.024));
-      cx0 = sx + 16; cx1 = W * 0.985;
-
-      font(500, fs);
-      let order = 0;
-      busBot = hy;
-      nodes = SYS.map((d) => {
-        const x = bx0 + d.u * (bx1 - bx0) + 6;
-        const y = by1 - (d.f + 0.5) * fh;
-        const tray = y - fh * 0.34; // 走线：沿楼板下方的桥架
-        busBot = Math.max(busBot, tray);
-        const base = [{ x, y }, { x, y: tray }, { x: busX, y: tray }];
-        const toBus = mkPath([...base, { x: busX, y: hy }]);
-        const toHub = mkPath([...base, { x: busX, y: hy }, { x: sx - R, y: hy }]);
-        const busFrac = (toBus.len - toBus.seg[toBus.seg.length - 1]) / toBus.len;
-        return { k: d.k, nu: !!d.nu, x, y, toBus, toHub, busFrac, order: d.nu ? -1 : order++, bw: 14 + ctx.measureText(d.k).width + 8 };
-      });
-
-      const top = hy + R + Math.max(24, H * 0.06);
-      const bottom = by1 - Math.max(40, H * 0.1);
-      const gap = Math.max(7, H * 0.016);
-      const ch = Math.min(54, (bottom - top - gap * 2) / 3);
-      cards = [0, 1, 2].map((i) => ({ cy: top + ch / 2 + i * (ch + gap), h: ch }));
-
-      const bw = bx1 - bx0;
-      bots = [
-        { kind: "bot", a: bx0 + bw * 0.46, b: bx0 + bw * 0.9, T: 7200, o: 0 },
-        { kind: "clean", a: W * 0.53, b: W * 0.73, T: 6600, o: 2300 },
-        { kind: "dog", a: W * 0.79, b: W * 0.955, T: 7800, o: 4700 },
-      ];
+    const check = (x: number, y: number, r: number, a: number) => {
+      if (a <= 0) return;
+      glow(SG, x, y, r * 3, 0.45 * a);
+      ctx.fillStyle = col(GREEN, a); dot(x, y, r);
+      ctx.strokeStyle = `rgba(11,23,20,${a})`; ctx.lineWidth = Math.max(1.3, r * 0.3); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(x - r * 0.42, y + r * 0.02); ctx.lineTo(x - r * 0.1, y + r * 0.34); ctx.lineTo(x + r * 0.45, y - r * 0.3); ctx.stroke();
+      ctx.lineWidth = 1; ctx.lineCap = "butt";
+    };
+    const isoRing = (x: number, y: number, r: number) => {
+      const c = iso(x, y);
+      ctx.beginPath(); ctx.ellipse(c.x, c.y, r * Math.SQRT2 * CX, r * Math.SQRT2 * SY, 0, 0, Math.PI * 2); ctx.stroke();
+    };
+    const box = (x: number, y: number, z: number, dx: number, dy: number, dz: number, al: number) => {
+      const lf = [iso(x, y + dy, z), iso(x + dx, y + dy, z), iso(x + dx, y + dy, z + dz), iso(x, y + dy, z + dz)];
+      const rt = [iso(x + dx, y, z), iso(x + dx, y + dy, z), iso(x + dx, y + dy, z + dz), iso(x + dx, y, z + dz)];
+      const tp = [iso(x, y, z + dz), iso(x + dx, y, z + dz), iso(x + dx, y + dy, z + dz), iso(x, y + dy, z + dz)];
+      poly(lf); ctx.fillStyle = wht(0.62 * al); ctx.fill();
+      poly(rt); ctx.fillStyle = wht(0.4 * al); ctx.fill();
+      poly(tp); ctx.fillStyle = wht(0.96 * al); ctx.fill();
     };
 
     /* ---------- 机器人 ---------- */
-    const drawBot = (bt: Bot, x: number, dir: number, moving: boolean, al: number, time: number) => {
-      const y = by1;
-      if (bt.kind === "clean") {
-        if (moving) {
-          const g = ctx.createLinearGradient(x, 0, x - dir * 34 * s, 0);
-          g.addColorStop(0, wht(0.32 * al)); g.addColorStop(1, wht(0));
-          ctx.fillStyle = g; ctx.fillRect(Math.min(x, x - dir * 34 * s), y - 1.5, 34 * s, 1.5);
-        }
-        ctx.fillStyle = wht(0.92 * al); rr(x - 8 * s, y - 7 * s, 16 * s, 6 * s, 3 * s); ctx.fill();
-        rr(x - 5 * s, y - 10 * s, 10 * s, 4 * s, 2 * s); ctx.fill();
-        ctx.fillStyle = col(BLUE, al); dot(x + dir * 5 * s, y - 4 * s, 1.3 * s);
-      } else if (bt.kind === "dog") {
-        ctx.strokeStyle = wht(0.85 * al); ctx.lineWidth = 1.4 * s;
-        [-7, -4, 4, 7].forEach((o, i) => {
-          const sw = moving ? Math.sin(time / 85 + i * 1.7) * 2.6 * s : 0;
-          line(x + o * s, y - 8 * s, x + o * s + sw, y);
-        });
-        ctx.fillStyle = wht(0.92 * al); rr(x - 9 * s, y - 13 * s, 18 * s, 5.5 * s, 2 * s); ctx.fill();
-        rr(x + dir * 9 * s - 3 * s, y - 16 * s, 6 * s, 4.5 * s, 1.5 * s); ctx.fill();
-        ctx.fillStyle = col(BLUE, al); dot(x + dir * 10.5 * s, y - 14 * s, 1 * s);
+    const drawBot = (bt: Bot, x: number, y: number, axis: "x" | "y", dir: number, moving: boolean, al: number, time: number) => {
+      if (bt.kind === "bot") {
+        box(x - 0.16, y - 0.16, 0, 0.32, 0.32, 0.42, al);
+        poly([iso(x - 0.1, y + 0.161, 0.24), iso(x + 0.1, y + 0.161, 0.24), iso(x + 0.1, y + 0.161, 0.34), iso(x - 0.1, y + 0.161, 0.34)]);
+        ctx.fillStyle = col(BLUE, al); ctx.fill();
+        const t = iso(x, y, 0.42); glow(SB, t.x, t.y, 8, 0.7 * al);
+      } else if (bt.kind === "clean") {
+        const c = iso(x, y), rx = 0.22 * Math.SQRT2 * CX, ry = 0.22 * Math.SQRT2 * SY, h = 0.11 * K;
+        ctx.fillStyle = wht(0.42 * al);
+        ctx.beginPath(); ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI); ctx.lineTo(c.x - rx, c.y - h); ctx.ellipse(c.x, c.y - h, rx, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = wht(0.95 * al); ctx.beginPath(); ctx.ellipse(c.x, c.y - h, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = wht(0.35 * al); ctx.beginPath(); ctx.ellipse(c.x, c.y - h, rx * 0.55, ry * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+        const led = axis === "x" ? iso(x + dir * 0.12, y, 0.11) : iso(x, y + dir * 0.12, 0.11);
+        glow(SB, led.x, led.y, 7, 0.8 * al);
       } else {
-        ctx.fillStyle = wht(0.92 * al); rr(x - 5 * s, y - 15 * s, 10 * s, 14 * s, 3 * s); ctx.fill();
-        ctx.fillStyle = col(BLUE, al); rr(x - 3.2 * s, y - 12.5 * s, 6.4 * s, 3 * s, 1 * s); ctx.fill();
+        const L = 0.25, Wd = 0.1;
+        const bx = axis === "x" ? [x - L, y - Wd, 0.5, 0.2] : [x - Wd, y - L, 0.2, 0.5];
+        ctx.strokeStyle = wht(0.8 * al); ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        const legs: [number, number][] = axis === "x"
+          ? [[x - L + 0.06, y - Wd + 0.03], [x + L - 0.06, y - Wd + 0.03], [x - L + 0.06, y + Wd - 0.03], [x + L - 0.06, y + Wd - 0.03]]
+          : [[x - Wd + 0.03, y - L + 0.06], [x - Wd + 0.03, y + L - 0.06], [x + Wd - 0.03, y - L + 0.06], [x + Wd - 0.03, y + L - 0.06]];
+        legs.forEach(([lx, ly], i) => {
+          const sw = moving ? Math.sin(time / 90 + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0)) * 0.07 : 0;
+          const top = iso(lx, ly, 0.2);
+          const foot = axis === "x" ? iso(lx + sw, ly, 0) : iso(lx, ly + sw, 0);
+          line(top, foot);
+        });
+        ctx.lineCap = "butt"; ctx.lineWidth = 1;
+        box(bx[0], bx[1], 0.2, bx[2], bx[3], 0.13, al);
+        const hx = axis === "x" ? x + dir * (L + 0.02) : x, hy = axis === "y" ? y + dir * (L + 0.02) : y;
+        box(hx - 0.065, hy - 0.065, 0.27, 0.13, 0.13, 0.11, al);
+        const e = iso(hx + (axis === "x" ? dir * 0.07 : 0), hy + (axis === "y" ? dir * 0.07 : 0), 0.33);
+        glow(SB, e.x, e.y, 6, 0.8 * al);
       }
     };
 
     /* ---------- 绘制 ---------- */
     const draw = (p: number, time: number) => {
-      ctx.clearRect(0, 0, W, H);
-      const a = ease(clamp((p - 0.1) / 0.22));
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (grid) ctx.drawImage(grid, 0, 0);
+      design();
+      ctx.textBaseline = "middle";
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1;
+
+      const a = ease(clamp((p - 0.08) / 0.27));
       const b = ease(clamp((p - 0.38) / 0.18));
       const c = ease(clamp((p - 0.62) / 0.18));
       const st = stageOf(p);
-      ctx.textBaseline = "middle";
-      ctx.setLineDash([]);
+      const kM = (i: number) => (i === NF ? clamp((a - 0.62) / 0.25) : clamp((a - i * 0.045) / 0.3));
+      const spineK = clamp(a / 0.86);
+      const kO = clamp((a - 0.74) / 0.26);
 
-      /* 地面 */
-      ctx.strokeStyle = wht(0.16); ctx.lineWidth = 1;
-      line(W * 0.015, by1 + 0.5, W * 0.985, by1 + 0.5);
+      /* 环境光 */
+      const base = iso(1.5, 1.1, 0);
+      ctx.save(); ctx.translate(base.x, base.y + 4); ctx.scale(1, 0.5);
+      glow(SB, 0, 0, 170, 0.07 + 0.1 * a); ctx.restore();
+      glow(SB, HX, HY, 120, 0.1 * kO + 0.16 * c);
 
-      /* 楼体 */
-      ctx.strokeStyle = wht(0.16 + 0.1 * a); ctx.lineWidth = 1;
-      ctx.strokeRect(bx0 + 0.5, by0 + 0.5, bx1 - bx0, by1 - by0);
-      ctx.strokeStyle = wht(0.06);
-      for (let f = 1; f < 8; f++) line(bx0, by1 - f * fh + 0.5, bx1, by1 - f * fh + 0.5);
-      ctx.fillStyle = wht(0.06 + 0.04 * a);
-      for (let f = 0; f < 8; f++) {
-        const y = by1 - (f + 0.5) * fh;
-        for (let x = bx0 + 10; x < bx1 - 6; x += 14) {
-          if (nodes.some((n) => Math.abs(n.y - y) < 2 && x > n.x - 10 && x < n.x + n.bw + 4)) continue;
-          ctx.fillRect(x - 1, y - 1, 2, 2);
-        }
+      /* ③ 现场作业区 */
+      if (c > 0) {
+        poly(zone); ctx.fillStyle = col(BLUE, 0.05 * c); ctx.fill();
+        ctx.setLineDash([2, 4]); ctx.strokeStyle = col(BLUE, 0.4 * c); poly(zone); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = col(BLUE, 0.1 * c);
+        for (let gx = 4.1; gx < 6.2; gx += 0.5) line(iso(gx, 0.2), iso(gx, -2.6));
+        for (let gy = -0.3; gy > -2.6; gy -= 0.5) line(iso(3.6, gy), iso(6.2, gy));
       }
 
-      /* 楼顶说明：从「各管各的」到「接进同一个数据底座」 */
-      font(500, fs);
-      ctx.textAlign = "left";
-      const t1 = clamp(1 - a * 2.2), t2 = clamp((a - 0.55) / 0.3);
-      ctx.fillStyle = wht(0.5 * t1); ctx.fillText(narrow ? "楼里的系统，各管各的" : "楼里的智能系统，各管各的", bx0, by0 - 18);
-      ctx.fillStyle = wht(0.62 * t2); ctx.fillText(narrow ? "已建与新增，接进同一底座" : "已建和新增的系统，接进同一个数据底座", bx0, by0 - 18);
-
-      /* ① 走线 + 数据底座 */
-      const kOf = (n: Node) => (n.nu ? clamp((a - 0.62) / 0.38) : clamp((a - n.order * 0.07) / 0.42));
+      /* 楼体：内部走线与竖井（先画，透过玻璃看） */
       ctx.lineWidth = 1;
-      for (const n of nodes) {
-        const k = kOf(n);
-        if (k <= 0) continue;
-        ctx.setLineDash(n.nu ? [3, 3] : []);
-        ctx.strokeStyle = col(BLUE, 0.4 * k);
-        strokeTo(n.toBus, k * n.busFrac);
-      }
+      markers.forEach((m, i) => {
+        const k = kM(i); if (k <= 0) return;
+        ctx.setLineDash(m.ghost ? [3, 3] : []);
+        ctx.strokeStyle = col(BLUE, 0.5 * k);
+        strokeTo(mInner[i], k);
+      });
       ctx.setLineDash([]);
-      if (a > 0) {
-        ctx.strokeStyle = col(BLUE, 0.55 * a); ctx.lineWidth = 1.6;
-        line(busX, busBot, busX, busBot - (busBot - hy) * a);
+      if (spineK > 0) {
+        ctx.lineWidth = 5; ctx.strokeStyle = col(BLUE, 0.1); strokeTo(spinePath, spineK);
+        ctx.lineWidth = 1.6; ctx.strokeStyle = col(BLUE, 0.85);
+        strokeTo(spinePath, spineK);
         ctx.lineWidth = 1;
-        font(600, fs - 0.5);
-        ctx.textAlign = "center";
-        ctx.fillStyle = col(BLUE, 0.85 * a);
-        const mid = (hy + busBot) / 2 + fh * 0.4;
-        "数据底座".split("").forEach((ch, i) => ctx.fillText(ch, busX + 10 + (narrow ? 0 : 2), mid + (i - 1.5) * (fs + 2)));
       }
 
-      /* 子系统节点 */
-      for (const n of nodes) {
-        const k = kOf(n);
-        font(500, fs);
-        ctx.textAlign = "left";
-        if (!n.nu && k < 1) {
-          ctx.strokeStyle = wht(0.22 * (1 - k)); ctx.setLineDash([2, 3]);
-          rr(n.x - 8, n.y - 9, n.bw + 4, 18, 4); ctx.stroke(); ctx.setLineDash([]);
+      /* 楼体：玻璃面 */
+      const L0 = iso(0, FB), F0 = iso(FA, FB), R0 = iso(FA, 0), B0 = iso(0, 0);
+      const LT = iso(0, FB, TOP), FT = iso(FA, FB, TOP), RT = iso(FA, 0, TOP), BT = iso(0, 0, TOP);
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = wht(0.1);
+      line(B0, BT); line(B0, L0); line(B0, R0); ctx.setLineDash([]);
+      const gl = ctx.createLinearGradient(0, LT.y, 0, F0.y);
+      gl.addColorStop(0, wht(0.06 + 0.02 * a)); gl.addColorStop(1, wht(0.015));
+      poly([L0, F0, FT, LT]); ctx.fillStyle = gl; ctx.fill();
+      const gr2 = ctx.createLinearGradient(0, RT.y, 0, F0.y);
+      gr2.addColorStop(0, wht(0.035 + 0.015 * a)); gr2.addColorStop(1, wht(0.008));
+      poly([F0, R0, RT, FT]); ctx.fillStyle = gr2; ctx.fill();
+      poly([BT, RT, FT, LT]); ctx.fillStyle = wht(0.05 + 0.03 * a); ctx.fill();
+      ctx.strokeStyle = wht(0.07 + 0.03 * a);
+      for (let f = 1; f < NF; f++) { poly([iso(0, FB, f * FH), iso(FA, FB, f * FH), iso(FA, 0, f * FH)], false); ctx.stroke(); }
+      ctx.strokeStyle = wht(0.3 + 0.1 * a);
+      line(L0, LT); line(R0, RT); poly([BT, RT, FT, LT]); ctx.stroke(); poly([L0, F0, R0], false); ctx.stroke();
+      ctx.strokeStyle = wht(0.5 + 0.15 * a); line(F0, FT);
+
+      /* 新增层（虚线 → 接入后实线） */
+      const kg = kM(NF);
+      const LG = iso(0, FB, GTOP), FG = iso(FA, FB, GTOP), RG = iso(FA, 0, GTOP), BG_ = iso(0, 0, GTOP);
+      if (kg > 0) { poly([LT, FT, FG, LG]); ctx.fillStyle = col(BLUE, 0.05 * kg); ctx.fill(); poly([FT, RT, RG, FG]); ctx.fillStyle = col(BLUE, 0.03 * kg); ctx.fill(); }
+      ctx.setLineDash(kg >= 1 ? [] : [3, 3]);
+      ctx.strokeStyle = kg > 0 ? col(BLUE, 0.35 + 0.35 * kg) : wht(0.26);
+      line(LT, LG); line(FT, FG); line(RT, RG); poly([BG_, RG, FG, LG]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* 窗光：楼活了 */
+      for (const w of windows) {
+        const kw = w.lit ? clamp((a * 1.3 - w.f * 0.07 - 0.12) / 0.3) : 0;
+        const x = w.p.x, y = w.p.y;
+        ctx.fillStyle = wht(0.08 * (1 - kw));
+        ctx.fillRect(x - 1.3, y - 2.2, 2.6, 4.4);
+        if (kw > 0) {
+          ctx.fillStyle = col(WARM, (w.side ? 0.5 : 0.7) * kw);
+          ctx.fillRect(x - 1.3, y - 2.2, 2.6, 4.4);
+          glow(SW, x, y, 6, 0.12 * kw);
         }
-        if (k > 0) { ctx.fillStyle = col(BLUE, 0.16 * k); dot(n.x, n.y, 8 * s); }
-        if (n.nu) {
-          ctx.setLineDash([2, 2]); ctx.strokeStyle = k > 0 ? col(BLUE, 0.4 + 0.6 * k) : wht(0.28);
-          ctx.strokeRect(n.x - 3.5, n.y - 3.5, 7, 7); ctx.setLineDash([]);
-          if (k > 0.98) { ctx.fillStyle = col(BLUE, 0.5); ctx.fillRect(n.x - 2, n.y - 2, 4, 4); }
-          ctx.fillStyle = k > 0 ? col(BLUE, 0.5 + 0.4 * k) : wht(0.3);
-        } else {
-          ctx.fillStyle = wht(0.4 * (1 - k)); ctx.fillRect(n.x - 3, n.y - 3, 6, 6);
-          ctx.fillStyle = col(BLUE, k); ctx.fillRect(n.x - 3, n.y - 3, 6, 6);
-          ctx.fillStyle = wht(0.42 + 0.48 * k);
-        }
-        ctx.fillText(n.k, n.x + 9, n.y + 0.5);
       }
 
-      /* 数据粒子 */
-      nodes.forEach((n, i) => {
-        const k = kOf(n);
-        if (k < 1) return;
-        for (let j = 0; j < 2; j++) {
-          const u = (time / 3400 + i * 0.29 + j * 0.5) % 1;
-          const path = b > 0.5 ? n.toHub : n.toBus;
+      /* 系统节点与左侧标签 */
+      const labX = 92;
+      font(500, 11);
+      ctx.textAlign = "right";
+      const capA = clamp(1 - a * 2.4), capB = clamp((a - 0.5) / 0.3);
+      ctx.fillStyle = wht(0.42 * capA); ctx.fillText("各管各的", labX, markers[NF].p.y - 26);
+      ctx.fillStyle = col(BLUE, 0.9 * capB); ctx.fillText("已接入本体", labX, markers[NF].p.y - 26);
+      markers.forEach((m, i) => {
+        const k = kM(i);
+        const { x, y } = m.p;
+        ctx.strokeStyle = k > 0 ? col(BLUE, 0.3 + 0.3 * k) : wht(0.14);
+        ctx.setLineDash(m.ghost && k < 1 ? [2, 2] : []);
+        line({ x: labX + 6, y }, { x: x - 6, y });
+        ctx.setLineDash([]);
+        // 菱形节点
+        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+        if (k > 0) { ctx.fillStyle = col(BLUE, k); ctx.fillRect(-3, -3, 6, 6); }
+        if (k < 1) {
+          ctx.strokeStyle = wht(0.45 * (1 - k)); ctx.setLineDash(m.ghost ? [1.5, 1.5] : []);
+          ctx.strokeRect(-3, -3, 6, 6); ctx.setLineDash([]);
+        }
+        ctx.restore();
+        if (k > 0) glow(SB, x, y, 12, 0.55 * k);
+        font(k > 0.5 ? 600 : 500, 11.5);
+        ctx.textAlign = "right";
+        ctx.fillStyle = m.ghost ? (k > 0 ? col(BLUE, 0.55 + 0.4 * k) : wht(0.36)) : wht(0.4 + 0.52 * k);
+        ctx.fillText(m.k, labX, y + 0.5);
+      });
+
+      /* 数据流：节点 → 竖井 → 本体 */
+      if (!narrow && spineK > 0.5) {
+        font(500, 10.5); ctx.textAlign = "center";
+        ctx.fillStyle = wht(0.42 * clamp((spineK - 0.5) * 2));
+        ctx.fillText("实时接入 · 本地流通", (coreX + HX) / 2, 42);
+      }
+      markers.forEach((m, i) => {
+        if (kM(i) < 1) return;
+        const full = spineK >= 1;
+        const path = full ? mFull[i] : mInner[i];
+        const n = full ? 2 : 1;
+        for (let j = 0; j < n; j++) {
+          const u = ((time * 0.11 + i * 97 + j * (path.len / n)) % path.len) / path.len;
           const q = at(path, u);
-          glow(q.x, q.y, BLUE, a * Math.min(1, (1 - u) * 6, u * 8));
+          spark(q.x, q.y, Math.min(1, u * 10, (1 - u) * 10) * (full ? 1 : 0.7));
         }
       });
 
-      /* ② 智能体中枢 + 三条业务线 */
-      const lastCy = cards[cards.length - 1].cy;
-      if (b > 0) {
-        ctx.strokeStyle = col(BLUE, 0.55 * b); ctx.lineWidth = 1.6;
-        line(busX, hy, busX + (sx - R - busX) * b, hy);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = col(BLUE, 0.32 * b);
-        line(sx, hy + R, sx, hy + R + (lastCy - hy - R) * b);
-      }
-      if (c > 0) {
-        ctx.strokeStyle = col(BLUE, 0.45 * c);
-        line(sx, lastCy, sx, lastCy + (by1 - lastCy) * c);
-      }
-
-      cards.forEach((cd, i) => {
-        const kb = clamp((b - i * 0.14) / 0.5);
-        if (kb <= 0) return;
-        const lane = LANES[i];
-        const u = (time / 4800 + i / 3) % 1;
-        const done = u >= 0.66 && u < 0.97;
-        const x0 = cx0, x1 = cx1, w = x1 - x0, h = cd.h, cy = cd.cy, y0 = cy - h / 2;
-        const two = w < 250;
-
-        ctx.strokeStyle = col(BLUE, 0.32 * kb); line(sx, cy, x0, cy);
-        rr(x0, y0, w, h, 8);
-        ctx.fillStyle = wht(0.04 * kb); ctx.fill();
-        ctx.strokeStyle = done ? col(GREEN, 0.6 * kb) : wht(0.14 * kb); ctx.stroke();
-
-        font(700, narrow ? 11.5 : 13.5);
-        ctx.textAlign = "left";
-        ctx.fillStyle = wht(0.94 * kb);
-        const ly = two ? cy - h * 0.2 : cy + 0.5;
-        ctx.fillText(lane.k, x0 + (two ? 10 : 14), ly);
-        const lw = ctx.measureText(lane.k).width;
-
-        const dy = two ? cy + h * 0.22 : cy - 6;
-        const dx0 = two ? x0 + 14 : x0 + Math.max(w * 0.44, lw + 30);
-        const dx1 = x1 - (two ? 30 : 36);
-        const step = (dx1 - dx0) / 3;
-        const tone = done ? GREEN : BLUE;
-        for (let j = 0; j < 4; j++) {
-          const t0 = 0.06 + j * 0.16;
-          const x = dx0 + j * step;
-          if (j < 3) {
-            ctx.strokeStyle = wht(0.14 * kb); line(x, dy, x + step, dy);
-            const f = clamp((u - t0) / 0.16);
-            if (f > 0) { ctx.strokeStyle = col(tone, 0.9 * kb); ctx.lineWidth = 1.5; line(x, dy, x + step * f, dy); ctx.lineWidth = 1; }
-          }
-          const lit = u >= t0;
-          ctx.fillStyle = lit ? col(tone, kb) : BG; dot(x, dy, 3.2 * s);
-          if (!lit) { ctx.strokeStyle = wht(0.32 * kb); ring(x, dy, 3.2 * s); }
-          if (!two) {
-            font(500, 10.5); ctx.textAlign = "center";
-            ctx.fillStyle = wht((lit ? 0.75 : 0.36) * kb);
-            ctx.fillText(STEPS[j], x, cy + 10);
-          }
+      /* FMClaw™ 行业数据本体 */
+      if (kO > 0) {
+        ctx.strokeStyle = wht(0.12 * kO);
+        for (let i = 0; i < ents.length; i++) {
+          const e1 = ents[i], e2 = ents[(i + 1) % ents.length];
+          const kk = clamp((kO - i * 0.06) / 0.5);
+          if (kk > 0) line(e1, { x: e1.x + (e2.x - e1.x) * kk, y: e1.y + (e2.y - e1.y) * kk });
         }
-        if (done) check(x1 - (two ? 14 : 17), dy, 6.5 * s, kb * clamp((u - 0.66) / 0.05));
-        if (two) {
-          // 窄卡：不在圆点下写四个字，改为标题行右侧显示当前步骤
+        ents.forEach((e, i) => {
+          const kk = clamp((kO - i * 0.07) / 0.45);
+          if (kk <= 0) return;
+          if (i === 0 && c > 0) return; // 设备方向由指令线接管
+          ctx.strokeStyle = col(BLUE, 0.32 * kk);
+          strokeTo(entPaths[i], kk);
+        });
+        ents.forEach((e, i) => {
+          const kk = clamp((kO - i * 0.07 - 0.2) / 0.4);
+          if (kk <= 0) return;
+          const u = ((time / 2600) + i / 6) % 1;
+          if (kO >= 1) { const q = at(entPaths[i], u); spark(q.x, q.y, Math.sin(u * Math.PI) * 0.8); }
+          glow(SB, e.x, e.y, 13, 0.5 * kk);
+          ctx.fillStyle = BG; dot(e.x, e.y, 4.6);
+          ctx.strokeStyle = col(BLUE, 0.95 * kk); ctx.lineWidth = 1.3; ring(e.x, e.y, 4.6); ctx.lineWidth = 1;
+          ctx.fillStyle = col(BLUE, kk); dot(e.x, e.y, 1.8);
+          font(500, 11.5);
+          ctx.fillStyle = wht(0.78 * kk);
+          if (i === 0) { ctx.textAlign = "center"; ctx.fillText(e.k, e.x, e.y - 14); }
+          else { ctx.textAlign = e.cos > 0 ? "left" : "right"; ctx.fillText(e.k, e.x + (e.cos > 0 ? 10 : -10), e.y); }
+        });
+      }
+
+      /* ② 智能体面板 */
+      if (b > 0) {
+        const bus = mkPath(busPts);
+        ctx.strokeStyle = col(BLUE, 0.4 * b);
+        strokeTo(bus, b);
+        rr(PX0, PT, PX1 - PX0, RH * 3, 10);
+        ctx.fillStyle = wht(0.035 * b); ctx.fill();
+        ctx.strokeStyle = wht(0.12 * b); ctx.stroke();
+        LANES.forEach((ln, i) => {
+          const kb = clamp((b - i * 0.15) / 0.55);
+          if (kb <= 0) return;
+          const cy = PT + RH / 2 + i * RH;
+          const y0 = PT + i * RH;
+          const u = (time / 5400 + i / 3) % 1;
+          const done = u >= 0.66 && u < 0.97;
           let cur = -1;
           for (let j = 0; j < 4; j++) if (u >= 0.06 + j * 0.16) cur = j;
-          font(600, 10.5);
-          const label = done ? "已复核" : cur >= 0 ? STEPS[cur] + "中" : "";
-          if (cur >= 0 && lw + ctx.measureText(label).width + 30 <= w) {
-            ctx.textAlign = "right";
-            ctx.fillStyle = done ? col(GREEN, 0.95 * kb) : col(BLUE, 0.9 * kb);
-            ctx.fillText(label, x1 - 10, ly);
+          const tone = done ? GREEN : BLUE;
+          if (i > 0) { ctx.strokeStyle = wht(0.07 * kb); line({ x: PX0 + 12, y: y0 }, { x: PX1 - 12, y: y0 }); }
+          ctx.strokeStyle = col(BLUE, 0.4 * kb); line({ x: PX0 - 8, y: cy }, { x: PX0, y: cy });
+          if (done) {
+            ctx.save(); rr(PX0 + 1, y0 + 1, PX1 - PX0 - 2, RH - 2, 9); ctx.clip();
+            const gg = ctx.createLinearGradient(PX0, 0, PX1, 0);
+            gg.addColorStop(0, col(GREEN, 0.0)); gg.addColorStop(1, col(GREEN, 0.09 * kb));
+            ctx.fillStyle = gg; ctx.fillRect(PX0, y0, PX1 - PX0, RH); ctx.restore();
           }
-        }
-
-        // 楼里对应的位置：先亮蓝色告警环，办完亮绿色
-        const n = nodes[lane.n];
-        if (u < 0.2) { const ph = u / 0.2; ctx.strokeStyle = col(BLUE, (1 - ph) * 0.95 * kb); ctx.lineWidth = 1.4; ring(n.x, n.y, 5 + ph * 18 * s); ctx.lineWidth = 1; }
-        if (u >= 0.66 && u < 0.88) { const ph = (u - 0.66) / 0.22; ctx.strokeStyle = col(GREEN, (1 - ph) * 0.95 * kb); ctx.lineWidth = 1.4; ring(n.x, n.y, 5 + ph * 15 * s); ctx.lineWidth = 1; }
-        // 中枢派单
-        if (u >= 0.06 && u < 0.22) {
-          const q = at(mkPath([{ x: sx, y: hy + R }, { x: sx, y: cy }, { x: x0, y: cy }]), (u - 0.06) / 0.16);
-          glow(q.x, q.y, BLUE, kb);
-        }
-      });
-
-      /* 中枢本体（② 出现，③ 变成项目大脑） */
-      if (b > 0) {
-        if (c > 0) {
-          const g = ctx.createRadialGradient(sx, hy, 0, sx, hy, R * 4.2);
-          g.addColorStop(0, col(BLUE, 0.3 * c)); g.addColorStop(1, col(BLUE, 0));
-          ctx.fillStyle = g; dot(sx, hy, R * 4.2);
-          ctx.setLineDash([2, 4]); ctx.lineDashOffset = -time / 60;
-          ctx.strokeStyle = col(BLUE, 0.6 * c); ring(sx, hy, R * 1.75);
-          ctx.lineDashOffset = time / 90; ctx.strokeStyle = col(BLUE, 0.28 * c); ring(sx, hy, R * 2.45);
-          ctx.setLineDash([]); ctx.lineDashOffset = 0;
-        }
-        const ph = (time / 2100) % 1;
-        ctx.strokeStyle = col(BLUE, (1 - ph) * 0.5 * b); ring(sx, hy, R + ph * R * 1.3);
-        ctx.fillStyle = BG; dot(sx, hy, R);
-        ctx.strokeStyle = col(BLUE, 0.95 * b); ctx.lineWidth = 1.6; ring(sx, hy, R); ctx.lineWidth = 1;
-        ctx.fillStyle = col(BLUE, b); dot(sx, hy, R * 0.32);
-        for (let j = 0; j < 3; j++) {
-          const ang = time / 900 + (j * Math.PI * 2) / 3;
-          ctx.fillStyle = wht(0.85 * b); dot(sx + Math.cos(ang) * R * 0.66, hy + Math.sin(ang) * R * 0.66, 1.5);
-        }
-        const lx = sx + R * 1.9 + 8;
-        ctx.textAlign = "left";
-        font(700, narrow ? 13 : 15);
-        ctx.fillStyle = wht(0.96 * b * (1 - c)); ctx.fillText("AI 智能体", lx, hy - 8);
-        ctx.fillStyle = wht(0.96 * c); ctx.fillText("项目大脑", lx, hy - 8);
-        font(500, fs - 0.5);
-        ctx.fillStyle = wht(0.58 * b * (1 - c)); ctx.fillText("行业数据 · 本地流通", lx, hy + 10);
-        ctx.fillStyle = wht(0.62 * c); ctx.fillText(narrow ? "调度机器人" : "调度机器人与具身智能", lx, hy + 10);
+          // 图标：旋转的工作环 / 完成打勾
+          const ix = PX0 + 17;
+          if (done) check(ix, cy, 6.5, kb);
+          else {
+            ctx.strokeStyle = wht(0.18 * kb); ctx.lineWidth = 1.5; ring(ix, cy, 6);
+            if (cur >= 0) {
+              ctx.strokeStyle = col(BLUE, kb); const s0 = time / 260;
+              ctx.beginPath(); ctx.arc(ix, cy, 6, s0, s0 + Math.PI * 0.9); ctx.stroke();
+            }
+            ctx.lineWidth = 1;
+          }
+          font(600, 12.5); ctx.textAlign = "left";
+          ctx.fillStyle = wht(0.94 * kb);
+          ctx.fillText(ln.k, PX0 + 31, cy + 0.5);
+          const nameEnd = PX0 + 31 + ctx.measureText(ln.k).width;
+          font(600, 10.5);
+          const label = done ? "已复核" : cur >= 0 ? STEPS[cur] + "中" : "待命";
+          const sw = ctx.measureText("已复核").width;
+          ctx.textAlign = "right";
+          ctx.fillStyle = done ? col(GREEN, kb) : cur >= 0 ? col(BLUE, 0.95 * kb) : wht(0.35 * kb);
+          ctx.fillText(label, PX1 - 12, cy + 0.5);
+          const segEnd = PX1 - 12 - sw - 10;
+          const avail = segEnd - (nameEnd + 14);
+          const prog = (j: number) => clamp((u - (0.06 + j * 0.16)) / 0.16);
+          if (avail >= 56) {
+            const segW = Math.min(avail, 92), x0 = segEnd - segW, g = 3, w4 = (segW - g * 3) / 4;
+            for (let j = 0; j < 4; j++) {
+              const x = x0 + j * (w4 + g);
+              rr(x, cy - 1.5, w4, 3, 1.5); ctx.fillStyle = wht(0.1 * kb); ctx.fill();
+              const f = done ? 1 : prog(j);
+              if (f > 0) { rr(x, cy - 1.5, Math.max(3, w4 * f), 3, 1.5); ctx.fillStyle = col(tone, kb); ctx.fill(); }
+            }
+          } else {
+            const f = done ? 1 : clamp((u - 0.06) / 0.64);
+            ctx.fillStyle = wht(0.08 * kb); ctx.fillRect(PX0 + 12, y0 + RH - 3, PX1 - PX0 - 24, 1.5);
+            ctx.fillStyle = col(tone, kb); ctx.fillRect(PX0 + 12, y0 + RH - 3, (PX1 - PX0 - 24) * f, 1.5);
+          }
+          // 楼里对应的系统：先亮告警环，复核后亮绿色
+          const m = markers[ln.n].p;
+          if (u < 0.22) { const ph = u / 0.22; ctx.strokeStyle = col(BLUE, (1 - ph) * kb); ctx.lineWidth = 1.4; ring(m.x, m.y, 5 + ph * 20); ctx.lineWidth = 1; }
+          if (u >= 0.66 && u < 0.9) { const ph = (u - 0.66) / 0.24; ctx.strokeStyle = col(GREEN, (1 - ph) * kb); ctx.lineWidth = 1.4; ring(m.x, m.y, 5 + ph * 16); ctx.lineWidth = 1; glow(SG, m.x, m.y, 14, (1 - ph) * 0.6 * kb); }
+          // 派单：从中心沿总线送到这一行
+          if (u >= 0.06 && u < 0.22) {
+            const q = at(mkPath([...busPts.slice(0, 3), { x: PX0 - 8, y: cy }, { x: PX0, y: cy }]), (u - 0.06) / 0.16);
+            spark(q.x, q.y, kb);
+          }
+        });
       }
 
-      /* ③ 项目大脑下发指令，机器人出发、到点完成 */
+      /* ③ 指令线 + 机器人 */
       if (c > 0) {
-        for (const bt of bots) {
+        ctx.lineWidth = 4; ctx.strokeStyle = col(BLUE, 0.08); strokeTo(railPath, c);
+        ctx.lineWidth = 1.2; ctx.strokeStyle = col(BLUE, 0.55);
+        strokeTo(railPath, c);
+        ctx.lineWidth = 1;
+        const order = bots.map((bt, i) => ({ bt, i })).sort((p1, p2) => {
+          const q = (bt: Bot) => bt.A[0] + bt.A[1];
+          return q(p1.bt) - q(p2.bt);
+        });
+        for (const { bt } of order) {
           const tt = time + bt.o;
           const n = Math.floor(tt / bt.T);
           const u = (tt % bt.T) / bt.T;
-          const from = n % 2 ? bt.b : bt.a, to = n % 2 ? bt.a : bt.b;
-          const dir = to > from ? 1 : -1;
-          if (u < 0.22) {
-            const path = mkPath([{ x: sx, y: hy + R }, { x: sx, y: by1 }, { x: to, y: by1 }]);
-            const q = at(path, u / 0.22), q2 = at(path, Math.max(0, u / 0.22 - 0.06));
-            ctx.strokeStyle = col(BLUE, 0.9 * c); ctx.lineWidth = 2; line(q2.x, q2.y, q.x, q.y); ctx.lineWidth = 1;
-            glow(q.x, q.y, BLUE, c);
+          const fwd = n % 2 === 0;
+          const from = fwd ? bt.A : bt.B, to = fwd ? bt.B : bt.A;
+          const route: [number, number][] = [from, bt.C, to];
+          const rPts = route.map(([x, y]) => iso(x, y));
+          if (u < 0.24 && c >= 1) {
+            const pp = mkPath([...railPts, iso(6.2, to[1]), iso(to[0], to[1])]);
+            const q = at(pp, u / 0.24);
+            const q2 = at(pp, Math.max(0, u / 0.24 - 0.05));
+            ctx.strokeStyle = col(BLUE, 0.9); ctx.lineWidth = 2; line(q2, q); ctx.lineWidth = 1;
+            spark(q.x, q.y, 1);
           }
-          if (u > 0.12 && u < 0.78) {
-            const fa = Math.min(1, (u - 0.12) / 0.08, (0.78 - u) / 0.08);
-            ctx.setLineDash([3, 4]); ctx.strokeStyle = col(BLUE, 0.75 * fa * c);
-            line(from, by1 + 5, to, by1 + 5); ctx.setLineDash([]);
-            ctx.fillStyle = col(BLUE, 0.9 * fa * c); dot(to, by1 + 5, 2.2);
+          if (u > 0.14 && u < 0.8) {
+            const fa = Math.min(1, (u - 0.14) / 0.08, (0.8 - u) / 0.08) * c;
+            ctx.setLineDash([3, 4]); ctx.strokeStyle = col(BLUE, 0.8 * fa); poly(rPts, false); ctx.stroke(); ctx.setLineDash([]);
+            const ph = (time / 1400) % 1;
+            ctx.strokeStyle = col(BLUE, (1 - ph) * fa); isoRing(to[0], to[1], 0.1 + ph * 0.18);
+            ctx.strokeStyle = col(BLUE, 0.9 * fa); isoRing(to[0], to[1], 0.1);
           }
-          const m = clamp((u - 0.22) / 0.53);
-          const x = from + (to - from) * easeIO(m);
-          drawBot(bt, x, dir, m > 0 && m < 1, c, time);
-          if (u >= 0.75 && u < 0.97) {
-            const ph = (u - 0.75) / 0.22;
-            ctx.strokeStyle = col(GREEN, (1 - ph) * 0.9 * c); ctx.lineWidth = 1.4; ring(to, by1 - 7 * s, 6 + ph * 14 * s); ctx.lineWidth = 1;
-            check(to, by1 - 25 * s, 5.5 * s, c * Math.min(1, (0.97 - u) / 0.06, (u - 0.75) / 0.04));
+          const m = easeIO(clamp((u - 0.24) / 0.52));
+          const l1 = Math.abs(bt.C[0] - from[0]) + Math.abs(bt.C[1] - from[1]);
+          const l2 = Math.abs(to[0] - bt.C[0]) + Math.abs(to[1] - bt.C[1]);
+          const d = m * (l1 + l2);
+          let x: number, y: number, axis: "x" | "y", dir: number;
+          if (d <= l1) {
+            const k = l1 ? d / l1 : 1; x = from[0] + (bt.C[0] - from[0]) * k; y = from[1] + (bt.C[1] - from[1]) * k;
+            axis = from[0] !== bt.C[0] ? "x" : "y"; dir = Math.sign((axis === "x" ? bt.C[0] - from[0] : bt.C[1] - from[1])) || 1;
+          } else {
+            const k = l2 ? (d - l1) / l2 : 1; x = bt.C[0] + (to[0] - bt.C[0]) * k; y = bt.C[1] + (to[1] - bt.C[1]) * k;
+            axis = bt.C[0] !== to[0] ? "x" : "y"; dir = Math.sign((axis === "x" ? to[0] - bt.C[0] : to[1] - bt.C[1])) || 1;
+          }
+          const moving = m > 0 && m < 1;
+          if (bt.kind === "clean" && m > 0) {
+            // 清洁过的地面留下一道淡淡的痕迹
+            const pts: Pt[] = [iso(from[0], from[1])];
+            if (d > l1) pts.push(iso(bt.C[0], bt.C[1]));
+            pts.push(iso(x, y));
+            ctx.strokeStyle = wht(0.07 * c * (u < 0.92 ? 1 : (1 - u) / 0.08)); ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            poly(pts, false); ctx.stroke(); ctx.lineWidth = 1; ctx.lineCap = "butt";
+          }
+          ctx.save(); ctx.translate(0, 0);
+          const shadow = iso(x, y);
+          ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(shadow.x, shadow.y + 1, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          drawBot(bt, x, y, axis, dir, moving, c, time);
+          if (u >= 0.76 && u < 0.97) {
+            const ph = (u - 0.76) / 0.21;
+            ctx.strokeStyle = col(GREEN, (1 - ph) * c); ctx.lineWidth = 1.4; isoRing(to[0], to[1], 0.14 + ph * 0.3); ctx.lineWidth = 1;
+            const tp = iso(x, y, 0.82);
+            check(tp.x, tp.y, 6, c * Math.min(1, (0.97 - u) / 0.05, (u - 0.76) / 0.04));
           }
         }
       }
 
-      /* 地面下的三步标记，与左侧三章对应 */
-      const fy = by1 + Math.max(22, H * 0.065);
-      const marks: [string, number, CanvasTextAlign, number][] = [
-        [narrow ? "① 楼宇" : "① 盘活楼宇", bx0, "left", 1],
-        [narrow ? "② 智能体" : "② 数据流通 · 智能体办事", narrow ? cx0 : busX - 4, "left", 2],
-        [narrow ? "③ 机器人" : "③ 项目大脑 · 机器人", cx1, "right", 3],
-      ];
-      font(600, fs);
-      for (const [t, x, al, k] of marks) {
-        ctx.textAlign = al;
-        ctx.fillStyle = st === k ? col(BLUE, 1) : st > k ? wht(0.72) : wht(0.3);
-        ctx.fillText(t, x, fy);
+      /* 本体中心：② 起脉动，③ 变成项目大脑 */
+      if (kO > 0) {
+        const r = HR * (1 + 0.22 * c);
+        if (c > 0) {
+          glow(SB, HX, HY, 70, 0.35 * c);
+          ctx.setLineDash([2, 5]); ctx.lineDashOffset = -time / 50;
+          ctx.strokeStyle = col(BLUE, 0.6 * c); ring(HX, HY, r + 9);
+          ctx.lineDashOffset = time / 80; ctx.strokeStyle = col(BLUE, 0.3 * c); ring(HX, HY, r + 17);
+          ctx.setLineDash([]); ctx.lineDashOffset = 0;
+          for (let j = 0; j < 3; j++) {
+            const ang = time / 1100 + (j * Math.PI * 2) / 3;
+            const ox = HX + Math.cos(ang) * (r + 9), oy = HY + Math.sin(ang) * (r + 9);
+            spark(ox, oy, c * 0.9);
+          }
+        }
+        if (b > 0) {
+          const ph = (time / 2000) % 1;
+          ctx.strokeStyle = col(BLUE, (1 - ph) * 0.55 * b); ring(HX, HY, r + ph * r * 1.5);
+        }
+        ctx.fillStyle = BG; dot(HX, HY, r);
+        const hg = ctx.createRadialGradient(HX, HY - r * 0.4, 0, HX, HY, r);
+        hg.addColorStop(0, col(BLUE, 0.35 * kO + 0.3 * c)); hg.addColorStop(1, col(BLUE, 0.05));
+        ctx.fillStyle = hg; dot(HX, HY, r);
+        ctx.strokeStyle = col(BLUE, kO); ctx.lineWidth = 1.6; ring(HX, HY, r); ctx.lineWidth = 1;
+        // 中心图形：三个相连的实体（本体）
+        const tri = [0, 1, 2].map((j) => {
+          const ang = time / 2400 + (j * Math.PI * 2) / 3 - Math.PI / 2;
+          return { x: HX + Math.cos(ang) * r * 0.48, y: HY + Math.sin(ang) * r * 0.48 };
+        });
+        ctx.strokeStyle = wht(0.55 * kO); poly(tri); ctx.stroke();
+        ctx.fillStyle = wht(0.95 * kO); tri.forEach((q) => dot(q.x, q.y, 1.7));
       }
+
+      /* 右上标题 */
+      if (kO > 0) {
+        ctx.textAlign = "right";
+        font(700, 13); ctx.fillStyle = wht(0.96 * kO);
+        ctx.fillText("FMClaw™ 行业数据本体", 668, 16);
+        font(500, 11);
+        const s1 = clamp(1 - b * 2), s2 = clamp(b * 2 - 1) * clamp(1 - c * 2), s3 = clamp(c * 2 - 1);
+        const t1 = narrow ? "统一建模 · 本地流通" : "楼宇数据统一建模，本地流通";
+        const t2 = narrow ? "智能体在本体上办事" : "AI 智能体在本体上办事";
+        const t3 = narrow ? "项目大脑 · 调度机器人" : "项目大脑：调度机器人与具身智能";
+        ctx.fillStyle = wht(0.56 * kO * s1); ctx.fillText(t1, 668, 34);
+        ctx.fillStyle = wht(0.6 * s2); ctx.fillText(t2, 668, 34);
+        ctx.fillStyle = col(BLUE, 0.95 * s3); ctx.fillText(t3, 668, 34);
+      }
+
+      /* 左上三步进度 */
+      const marks: [string, number][] = [["01 楼宇", a], ["02 智能体", b], ["03 机器人", c]];
+      font(600, 11);
+      ctx.textAlign = "left";
+      let hx = 14;
+      marks.forEach(([t, k], i) => {
+        const n = i + 1;
+        const w = ctx.measureText(t).width;
+        ctx.fillStyle = st === n ? col(BLUE, 1) : st > n ? wht(0.78) : wht(0.32);
+        ctx.fillText(t, hx, 16);
+        ctx.fillStyle = wht(0.12); ctx.fillRect(hx, 28, w, 1.5);
+        ctx.fillStyle = st === n ? col(BLUE, 1) : wht(0.6); ctx.fillRect(hx, 28, w * k, 1.5);
+        hx += w + (narrow ? 16 : 20);
+      });
     };
 
     /* ---------- 进度来源 ---------- */
@@ -480,7 +695,7 @@ export default function VisionStage({
     const loop = (t: number) => {
       let p: number;
       if (sec.dataset.mode === "scroll") p = scrollProg();
-      else { if (!autoStart) autoStart = t; p = clamp((t - autoStart) / 9000); }
+      else { if (!autoStart) autoStart = t; p = clamp((t - autoStart) / 9500); }
       progRef.current = p;
       setStage((v) => (v === stageOf(p) ? v : stageOf(p)));
       draw(p, t);
@@ -488,7 +703,7 @@ export default function VisionStage({
     };
 
     build();
-    if (reduce) { draw(1, 3200); setStage(4); }
+    if (reduce) { draw(1, 2600); setStage(4); }
     else { progRef.current = 0; setStage(0); draw(0, 0); }
 
     const io = new IntersectionObserver(([e]) => {
@@ -501,7 +716,7 @@ export default function VisionStage({
 
     const onResize = () => {
       sec.dataset.mode = scrollMode() ? "scroll" : "auto";
-      build(); draw(progRef.current, performance.now());
+      build(); draw(progRef.current, reduce ? 2600 : performance.now());
     };
     window.addEventListener("resize", onResize);
     return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); };
