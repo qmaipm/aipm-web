@@ -87,7 +87,7 @@ export default function Home() {
 
       {/* ② 愿景 · 全页唯一深色段（2026-12-07 三步走；同日按 wording 审计重写）。
           分层：这里是人看层，章节标题是判断短句，正文每章 ≤60 字、不堆关键词；画布里的字是纯视觉标签（爬虫读不到）。
-          GEO 层放在页尾 FAQ「智慧楼宇、AI 智能体和机器人是什么关系」：定义句、完整系统清单、本地化部署都写在那里。
+          GEO 层放在页尾 FAQ「智能体楼宇、AI 智能体和机器人是什么关系」：定义句、完整系统清单、本地化部署都写在那里。
           口径对齐 /products/fmclaw/ontology：项目大脑 = 行业数据本体 + 行业模型，不写「经验沉淀成项目大脑」。 */}
       <VisionStage
         en="Make intelligence ambient in the physical world"
@@ -107,7 +107,7 @@ export default function Home() {
         }
       />
 
-      {/* ②½ 智慧楼宇（2026-12-07，明年主方向）。浅色段，放在愿景之后：愿景讲「智能走进物理世界」，这里讲「现在就能交付的是哪件事」。
+      {/* ②½ 智能体楼宇 · Building AI（2026-12-07，明年主方向；12-08 由「智慧楼宇 AI 改造」改名）。浅色段，放在愿景之后：愿景讲「智能走进物理世界」，这里讲「现在就能交付的是哪件事」。
           案例厚度来自已发布案例（数字均在 SEO-GEO §4a 白名单）；传感器补点不写数量（管理者口径）。不写价格、不写「唯一」。 */}
       <section className="h-band" id="smart-building">
         <div className="wrap">
@@ -185,10 +185,10 @@ export default function Home() {
 
           <div className="sb-entry reveal">
             <Link href="/solutions/smart-building"><span className="who">楼宇业主 · 信息化、运维、标准化部门</span><span className="t">智能体楼宇</span><ArrowR s={16} /></Link>
-            <Link href="/partners/smart-building"><span className="who">集成商 · 弱电总包 · 设计院</span><span className="t">智慧楼宇 AI 伙伴</span><ArrowR s={16} /></Link>
+            <Link href="/partners/smart-building"><span className="who">集成商 · 弱电总包 · 设计院</span><span className="t">智能体楼宇伙伴</span><ArrowR s={16} /></Link>
           </div>
           <p className="sb-more reveal">
-            延伸阅读：<Link href="/insights/what-is-building-ai">智能体楼宇和智慧楼宇有什么区别</Link> · <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">已建楼宇怎么做 AI 改造</Link> · <Link href={`/insights?topic=${encodeURIComponent("智能体楼宇")}#all`}>全部智能体楼宇研究</Link>
+            延伸阅读：<Link href="/insights/what-is-building-ai">智能体楼宇和智慧楼宇有什么区别</Link> · <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">已建的楼交给智能体运营的五个步骤</Link> · <Link href={`/insights?topic=${encodeURIComponent("智能体楼宇")}#all`}>全部智能体楼宇研究</Link>
           </p>
         </div>
       </section>
@@ -205,7 +205,7 @@ export default function Home() {
               { who: "物业公司 · 设施管理方", h: "把 AI 接进现有运营", d: "减少重复管理工作，让巡检、工单、结算里的判断与流转交给智能体。", href: "/products/fmclaw", img: "/home/audience-pm.webp", alt: "大型综合体中庭，清洁机器人与一线人员在作业动线上工作", go: "FMClaw™ 平台" },
               { who: "业主 · 资产管理方", h: "外包物业服务，看得见、考得准", d: "业主定标准、看结果、做考核和结算，不需要更换物业公司。", href: "/solutions/owners", img: "/home/audience-owner.webp", alt: "清晨航拍：机场、码头与物流园区等重资产基础设施", go: "楼宇业主怎么用" },
               { who: "政府 · 地方国资", h: "推动本地 AI 产业落地", d: "从真实场景开始，让技术、团队和产业能力在本地持续运营。", href: "/cobuild", img: "/home/audience-gov.webp", alt: "城市公共建筑与市民广场", go: "人工智能产业共建" },
-              { who: "集成商 · 软件企业", h: "给现有项目和产品加上智能体", d: "智慧楼宇、园区项目要智能体，在你的项目和产品上加上它，交付给你的客户。", href: "/partners", img: "/home/audience-integrator.webp", alt: "设备机房走廊，工程师在配电与管线系统旁检修", go: "生态伙伴计划" },
+              { who: "集成商 · 软件企业", h: "给现有项目和产品加上智能体", d: "楼宇、园区项目要智能体，在你的项目和产品上加上它，交付给你的客户。", href: "/partners", img: "/home/audience-integrator.webp", alt: "设备机房走廊，工程师在配电与管线系统旁检修", go: "生态伙伴计划" },
             ].map((r) => (
               <Link href={r.href} className="h-who-row reveal" key={r.href}>
                 <span className="h-who-img"><img src={r.img} alt={r.alt} loading="lazy" width={900} height={600} /></span>
@@ -221,7 +221,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ④ 一套 AI 能力 · 四种交付方式（2026-12-07 加入智慧楼宇 AI 改造，排第二：明年主方向） */}
+      {/* ④ 一套 AI 能力 · 四种交付方式（2026-12-07 加入智能体楼宇，排第二：明年主方向） */}
       <section className="h-band mist" id="delivery">
         <div className="wrap">
           <div className="h-sechead">

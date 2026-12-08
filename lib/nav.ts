@@ -223,7 +223,7 @@ export const MENU: MenuItem[] = [
         heading: "合作方向",
         items: [
           { label: "物业委托管理发展伙伴", href: "/partners/delegated-operation", small: "酒店开发 / 选址 / 经纪 · 报备保护 · 持续分润" },
-          { label: "智慧楼宇 AI 伙伴", href: "/partners/smart-building", small: "楼宇 AI 化改造，带着 FMClaw 去应标与交付" },
+          { label: "智能体楼宇伙伴", href: "/partners/smart-building", small: "楼宇项目的智能体部分，带着 FMClaw 去应标与交付" },
           { label: "行业智能体伙伴计划", href: "/partners/program", small: "Refer · Sell · Deliver · Build 四种路径" },
           { label: "具身智能与物理 AI 数据合作", href: "/partners/embodied-ai-data", small: "第一视角数据 · 环境语义 · 实训场" },
         ],

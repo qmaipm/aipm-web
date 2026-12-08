@@ -72,7 +72,7 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "smart-building-ai-retrofit-plan": [
     { href: "/solutions/smart-building", label: "智能体楼宇" },
-    { href: "/partners/smart-building", label: "智慧楼宇 AI 伙伴" },
+    { href: "/partners/smart-building", label: "智能体楼宇伙伴" },
   ],
   "ai-applications-and-solutions-in-property-management": [
     { href: "/products/fmclaw", label: "FMClaw™ 平台" },

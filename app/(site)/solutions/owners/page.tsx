@@ -276,7 +276,7 @@ export default function Page() {
         title={["带上现在的考核表和系统清单，", "先看一个项目"]}
         sub="从一类外包服务或一个已建系统开始。"
         cta={{ href: "/contact?intent=demo&from=owners", label: "预约方案沟通" }}
-        alt={<>怎么考核外包物业，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link> · 带着 FMClaw™ 投标的集成商，见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link></>}
+        alt={<>怎么考核外包物业，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link> · 带着 FMClaw™ 投标的集成商，见 <Link href="/partners/smart-building">智能体楼宇伙伴</Link></>}
       />
     </SolPage>
   );

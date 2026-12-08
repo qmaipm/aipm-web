@@ -144,9 +144,9 @@ export default function SmartBuildingPage() {
           title="可以直接找启盟，也可以经当地集成伙伴"
           body="楼宇项目通常由集成商或弱电总包实施。启盟与伙伴联合交付，按接入范围和模块报价。"
           href="/partners/smart-building"
-          linkText="集成商与设计院，看智慧楼宇 AI 伙伴"
+          linkText="集成商与设计院，看智能体楼宇伙伴"
         />
-        <SolMore>延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">改造方案的五个步骤</Link> · <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
+        <SolMore>延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">方案的五个步骤</Link> · <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq
@@ -169,7 +169,7 @@ export default function SmartBuildingPage() {
         title={["带一份楼里的系统清单来，", "看哪些能先用起来"]}
         sub="有哪些子系统、哪家厂商、哪些部位还靠人巡检，列出来就够。"
         cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智能体楼宇沟通" }}
-        alt={<>按系统看：<Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link> · <Link href="/products/fmclaw/connectors/access">门禁</Link> · <Link href="/products/fmclaw/connectors/parking">停车</Link> · 集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link> · 落地案例见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆</Link></>}
+        alt={<>按系统看：<Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link> · <Link href="/products/fmclaw/connectors/access">门禁</Link> · <Link href="/products/fmclaw/connectors/parking">停车</Link> · 集成商与设计院见 <Link href="/partners/smart-building">智能体楼宇伙伴</Link> · 落地案例见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆</Link></>}
       />
     </SolPage>
   );

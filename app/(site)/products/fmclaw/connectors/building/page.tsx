@@ -64,7 +64,7 @@ export default function Page() {
       ]}
       ui={{ src: "/images/agents/op-sensor.webp", alt: "现场感知界面：传感器在线状态、停留时长与趋势曲线", caption: "真实界面 · 现场感知：设备与传感器的在线状态和趋势曲线（数据已脱敏）", w: 2000, h: 990 }}
       cases={[
-        { scene: "省级公共文化场馆 · 智慧楼宇", result: <><b>12 个已建系统</b>只读接入一个平台，9 周上线</>, href: "/cases/provincial-cultural-venue-smart-building" },
+        { scene: "省级公共文化场馆 · 智能体楼宇", result: <><b>12 个已建系统</b>只读接入一个平台，9 周上线</>, href: "/cases/provincial-cultural-venue-smart-building" },
         { scene: "国内一条地铁线 · 全线机房", result: <>30 余个车站、<b>3400 多个机房</b>日修日检逐次核验</>, href: "/cases/metro-3400-rooms-daily-inspection" },
         { scene: "头部互联网大厂总部 · 100 多个机房", result: <>运行班组达标率从 <b>35% 到 98%</b>，AI 拍照识别读数准确率 99% 以上</>, href: "/cases/fmclaw-equipment-inspection" },
       ]}

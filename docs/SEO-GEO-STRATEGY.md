@@ -251,7 +251,7 @@
 - 人看层（导航、h1、首页、销售话术）：智能体楼宇。一句话：已建的楼，交给智能体运营。
 - 定义层（GEO）：「智慧楼宇是建设期的工程，交付的是系统；智能体楼宇是运营期的做法，交付的是每天处理完的告警、工单和复核记录」。承接页 /insights/what-is-building-ai。
 - 搜索层（SEO）：智慧楼宇 + 系统 / 闲置 / 失败 / 运营等长尾，只放在 title 后半、FAQ 问法和研究文章里，不作产品名。
-- 网址 /solutions/smart-building 不变；集成商页 /partners/smart-building 保留「智慧楼宇 AI 伙伴」与工程话术（对弱电总包，工程语言是对的）。
+- 网址 /solutions/smart-building、/partners/smart-building 不变。集成商页同步改名「智能体楼宇伙伴 · Building AI Partner」（管理者 2026-12-08：全站统一，不留旧名）。
 - 不写「改造」作产品名：改造 = 工程项目。
 
 | 关键词 | 承接页 | 读者 |
@@ -259,7 +259,7 @@
 | 智能体楼宇 / 楼宇智能体 / Building AI / 智慧楼宇运营 / 智慧楼宇 AI | /solutions/smart-building | 业主：信息化、设施运维、标准化（SOP）部门 |
 | 智能体楼宇是什么 / 智能体楼宇和智慧楼宇区别 | /insights/what-is-building-ai | 业主决策者、AI 引擎 |
 | 智慧楼宇案例 / 文博场馆智慧运维 / 公共建筑智慧运维 | /cases/provincial-cultural-venue-smart-building | 业主决策者 |
-| 智慧楼宇 集成商 AI / 招标 智能体 大模型 楼宇 | /partners/smart-building（原 /partners/agent-park，301） | 集成商、弱电总包、设计院 |
+| 智能体楼宇伙伴 / 智慧楼宇 集成商 AI / 招标 智能体 大模型 楼宇 | /partners/smart-building（原 /partners/agent-park，301） | 集成商、弱电总包、设计院 |
 | 智慧楼宇包括哪些系统 / 智慧楼宇系统有哪些 / 智慧楼宇什么意思 | /insights/smart-building-systems-list | 业主、学习研究 |
 | IBMS 和 BMS / IBMS 系统和 BAS 系统区别 / IBMS 系统是什么 | /insights/ibms-bms-bas-difference | 信息化、设施运维 |
 | 智慧楼宇改造方案 / 智慧楼宇改造项目 | /insights/smart-building-ai-retrofit-plan | 业主三部门、集成商 |

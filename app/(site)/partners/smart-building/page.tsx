@@ -9,14 +9,14 @@ import BuildingForm from "./BuildingForm";
 import Scene from "@/components/Scene";
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 
-// 智慧楼宇 AI 伙伴（2026-12-07，原 /partners/agent-park，301 已配置）。
+// 智能体楼宇伙伴 · Building AI Partner（2026-12-07 上线，原 /partners/agent-park，301 已配置；2026-12-08 由「智慧楼宇 AI 伙伴」改名，全站统一「智能体楼宇」）。
 // 读者：建筑智能化 / 弱电集成商、机电总包、设计院。他来找的是「智慧楼宇项目里的 AI 部分谁来做、怎么应标、能不能按期交付」。
 // 业主 / 甲方请走 /solutions/smart-building。内容依据《Building AI 智能体楼宇伙伴彩页》。
 // 渠道口径：不写价格对比（报价权在伙伴）；「马上可交付」配可核验事实；不写「唯一」。
 export const metadata: Metadata = {
-  title: "智慧楼宇 AI 伙伴 · 楼宇 AI 化改造，现在就能交付 | 启盟科技",
+  title: "智能体楼宇伙伴 · 智慧楼宇项目的 AI 部分，现在就能交付 | 启盟科技",
   description:
-    "面向建筑智能化与弱电集成商、机电总包、设计院的智慧楼宇 AI 合作：不换系统、不动设备，给已建的智能楼宇加一层 AI（Building AI）。启盟提供 FMClaw™ 平台、AI 技术条款应答与联合交付，已在省级公共文化场馆上线：12 个已建系统接入一个平台，9 周完成上线。报备商机后 3 个工作日内给出方案框架。",
+    "面向建筑智能化与弱电集成商、机电总包、设计院的智能体楼宇（Building AI）合作：不换系统、不动设备，把已建的楼交给智能体运营。启盟提供 FMClaw™ 平台、AI 技术条款应答与联合交付，已在省级公共文化场馆上线：12 个已建系统接入一个平台，9 周完成上线。报备商机后 3 个工作日内给出方案框架。",
   alternates: { canonical: "/partners/smart-building" },
 };
 
@@ -81,8 +81,8 @@ const steps = [
 
 const FAQ = [
   { q: "智慧楼宇项目招标要求智能体、大模型，集成商没有这部分能力怎么应标？", a: "把 FMClaw™ 作为项目的 AI 部分。启盟提供四层参考架构、智能体与大模型条款逐项应答、可运行的演示环境和已上线案例，伙伴负责客户关系、弱电工程和本地实施。报备商机后 3 个工作日内给出方案框架。" },
-  { q: "存量智慧楼宇的老客户，还能做什么新项目？", a: "把已建的系统用起来。不换系统、不动设备，只读接入已建子系统，在原来靠人工巡检的部位加装传感器，告警由智能体自动派单、复核、关单。对老客户是一次新的改造项目，对伙伴是接入、补点和运维的新工程量。" },
-  { q: "楼宇 AI 化改造多久能交付？", a: "已在客户项目运行，马上可交付。数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证；省级公共文化场馆接入 12 个已建系统并加装传感器补盲，9 周完成上线。" },
+  { q: "存量智慧楼宇的老客户，还能做什么新项目？", a: "把已建的楼交给智能体运营。不换系统、不动设备，只读接入已建子系统，在原来靠人工巡检的部位加装传感器，告警由智能体自动派单、复核、关单。对老客户是一个运营期的新项目，对伙伴是接入、补点和运维的新工程量。" },
+  { q: "智能体楼宇多久能交付？", a: "已在客户项目运行，马上可交付。数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证；省级公共文化场馆接入 12 个已建系统并加装传感器补盲，9 周完成上线。" },
   { q: "会不会替换我们做的原系统？", a: "不会。原系统保持运行，接入是只读的，不改原系统配置。合作发生在新增的 AI 层，伙伴已有的弱电与集成工程照常承接。" },
   { q: "商务上怎么合作？", a: "按伙伴类型和项目情况确定，在签约前确认。报备的商机进入保护机制，未经伙伴同意，启盟不绕过伙伴单独推进。" },
 ];
@@ -91,16 +91,16 @@ const FAQ = [
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "智慧楼宇 AI 伙伴合作计划",
-  serviceType: "智慧楼宇 AI 化改造 · 投标与联合交付支持",
+  name: "智能体楼宇伙伴合作计划（Building AI Partner）",
+  serviceType: "智能体楼宇 · 投标与联合交付支持",
   description:
-    "面向建筑智能化与弱电集成商、机电总包、设计院的合作计划：不换系统、不动设备，给已建智能楼宇加一层 AI。伙伴负责客户关系、弱电工程与本地实施，启盟提供 FMClaw™ 平台、AI 技术条款应答、售前支持、演示环境与首个项目联合交付。",
+    "面向建筑智能化与弱电集成商、机电总包、设计院的合作计划：不换系统、不动设备，把已建的楼交给智能体运营。伙伴负责客户关系、弱电工程与本地实施，启盟提供 FMClaw™ 平台、AI 技术条款应答、售前支持、演示环境与首个项目联合交付。",
   areaServed: "CN",
   url: `${SITE_URL}/partners/smart-building`,
   provider: { "@type": "Organization", name: "启盟科技", url: SITE_URL },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "智慧楼宇 AI 伙伴合作支持",
+    name: "智能体楼宇伙伴合作支持",
     itemListElement: supports.map((r) => ({ "@type": "Offer", name: r.title, description: r.body })),
   },
 };
@@ -110,7 +110,7 @@ const BREADCRUMB_LD = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
     { "@type": "ListItem", position: 2, name: "生态伙伴", item: `${SITE_URL}/partners` },
-    { "@type": "ListItem", position: 3, name: "智慧楼宇 AI 伙伴", item: `${SITE_URL}/partners/smart-building` },
+    { "@type": "ListItem", position: 3, name: "智能体楼宇伙伴", item: `${SITE_URL}/partners/smart-building` },
   ],
 };
 
@@ -125,11 +125,11 @@ export default function Page() {
         <div className="wrap bd-hero-cols">
           <div className="bd-hero-txt">
             <span className="bd-kicker">
-              <Link href="/">启盟科技</Link><i>/</i><Link href="/partners">生态伙伴</Link><i>/</i>智慧楼宇 AI 伙伴
+              <Link href="/">启盟科技</Link><i>/</i><Link href="/partners">生态伙伴</Link><i>/</i>智能体楼宇伙伴
             </span>
-            <h1 className="bd-h1">楼宇 AI 化改造，<br /><span className="grad">现在就能交付</span></h1>
+            <h1 className="bd-h1">智能体楼宇，<br /><span className="grad">现在就能交付</span></h1>
             <p className="bd-lead">
-              不换系统、不动设备，给已建的智能楼宇加一层 AI。<br />
+              不换系统、不动设备，把已建的楼交给智能体运营。<br />
               你熟悉客户、现场和已建系统，启盟负责 AI 部分的<b>方案、应标与联合交付</b>。
             </p>
             <div className="bd-cta">
@@ -165,7 +165,7 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <p className="bd-policy">对伙伴来说：老客户可以再做一次改造项目，新项目投标多一项竞争力。</p>
+          <p className="bd-policy">对伙伴来说：老客户多一个运营期的新项目，新项目投标多一项竞争力。</p>
         </div>
       </section>
 
@@ -179,7 +179,7 @@ export default function Page() {
             现场层是伙伴已经做好的工程。接入层只读，不改原系统配置。<br />
             <b>FMClaw™ 读懂楼里的人、空间、设备和规则，再由智能体把业务跑完。</b>
           </p>
-          <div className="bd-stack" role="img" aria-label="智慧楼宇 AI 四层结构：自上而下为应用层、FMClaw 平台层、接入层、已建子系统">
+          <div className="bd-stack" role="img" aria-label="智能体楼宇四层结构：自上而下为应用层、FMClaw 平台层、接入层、已建子系统">
             {stack.map((l) => (
               <div className={`bd-layer${l.hot ? " hot" : ""}${l.keep ? " keep" : ""}`} key={l.tier}>
                 {l.badge && <span className="bd-layer-badge">{l.badge}</span>}
@@ -244,7 +244,7 @@ export default function Page() {
             </div>
           </div>
           <div className="bd-flow-foot">
-            <p>完整过程见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆案例</Link>；给业主看的方案页见 <Link href="/solutions/smart-building">智能体楼宇</Link> 与 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>；系统能力见 <Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link>；写方案时可参考 <Link href="/insights/smart-building-ai-retrofit-plan">改造方案的五个步骤</Link>。</p>
+            <p>完整过程见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆案例</Link>；给业主看的方案页见 <Link href="/solutions/smart-building">智能体楼宇</Link> 与 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>；系统能力见 <Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link>；写方案时可参考 <Link href="/insights/smart-building-ai-retrofit-plan">方案的五个步骤</Link>。</p>
           </div>
         </div>
       </section>
@@ -307,7 +307,7 @@ export default function Page() {
         </div>
       </section>
 
-      <SeoFaq heading="关于智慧楼宇 AI 合作，伙伴常问" items={FAQ} />
+      <SeoFaq heading="关于智能体楼宇合作，伙伴常问" items={FAQ} />
 
       {/* 9 · 表单 */}
       <section className="bd-band" id="contact">
@@ -320,7 +320,7 @@ export default function Page() {
               <span className="bd-wp-tag">先判断，再合作</span>
               <h3>四个问题，先说清楚</h3>
               <ul className="bd-wp-list">
-                <li>这栋楼适不适合做 AI 化改造</li>
+                <li>这栋楼适不适合交给智能体运营</li>
                 <li>已建系统怎么接、哪些部位要补点</li>
                 <li>双方怎么分工</li>
                 <li>下一步需要准备什么</li>
@@ -335,8 +335,8 @@ export default function Page() {
 
       <section className="endcta">
         <div className="wrap">
-          <h2 className="reveal">下一个智慧楼宇项目，<br />AI 部分可以一起做</h2>
-          <p className="reveal">老客户再做一次改造，新项目投标多一项竞争力。</p>
+          <h2 className="reveal">下一个楼宇项目，<br />智能体部分一起做</h2>
+          <p className="reveal">老客户多一个新项目，新项目投标多一项竞争力。</p>
           <div className="cta-row reveal">
             <a href="#contact" className="btn btn-primary">报备一个商机 <Arrow s={16} /></a>
             <Link href="/cases/provincial-cultural-venue-smart-building" className="btn btn-light">看已上线案例 <Arrow s={16} /></Link>

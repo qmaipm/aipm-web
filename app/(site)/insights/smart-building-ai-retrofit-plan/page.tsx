@@ -8,9 +8,9 @@ import { articleMetadata } from "../articles";
 const SLUG = "smart-building-ai-retrofit-plan";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "已建智慧楼宇怎么做 AI 改造？改造方案的五个步骤 · 行业研究 | 启盟科技",
+  title: "智慧楼宇改造方案怎么写？已建的楼交给智能体运营的五个步骤 · 行业研究 | 启盟科技",
   description:
-    "已建智慧楼宇做 AI 改造，不需要换系统。改造方案按五步写：盘点已建系统和厂商、确认只读接入与数据授权、找出靠人巡检的盲点并加装传感器、把告警处置写成工作流、按部门定好谁用什么。本文给出每一步要准备的材料、三个部门各自要回答的问题，以及一座省级公共文化场馆 9 周上线的实际节奏。",
+    "已建智慧楼宇交给智能体运营，不需要换系统，也不用再立一个工程。改造方案按五步写：盘点已建系统和厂商、确认只读接入与数据授权、找出靠人巡检的盲点并加装传感器、把告警处置写成工作流、按部门定好谁用什么。本文给出每一步要准备的材料、三个部门各自要回答的问题，以及一座省级公共文化场馆 9 周上线的实际节奏。",
 });
 
 const STEPS = [
@@ -31,20 +31,20 @@ export default function Page() {
   return (
     <ArticleShell slug={SLUG}>
       <p className="lede">
-        <b>已建智慧楼宇做 AI 改造，不需要换系统。改造方案按五步写：盘点已建系统、确认只读接入、补上靠人巡检的盲点、把告警处置写成工作流、按部门定好分工。真正决定进度的通常不是技术，是各厂商的接口授权。</b>
+        <b>已建智慧楼宇交给智能体运营，不需要换系统。方案按五步写：盘点已建系统、确认只读接入、补上靠人巡检的盲点、把告警处置写成工作流、按部门定好分工。真正决定进度的通常不是技术，是各厂商的接口授权。</b>
       </p>
 
-      <h2>一、先想清楚：改造要解决什么</h2>
+      <h2>一、先想清楚：要解决什么</h2>
       <p>
-        多数已建楼宇不缺系统，缺的是系统之间不通、盲点靠人跑、告警之后没人跟。所以 AI 改造的目标不是再加一块屏，而是<b>每一条告警都有去向</b>：派给了谁、多久处理、数据有没有恢复。
+        多数已建楼宇不缺系统，缺的是系统之间不通、盲点靠人跑、告警之后没人跟。所以目标不是再加一块屏，而是<b>每一条告警都有去向</b>：派给了谁、多久处理、数据有没有恢复。
       </p>
       <p>
         这个目标决定了方案的边界：原系统保持运行，只读接入，新增的是接入层、平台层和应用层。楼里有哪些系统，可以先对照 <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link>。
       </p>
 
-      <h2>二、改造方案的五个步骤</h2>
+      <h2>二、方案的五个步骤</h2>
       <table className="isd-matrix">
-        <caption>智慧楼宇 AI 改造方案：五步与产出</caption>
+        <caption>已建楼宇交给智能体运营：五步与产出</caption>
         <thead><tr><th scope="col">步骤</th><th scope="col">做什么</th><th scope="col">产出</th></tr></thead>
         <tbody>
           {STEPS.map((s, i) => (
@@ -58,15 +58,15 @@ export default function Page() {
       <Figure
         src="/scene/fc-cabinet.webp"
         alt="设备走廊里，一位工程人员打开配电柜，一手拿手电，一手拿手机查看"
-        caption="配电柜温度这类部位，很多楼至今靠人定期去看。改造方案里要单独列出来，决定是否加装传感器。"
+        caption="配电柜温度这类部位，很多楼至今靠人定期去看。方案里要单独列出来，决定是否加装传感器。"
         width={1800}
         height={1208}
       />
 
       <h2>三、三个部门，各自要回答的问题</h2>
-      <p>智慧楼宇改造不是一个部门的事。方案评审前，三个部门各自把下面的问题答清楚，上线时就不会互相等。</p>
+      <p>把楼交给智能体运营，不是一个部门的事。方案评审前，三个部门各自把下面的问题答清楚，上线时就不会互相等。</p>
       <table className="isd-matrix">
-        <caption>改造方案评审：三个部门的问题清单</caption>
+        <caption>方案评审：三个部门的问题清单</caption>
         <thead><tr><th scope="col">部门</th><th scope="col">要回答的问题</th></tr></thead>
         <tbody>
           {DEPTS.map((r) => (
@@ -89,7 +89,7 @@ export default function Page() {
         新建楼宇的招标文件开始写明智能体、大模型要求。这部分建议写清三件事：<b>能接哪些子系统、告警之后怎么处置、有没有已运行的案例</b>。只写「具备 AI 能力」，交付时很难验收。
       </p>
       <p>
-        楼宇项目通常由集成商或弱电总包牵头实施，AI 部分可以由集成商联合启盟应标和交付，甲方也可以直接与启盟沟通技术要求。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>；集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link>。
+        楼宇项目通常由集成商或弱电总包牵头实施，AI 部分可以由集成商联合启盟应标和交付，甲方也可以直接与启盟沟通技术要求。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>；集成商与设计院见 <Link href="/partners/smart-building">智能体楼宇伙伴</Link>。
       </p>
 
       <aside className="isd-source" aria-label="资料依据">
