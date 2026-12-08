@@ -122,7 +122,8 @@ export function EvidenceChain({
   label, nodes, caption,
 }: {
   label: string;
-  nodes: { t: string; s: string; rec: string[]; human?: string }[];
+  /** rec：短记录清单（带勾）；p：一段说明文字（不带勾）。两者都可省略。 */
+  nodes: { t: string; s: string; rec?: string[]; p?: string; human?: string }[];
   caption?: ReactNode;
 }) {
   return (
@@ -134,7 +135,8 @@ export function EvidenceChain({
               <span className="no">{String(i + 1).padStart(2, "0")}</span>
               <b>{n.t}</b>
               <span className="s">{n.s}</span>
-              <ul>{n.rec.map((r) => <li key={r}>{r}</li>)}</ul>
+              {n.p && <p className="p">{n.p}</p>}
+              {n.rec && n.rec.length > 0 && <ul>{n.rec.map((r) => <li key={r}>{r}</li>)}</ul>}
               {n.human && <span className="hm">{n.human}</span>}
             </li>
           ))}

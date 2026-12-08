@@ -49,9 +49,9 @@ const followUp = [
 ];
 
 const guard = [
-  { title: "按项目隔离", body: "项目经理只问得到自己的项目，区域看区域，集团看全局，和组织架构一致。" },
-  { title: "权限沿用现有组织", body: "入口在钉钉、飞书或 FMClaw™ 首页的对话框，谁能看什么，沿用原有的组织与权限设置，不因为换成对话就放宽。" },
-  { title: "每次问答都有记录", body: "谁在什么时间问了什么、答案取自哪里，事后可查。" },
+  { title: "按项目隔离", short: "各看各的项目", body: "项目经理只问得到自己的项目，区域看区域，集团看全局，和组织架构一致。" },
+  { title: "权限沿用现有组织", short: "换成对话也不放宽", body: "入口在钉钉、飞书或 FMClaw™ 首页的对话框，谁能看什么，沿用原有的组织与权限设置，不因为换成对话就放宽。" },
+  { title: "每次问答都有记录", short: "事后可查", body: "谁在什么时间问了什么、答案取自哪里，事后可查。" },
 ];
 
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
@@ -109,7 +109,7 @@ export default function AskDataPage() {
         sub={<>示例问题：「上月哪些项目停车漏收费最严重？」以下为回答结构示意，不是真实数据。</>}>
         <EvidenceChain
           label="一个可信的回答有四个部分：结论、口径、来源与覆盖、下一步"
-          nodes={answer.map((a, i) => ({ t: a.meta, s: a.title, rec: [a.body], human: i === 3 ? "派不派单由人定" : undefined }))}
+          nodes={answer.map((a, i) => ({ t: a.meta, s: a.title, p: a.body, human: i === 3 ? "派不派单由人定" : undefined }))}
         />
       </SolSection>
 
@@ -165,7 +165,7 @@ export default function AskDataPage() {
       <SolSection title="能问，也要管得住" tone="mist">
         <EvidenceChain
           label="问数的三条规矩：按项目隔离、权限沿用现有组织、每次问答都有记录"
-          nodes={guard.map((g) => ({ t: g.title, s: g.body, rec: [] }))}
+          nodes={guard.map((g) => ({ t: g.title, s: g.short, p: g.body }))}
         />
         <SolAside
           meta="下一步"
