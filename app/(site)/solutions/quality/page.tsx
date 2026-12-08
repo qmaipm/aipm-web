@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolNums, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
 
 // 服务品质管理（2026-12-07 重写，企业转型写法）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-3。
@@ -32,7 +32,7 @@ export default function Page() {
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
         secondary={{ href: "#lane", label: "看这条流程" }}
         proof={["按空间和档次定标准", "每次服务有记录", "考核与优化同一份数据"]}
-        image={{ src: "/cases/cover-restroom.png", alt: "保洁完成后的洗手台，在场与作业情况由传感器自动记录（场景示意）" }}
+        image={{ src: "/solutions/quality-hero.webp", alt: "写字楼大堂卫生间通道，保洁员推着清洁车出来，品质主管拿着手机查看刚做完的区域（场景示意）" }}
       />
 
       <SolSection id="lane" title="一条跨部门流程，从定标准到做优化"
@@ -55,7 +55,8 @@ export default function Page() {
         ]} />
       </SolSection>
 
-      <SolSection id="hard" title="难在哪"
+      <SolSection id="hard" title="难在哪" split
+        img={{ src: "/solutions/quality-hard.webp", alt: "品质经理和人力经理并排坐在桌前，一起修改员工考核表和激励方案（场景示意）" }}
         sub="四段都上系统不难，难的是下面两件事。所以这件事要一把手推动。">
         <SolCols items={[
           { title: "数据要接得进来", body: "点位传感器要装到位，照片和工单要进同一个地方。缺一段，考核就回到人工判断。", href: "/products/iot", linkText: "IoT 感知" },
@@ -63,17 +64,16 @@ export default function Page() {
         ]} />
       </SolSection>
 
-      <SolSection id="numbers" title="公开的结果" tone="mist">
-        <SolNums cols={3} items={[
-          { v: "24% → 95%", l: "上海一家三级综合国际医院，六周内工单及时接单率" },
-          { v: "95%+", l: "通信设备龙头 13 城 21 园区，2000 多个卫生间达标率稳定在" },
-          { v: "414 项", l: "同一家医院完成数字化建模的服务标准" },
-        ]} note="口径见对应案例页。" />
-        <SolMore><Link href="/cases/intl-hospital-medical-grade-fm">医院案例</Link> · <Link href="/cases/restroom-quality">卫生间案例</Link></SolMore>
+      <SolSection id="numbers" title="公开的结果" tone="mist"
+        sub="口径见对应案例页。">
+        <SolCases items={[
+          { scene: "上海一家三级综合国际医院", result: <>六周内工单及时接单率 <b>24% → 95%</b>，<b>414 项</b>服务标准数字化建模</>, href: "/cases/intl-hospital-medical-grade-fm" },
+          { scene: "通信设备龙头 · 13 城 21 园区", result: <>2000 多个卫生间，达标率稳定 <b>95% 以上</b></>, href: "/cases/restroom-quality" },
+        ]} />
       </SolSection>
 
       <SolSection id="start" title="怎么开始" split
-        img={{ src: "/scene/pg-launch.webp", alt: "项目负责人在现场向合作工程师讲解运行看板" }}
+        img={{ src: "/solutions/quality-start.webp", alt: "公区走廊里，部署工程师拿着平板上的照片记录，和拿纸质检查表的品质主管逐项对照（场景示意）" }}
         sub="带一类服务和现在的检查表来，用一场 Demo Day 看哪些项能换成记录。">
         <SolSteps items={[
           { meta: "Demo Day · 半天到 1 天", title: "带一条流程来验证", body: "用真实点位和照片跑一遍评分和派单。", href: "/workshop/demo-day", linkText: "Demo Day" },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolNums, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
 
 // 降本增效与人员成本（2026-12-07 重写，企业转型写法）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-2。
@@ -39,7 +39,7 @@ export default function Page() {
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
         secondary={{ href: "#lane", label: "看这条流程" }}
         proof={["编制按点位和频次算", "排班、考勤、算薪一条线", "三个阶段持续降"]}
-        image={{ src: "/insights/ai-cost-reduction-cover.jpg", alt: "项目经理与工程负责人在窗边对着运营数据看板讨论成本（场景示意）" }}
+        image={{ src: "/solutions/cost-hero.webp", alt: "写字楼员工通道换班时，主管拿着平板看排班，保洁和安保人员戴着工牌经过考勤机（场景示意）" }}
       />
 
       <SolSection id="lane" title="一条跨部门流程，从编制到算薪"
@@ -57,7 +57,8 @@ export default function Page() {
         <SolSteps items={STAGES} />
       </SolSection>
 
-      <SolSection id="hard" title="难在哪"
+      <SolSection id="hard" title="难在哪" split
+        img={{ src: "/solutions/cost-hard.webp", alt: "总经理站在会议桌一端，运营、财务、人力负责人围坐讨论跨部门流程（场景示意）" }}
         sub="软件装上不难，难的是下面两件事。所以这件事要一把手推动。">
         <SolCols items={[
           { title: "数据要接得进来", body: "考勤、工单、点位记录分散在几套系统里。接不进来，编制和排班还是靠估。", href: "/solutions/data-governance", linkText: "数据治理" },
@@ -65,17 +66,16 @@ export default function Page() {
         ]} />
       </SolSection>
 
-      <SolSection id="numbers" title="公开的结果" tone="mist">
-        <SolNums cols={3} items={[
-          { v: "约 76%", l: "华南 6 万㎡ 综合体 114 个执行环节实现自动化，项目扭亏为盈" },
-          { v: "69 → 5", l: "爱物管管理层人数（小规模自营验证结果，非行业普遍值）" },
-          { v: "57.8%", l: "人力成本占物业企业总成本（平安证券物业管理行业研报）" },
-        ]} note="案例口径见对应案例页。不同项目起点不同，实际幅度会有差异。" />
-        <SolMore><Link href="/cases/south-china-mixed-use-6-to-1">华南综合体案例</Link> · <Link href="/company/aipm-validation">爱物管自营验证</Link></SolMore>
+      <SolSection id="numbers" title="公开的结果" tone="mist"
+        sub="人力成本约占物业企业总成本 57.8%（平安证券物业管理行业研报）。案例口径见对应案例页，不同项目起点不同，实际幅度会有差异。">
+        <SolCases items={[
+          { scene: "华南 6 万㎡ 商业综合体", result: <>114 个执行环节约 <b>76%</b> 自动化，项目扭亏为盈</>, href: "/cases/south-china-mixed-use-6-to-1" },
+          { scene: "爱物管 · 小规模自营验证", result: <>管理层 <b>69 → 5</b> 人，非行业普遍值</>, href: "/company/aipm-validation", img: "/cases/aipm-cover.jpg" },
+        ]} />
       </SolSection>
 
       <SolSection id="start" title="怎么开始" split
-        img={{ src: "/scene/pg-launch.webp", alt: "项目负责人在现场向合作工程师讲解运行看板" }}
+        img={{ src: "/solutions/cost-start.webp", alt: "部署工程师和项目经理并排坐着，笔记本上是编制测算图，桌上放着组织架构和月度成本表（场景示意）" }}
         sub="带一个项目的人员架构和近 12 个月收支来，用一场 Demo Day 看编制测算的结果。">
         <SolSteps items={[
           { meta: "Demo Day · 半天到 1 天", title: "带一条流程来验证", body: "用你的真实数据跑一遍编制测算和排班。", href: "/workshop/demo-day", linkText: "Demo Day" },

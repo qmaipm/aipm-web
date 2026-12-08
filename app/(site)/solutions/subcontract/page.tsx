@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolNums, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
 
 // 供应商与分包管理（2026-12-07 重写，原「服务分包管理」，路径不变）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-4。
@@ -32,7 +32,7 @@ export default function Page() {
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
         secondary={{ href: "#lane", label: "看这条流程" }}
         proof={["出勤与服务自动记录", "按合同条款核量", "多家供应商同一把尺子"]}
-        image={{ src: "/cases/cover-reconciliation.png", alt: "外包保洁人员在开放办公区作业，过程数据自动计入考核（场景示意）" }}
+        image={{ src: "/solutions/subcontract-hero.webp", alt: "园区连廊上，物业项目经理和外包保洁班长一起看平板上的服务记录，远处保洁员在清扫（场景示意）" }}
       />
 
       <SolSection id="lane" title="一条跨部门流程，从服务记录到结算"
@@ -57,7 +57,8 @@ export default function Page() {
           href="/products/fmclaw/connectors#platforms" linkText="渠道怎么接" />
       </SolSection>
 
-      <SolSection id="hard" title="难在哪"
+      <SolSection id="hard" title="难在哪" split
+        img={{ src: "/solutions/subcontract-hard.webp", alt: "物业公司采购、项目负责人和供应商代表在会议桌两侧讨论服务合同条款（场景示意）" }}
         sub="系统能算账，难的是下面两件事。所以这件事要一把手推动。">
         <SolCols items={[
           { title: "服务要有记录", body: "点位和工牌要先部署。双方认同一份记录，核量和结算才顺。", href: "/products/fmclaw/connectors/sensing", linkText: "服务感知" },
@@ -65,16 +66,16 @@ export default function Page() {
         ]} />
       </SolSection>
 
-      <SolSection id="numbers" title="公开的结果" tone="mist">
-        <SolNums cols={2} items={[
-          { v: "4 家", l: "上海某新能源汽车超级工厂，600 多位保洁人员的供应商交付同尺衡量" },
-          { v: "近 90 个", l: "全球化共享办公企业，10 多家供应商在全国社区用同一套标准考核" },
-        ]} note="口径见对应案例页。" />
-        <SolMore><Link href="/cases/gigafactory-4-vendor-cleaning">超级工厂案例</Link> · <Link href="/cases/coworking-supplier-reconciliation">共享办公案例</Link></SolMore>
+      <SolSection id="numbers" title="公开的结果" tone="mist"
+        sub="口径见对应案例页。">
+        <SolCases items={[
+          { scene: "上海某新能源汽车超级工厂", result: <>600 多位保洁人员、<b>4 家</b>供应商交付同尺衡量</>, href: "/cases/gigafactory-4-vendor-cleaning" },
+          { scene: "全球化共享办公企业", result: <><b>近 90 个</b>社区、10 多家供应商用同一套标准考核</>, href: "/cases/coworking-supplier-reconciliation" },
+        ]} />
       </SolSection>
 
       <SolSection id="start" title="怎么开始" split
-        img={{ src: "/scene/pg-launch.webp", alt: "项目负责人在现场向合作工程师讲解运行看板" }}
+        img={{ src: "/solutions/subcontract-start.webp", alt: "财务人员和部署工程师坐在窗边，对照外包合同和上月账单，笔记本上是逐项核对的表格（场景示意）" }}
         sub="带一份外包合同和上个月的账单来，用一场 Demo Day 看哪些项能自动核。">
         <SolSteps items={[
           { meta: "Demo Day · 半天到 1 天", title: "带一份合同来验证", body: "把合同条款写成核算规则，对着真实记录算一遍。", href: "/workshop/demo-day", linkText: "Demo Day" },
