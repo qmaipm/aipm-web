@@ -111,6 +111,9 @@ export default function AskDataPage() {
           label="一个可信的回答有四个部分：结论、口径、来源与覆盖、下一步"
           nodes={answer.map((a, i) => ({ t: a.meta, s: a.title, p: a.body, human: i === 3 ? "派不派单由人定" : undefined }))}
         />
+        <SolFigure ui src="/solutions/ask-data-real.webp" w={1024} h={507}
+          alt="FMClaw™ 智能问数真实界面：左侧项目大脑图谱，中间是对话与取数路径，右侧是自动生成的保洁服务交付与人员出勤报告（客户名已遮盖）"
+          caption="真实界面，客户名已遮盖。中间先给结论，下面列出取数路径；右边是同一次问答生成的报告。" />
       </SolSection>
 
       <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist"
