@@ -14,9 +14,9 @@ import SeoFaq from "@/components/SeoFaq";
 import Scene from "@/components/Scene";
 // 标题/描述与根布局一致；单独声明是为了首页也有指向自身的 canonical 与 og:url
 export const metadata = pageMetadata("/", {
-  title: "启盟科技 · 物业与设施管理的 AI 操作系统｜FMClaw™",
+  title: "启盟科技 FMClaw™｜AI 物业管理系统 · 智能体楼宇",
   description:
-    "启盟科技自研 AI 物业管理系统 FMClaw™，用行业数据本体接通物业与楼宇的已建系统，智能体处理巡检、工单、品质和结算。覆盖物业公司运营、业主监督考核和智慧楼宇 AI 改造，100+ 企业客户在用。",
+    "启盟科技自研 AI 物业管理系统 FMClaw™，用行业数据本体接通物业与楼宇的已建系统，智能体处理巡检、工单、品质和结算。覆盖物业公司运营、业主监督考核和智能体楼宇，100+ 企业客户在用。",
   openGraph: {
     // 品牌分享图：源文件 scripts/og/og-home.html，用 Playwright 1200×630 截图生成
     images: [{ url: "/og/og-home.png", width: 1200, height: 630, alt: "启盟科技 Stalliance × FMClaw™ — 让智能，走进物理世界" }],
@@ -51,7 +51,7 @@ export default function Home() {
         <div className="wrap h-hero-top">
           <div className="h-hero-cols">
             <div>
-              <Link href="/solutions/smart-building" className="h-flash reveal"><em>智慧楼宇</em>楼宇 AI 化改造，现在就能交付 <ArrowR s={13} /></Link>
+              <Link href="/solutions/smart-building" className="h-flash reveal"><em>智能体楼宇</em>已建的楼，交给智能体运营 <ArrowR s={13} /></Link>
               <p className="h-kicker reveal">物业与设施管理的 AI 操作系统</p>
               <h1 className="reveal">让 AI 真正在<br />物业与设施管理里<span className="nb">干活</span></h1>
               <p className="h-note reveal">
@@ -94,7 +94,7 @@ export default function Home() {
         zh={<><span className="nb">让智能，</span><span className="nb">走进物理世界</span></>}
         note={<>从一栋楼开始：先接通楼里的系统，再让智能体办事，最后让机器人上岗。</>}
         chapters={[
-          { no: "01 楼宇", title: "接通楼里已有的系统", body: <>暖通、安防、门禁、能耗这些已建系统，和以后新增的设备，统一接进 FMClaw™ 行业数据本体。人工巡检的盲区，加装传感器补上。</>, link: <><Link href="/solutions/smart-building">智慧楼宇 AI 改造 <ArrowR s={13} /></Link><Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link></> },
+          { no: "01 楼宇", title: "接通楼里已有的系统", body: <>暖通、安防、门禁、能耗这些已建系统，和以后新增的设备，统一接进 FMClaw™ 行业数据本体。人工巡检的盲区，加装传感器补上。</>, link: <><Link href="/solutions/smart-building">智能体楼宇 <ArrowR s={13} /></Link><Link href="/products/iot">IoT 物理世界感知 <ArrowR s={13} /></Link></> },
           { no: "02 智能体", title: "智能体把事情办完", body: <>数据接通后，智能体接手物业服务、设备运维和产业与用户服务。从发现问题到复核都有记录，人只做判断。</>, link: <Link href="/products/fmclaw">FMClaw™ 智能体平台 <ArrowR s={13} /></Link> },
           { no: "03 机器人", title: "项目大脑指挥机器人", body: <>项目大脑掌握每个空间、每台设备的状态和规则。机器人和具身智能接进来，就知道该去哪、做什么、做到什么算完。</>, link: <Link href="/products/robots">机器人与智能装备 <ArrowR s={13} /></Link> },
         ]}
@@ -112,10 +112,10 @@ export default function Home() {
       <section className="h-band" id="smart-building">
         <div className="wrap">
           <div className="h-sechead">
-            <span className="sb-eyebrow reveal">智慧楼宇</span>
-            <h2 className="h-h2 reveal"><span className="nb">楼宇 AI 化改造，</span><span className="nb">现在就能交付</span></h2>
+            <span className="sb-eyebrow reveal">智能体楼宇 · Building AI</span>
+            <h2 className="h-h2 reveal"><span className="nb">已建的楼，</span><span className="nb">交给智能体运营</span></h2>
             <p className="h-sub reveal">
-              不换系统、不动设备，给已建的智能楼宇加一层 AI。<b>数据本体把楼里的人、空间、设备和规则统一起来，项目大脑做判断，智能体把告警、派单、复核一路跟到结果。</b>
+              智慧楼宇建好的是系统，智能体楼宇管的是每天的运营。不换系统、不动设备，也不用再立一个工程项目。<b>数据本体把楼里的人、空间、设备和规则统一起来，项目大脑做判断，智能体把告警、派单、复核一路跟到结果。</b>
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export default function Home() {
               <h4>数据本体 + 项目大脑，整楼接进来</h4>
               <p>楼宇自控、消防、恒温恒湿、电梯、门禁等已建系统统一接入、统一调度。</p>
               <span className="proof">省级公共文化场馆：<b>12 个</b>已建系统，<b>9 周</b>上线。</span>
-              <Link href="/solutions/smart-building">看智慧楼宇 AI 改造 <ArrowR s={12} /></Link>
+              <Link href="/solutions/smart-building">看智能体楼宇 <ArrowR s={12} /></Link>
             </li>
           </ol>
 
@@ -184,11 +184,11 @@ export default function Home() {
           </div>
 
           <div className="sb-entry reveal">
-            <Link href="/solutions/smart-building"><span className="who">楼宇业主 · 信息化、运维、标准化部门</span><span className="t">智慧楼宇 AI 改造</span><ArrowR s={16} /></Link>
+            <Link href="/solutions/smart-building"><span className="who">楼宇业主 · 信息化、运维、标准化部门</span><span className="t">智能体楼宇</span><ArrowR s={16} /></Link>
             <Link href="/partners/smart-building"><span className="who">集成商 · 弱电总包 · 设计院</span><span className="t">智慧楼宇 AI 伙伴</span><ArrowR s={16} /></Link>
           </div>
           <p className="sb-more reveal">
-            延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">已建楼宇怎么做 AI 改造</Link> · <Link href={`/insights?topic=${encodeURIComponent("智慧楼宇 AI 改造")}#all`}>全部智慧楼宇研究</Link>
+            延伸阅读：<Link href="/insights/what-is-building-ai">智能体楼宇和智慧楼宇有什么区别</Link> · <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">已建楼宇怎么做 AI 改造</Link> · <Link href={`/insights?topic=${encodeURIComponent("智能体楼宇")}#all`}>全部智能体楼宇研究</Link>
           </p>
         </div>
       </section>
@@ -203,7 +203,7 @@ export default function Home() {
           <div className="h-who">
             {[
               { who: "物业公司 · 设施管理方", h: "把 AI 接进现有运营", d: "减少重复管理工作，让巡检、工单、结算里的判断与流转交给智能体。", href: "/products/fmclaw", img: "/home/audience-pm.webp", alt: "大型综合体中庭，清洁机器人与一线人员在作业动线上工作", go: "FMClaw™ 平台" },
-              { who: "业主 · 资产管理方", h: "让物业服务透明、主动、可量化", d: "由 AI 接管的物业服务：指标写进合同，账目全程可追溯。", href: "/ai-service", img: "/home/audience-owner.webp", alt: "清晨航拍：机场、码头与物流园区等重资产基础设施", go: "AI 物业服务" },
+              { who: "业主 · 资产管理方", h: "外包物业服务，看得见、考得准", d: "业主定标准、看结果、做考核和结算，不需要更换物业公司。", href: "/solutions/owners", img: "/home/audience-owner.webp", alt: "清晨航拍：机场、码头与物流园区等重资产基础设施", go: "楼宇业主怎么用" },
               { who: "政府 · 地方国资", h: "推动本地 AI 产业落地", d: "从真实场景开始，让技术、团队和产业能力在本地持续运营。", href: "/cobuild", img: "/home/audience-gov.webp", alt: "城市公共建筑与市民广场", go: "人工智能产业共建" },
               { who: "集成商 · 软件企业", h: "给现有项目和产品加上智能体", d: "智慧楼宇、园区项目要智能体，在你的项目和产品上加上它，交付给你的客户。", href: "/partners", img: "/home/audience-integrator.webp", alt: "设备机房走廊，工程师在配电与管线系统旁检修", go: "生态伙伴计划" },
             ].map((r) => (
@@ -239,10 +239,10 @@ export default function Home() {
             <Link href="/solutions/smart-building" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-building.webp" alt="两位工程师在弱电机房里对照系统图纸" loading="lazy" width={900} height={600} /></div>
               <div className="dc-num">Ⅱ</div>
-              <h3>智慧楼宇 AI 改造</h3>
-              <p>不换系统、不动设备。把楼里已建的子系统接进来，在靠人工巡检的部位加装传感器补盲，智能体把告警、派单、复核跟到结果。</p>
+              <h3>智能体楼宇</h3>
+              <p>已建的楼交给智能体运营，不换系统、不动设备。已建子系统接进来，靠人巡检的部位加装传感器补盲，智能体把告警、派单、复核跟到结果。</p>
               <div className="dc-fit"><span>适合</span>楼宇业主 · 集成商 · 弱电总包 · 设计院</div>
-              <span className="go">了解智慧楼宇 AI 改造 <ArrowR s={14} /></span>
+              <span className="go">了解智能体楼宇 <ArrowR s={14} /></span>
             </Link>
             <Link href="/ai-service" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-managed.webp" alt="一位运营管理者通过多块屏幕同时管理多个物业项目" loading="lazy" width={900} height={600} /></div>
@@ -414,7 +414,7 @@ export default function Home() {
               <div className="fl-s"><b>69 → 5</b><span>管理层人数</span></div>
               <div className="fl-s"><b>51 → 1</b><span>项目经理</span></div>
               <div className="fl-s"><b>3.4% → 14%</b><span>经营净利率</span></div>
-              <div className="fl-s"><b>100 万+</b><span>AI 接管住户对话</span></div>
+              <div className="fl-s"><b>3,000 万+</b><span>2023 年以来累计节省</span></div>
               <div className="fl-s"><b>约 1,300 万/年</b><span>节省人力成本（估算）</span></div>
             </div>
             <span className="go ">看爱物管自己的这笔账 <ArrowR s={14} /></span>
@@ -442,7 +442,7 @@ export default function Home() {
           </div>
 
           <p className="h-cases-disc reveal">
-            案例数据来自具体项目和自营验证，不代表所有项目均能获得相同结果；实际效果取决于项目基础、业态、接入范围和实施方式。
+            爱物管数据为小规模自营验证结果，非行业普遍值。案例数据来自具体项目和自营验证，不代表所有项目均能获得相同结果；实际效果取决于项目基础、业态、接入范围和实施方式。
           </p>
           <p className="h-cases-more reveal"><Link href="/cases">查看更多案例 <ArrowR s={13} /></Link></p>
         </div>
@@ -506,8 +506,8 @@ export default function Home() {
                 <div className="h-hcore-top">
                   <span className="h-hcore-tag">交付有资金保障</span>
                 </div>
-                <h3>首期 5 亿发展基金</h3>
-                <p>国有物业人工智能发展基金，定向投入物业管理 AI 与具身智能。你的项目背后，有长线资金托底。</p>
+                <h3>亿元规模专项基金</h3>
+                <p>国有物业人工智能专项基金，2025 年 6 月设立，定向投入物业管理 AI 与具身智能。你的项目背后，有长线资金托底。</p>
               </div>
             </div>
             <div className="h-hmore">
@@ -587,8 +587,12 @@ export default function Home() {
             a: "能，而且不用换系统。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统只读接入 FMClaw™，原来靠人工巡检的部位加装传感器补盲，数据本体和项目大脑统一治理数据，智能体自动派单、复核、关单。数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证；一座省级公共文化场馆接入 12 个已建系统，9 周完成上线。",
           },
           {
-            q: "启盟科技的智慧楼宇、AI 智能体和机器人是什么关系？",
-            a: "是同一条路上的三步，共用一个 FMClaw™ 行业数据本体。第一步是智慧楼宇 AI 改造：楼宇自控、暖通、照明、消防、安防、门禁、停车、能耗等已建系统，和以后新增的设备，统一接入本体。原来靠人工巡检的部位，加装传感器补盲。第二步，AI 智能体在本体上处理物业服务、设备运维和产业与用户服务，从发现问题、派单处理到复核都有记录。第三步，项目大脑掌握空间、设备的状态和管理规则，再去调度机器人和具身智能。平台支持本地化部署。",
+            q: "智能体楼宇和智慧楼宇有什么区别？",
+            a: "阶段和交付物不同。智慧楼宇是建设期的工程，交付的是楼宇自控、消防、安防、门禁、停车等系统。智能体楼宇（Building AI）是运营期的做法，把已建的楼交给智能体运营：告警有人跟，工单有人派，结果有人复核。它建在已建系统之上，不换系统、不动设备，也不用再立一个弱电工程。一座省级公共文化场馆接入 12 个已建系统，9 周完成上线。",
+          },
+          {
+            q: "启盟科技的智能体楼宇、AI 智能体和机器人是什么关系？",
+            a: "是同一条路上的三步，共用一个 FMClaw™ 行业数据本体。第一步是智能体楼宇（Building AI）：楼宇自控、暖通、照明、消防、安防、门禁、停车、能耗等已建系统，和以后新增的设备，统一接入本体。原来靠人工巡检的部位，加装传感器补盲。第二步，AI 智能体在本体上处理物业服务、设备运维和产业与用户服务，从发现问题、派单处理到复核都有记录。第三步，项目大脑掌握空间、设备的状态和管理规则，再去调度机器人和具身智能。平台支持本地化部署。",
           },
           {
             q: "AI 物业不是概念吗，有实际跑起来的项目吗？",

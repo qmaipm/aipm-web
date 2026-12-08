@@ -49,7 +49,7 @@ export default function Page() {
           { k: "能耗", pm: "夜间空转、用水突增单独标出", owner: "按楼栋、设备、时段看能耗同比环比" },
           { k: "已建系统", pm: "设备数据和巡检计划放在一起核", owner: "已建系统只读接入，原厂商继续运行" },
         ],
-        more: <>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link> 与 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>。</>,
+        more: <>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link> 与 <Link href="/solutions/smart-building">智能体楼宇</Link>。</>,
       }}
       compare={[
         { k: "告警", before: "大量告警堆在后台，靠人一条条看", after: "AI 自动比对，按轻重排好，真问题直接派单" },
@@ -68,7 +68,7 @@ export default function Page() {
         { scene: "国内一条地铁线 · 全线机房", result: <>30 余个车站、<b>3400 多个机房</b>日修日检逐次核验</>, href: "/cases/metro-3400-rooms-daily-inspection" },
         { scene: "头部互联网大厂总部 · 100 多个机房", result: <>运行班组达标率从 <b>35% 到 98%</b>，AI 拍照识别读数准确率 99% 以上</>, href: "/cases/fmclaw-equipment-inspection" },
       ]}
-      reads={[{ href: "/solutions/smart-building", title: "智慧楼宇 AI 改造：不换系统，已建楼宇加一层 AI" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }, { href: "/insights/ibms-bms-bas-difference", title: "IBMS、BMS、BAS 有什么区别" }]}
+      reads={[{ href: "/solutions/smart-building", title: "智能体楼宇：已建的智慧楼宇交给智能体运营" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }, { href: "/insights/ibms-bms-bas-difference", title: "IBMS、BMS、BAS 有什么区别" }]}
       serviceDesc="楼宇自控与设备能耗系统：空调、照明、给排水、电梯、消防、水电表与视频数据统一接入；同比环比自动分析，异常直接生成工单；有接口的设备可远程下发指令。"
       faq={[
         { q: "物业公司和业主用楼宇自控与能耗系统，有什么不同？", a: "用的是同一份设备和能耗数据。物业公司关心运维：设备异常直接变工单，巡检和设备数据一起核。业主关心资产和成本：已建系统只读接入、原厂商继续运行，能耗按楼栋、设备、时段做同比环比，告警是否处理完一眼可见。" },

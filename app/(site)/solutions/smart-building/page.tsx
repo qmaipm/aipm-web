@@ -3,16 +3,18 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
 import JsonLd from "@/components/JsonLd";
-import { SolPage, SolHero, SolDefine, SolSection, SolSteps, SolCols, SolNums, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolNums, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
 import "./smart-building.css";
 
-// 智慧楼宇 AI 改造（2026-12-07）。验收与读者定义见 docs/GEO-1207-SMART-BUILDING-ACCEPTANCE.md。
+// 智能体楼宇 · Building AI（2026-12-07 上线，2026-12-08 改名：「智慧楼宇 AI 改造」让决策者先想到弱电工程）。
+// 人看层用「智能体楼宇」；搜索层保留「智慧楼宇」（title 后半、FAQ、研究文章）。网址不变。
+// 原注：验收与读者定义见 docs/GEO-1207-SMART-BUILDING-ACCEPTANCE.md。
 // 主读者：楼宇业主 / 甲方的信息化部门、设施运维部门、标准化（SOP）部门。集成商请走 /partners/smart-building。
 // 渠道口径：不写价格对比与「唯一」；「马上可交付 / 最快」配可核验事实（已运行项目、72 小时带前提、9 周上线）。
 export const metadata: Metadata = pageMetadata("/solutions/smart-building", {
-  title: "智慧楼宇 AI 改造 · 不换系统，已建楼宇加一层 AI | 启盟科技",
+  title: "智能体楼宇 · 已建的智慧楼宇交给智能体运营 | 启盟科技",
   description:
-    "智慧楼宇 AI 改造：不换系统、不动设备，把楼宇自控、消防、安防、门禁、停车、变配电等已建子系统只读接入 FMClaw™，补上靠人工巡检的盲点，由数据本体与项目大脑统一治理数据，智能体自动派单、复核、关单。已在省级公共文化场馆上线：12 个已建系统接入一个平台，9 周完成上线。",
+    "智能体楼宇（Building AI）：智慧楼宇建好的是系统，智能体楼宇管的是每天的运营。已建子系统只读接入，不换设备、不立新工程，智能体派单、复核、关单。省级公共文化场馆 12 个系统 9 周上线。",
 });
 
 const layers = [
@@ -62,7 +64,7 @@ const LD = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
     { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
-    { "@type": "ListItem", position: 3, name: "智慧楼宇 AI 改造", item: `${SITE_URL}/solutions/smart-building` },
+    { "@type": "ListItem", position: 3, name: "智能体楼宇", item: `${SITE_URL}/solutions/smart-building` },
   ],
 };
 
@@ -71,18 +73,30 @@ export default function SmartBuildingPage() {
     <SolPage>
       <JsonLd data={LD} />
       <SolHero
-        crumb="智慧楼宇 AI 改造"
-        title={["已建的智慧楼宇，", "加一层 AI 就能用起来"]}
-        lead={<>不换系统、不动设备。FMClaw™ 把楼里已建的子系统接进来，补上没人看的盲点，由智能体把告警、派单、复核一路跟到结果。<b>已在客户项目运行，马上可交付。</b></>}
-        cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智慧楼宇方案沟通" }}
+        crumb="智能体楼宇 · Building AI"
+        title={["已建的楼，", "交给智能体运营"]}
+        lead={<>智慧楼宇建好的是系统，每天的告警、派单、复核还靠人盯。智能体楼宇接手这部分运营：不换系统、不动设备，也不用再立一个工程项目。<b>已在客户项目运行，马上可交付。</b></>}
+        cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智能体楼宇沟通" }}
         secondary={{ href: "#case", label: "看省级公共文化场馆案例" }}
         proof={["不换系统、不动设备", "条件具备后约 72 小时可调用", "整馆 9 周完成上线"]}
         image={{ src: "/solutions/smart-building-hero.jpg", alt: "文化场馆运维办公室里，一位工程师指着大屏上的楼层设备分布图向管理者讲解，窗外是图书馆中庭（场景示意）" }}
       />
 
-      <SolDefine term="智慧楼宇 AI 改造是什么">
-        智慧楼宇 AI 改造，是在已建的楼宇自控、消防、安防、门禁、停车、变配电等子系统之上加一层 AI：<b>先把数据接进来，补上靠人巡检的盲点，再由数据本体和项目大脑统一治理数据，智能体集群把告警、派单、复核、考核自动跑完</b>。原系统不替换。
+      <SolDefine term="智能体楼宇是什么">
+        智能体楼宇（Building AI），是把已建的楼交给智能体运营。楼宇自控、消防、安防、门禁、停车、变配电等系统只读接入，<b>数据本体和项目大脑统一理解全楼，智能体把告警、派单、复核、考核每天跑完</b>，关键操作由人确认。原系统不替换，也不新立弱电工程。
       </SolDefine>
+
+      <SolSection id="vs" title="智慧楼宇和智能体楼宇，差在哪"
+        sub="一个在建设期，一个在运营期。前者是后者的基础，不冲突。">
+        <SolCompare labels={["智慧楼宇", "智能体楼宇"]} rows={[
+          { k: "阶段", before: "建设期，楼盖好时一起交付", after: "运营期，楼每天开着就在干活" },
+          { k: "交付物", before: "楼宇自控、消防、安防、门禁等系统", after: "每天处理完的告警、工单和复核记录" },
+          { k: "谁来盯", before: "值班人员看屏，发现了再打电话", after: "智能体先判断、派单、跟进，人只做确认" },
+          { k: "怎么立项", before: "弱电工程，设计、招标、施工", after: "运营服务，按接入范围和模块开通" },
+          { k: "怎么验收", before: "系统能开、点位能亮", after: "告警有人接、问题有下文、过程能考核" },
+        ]} />
+        <SolMore>更完整的解释，见 <Link href="/insights/what-is-building-ai">智能体楼宇和智慧楼宇有什么区别</Link>。</SolMore>
+      </SolSection>
 
       <SolSection title="两类楼，来找的是同一件事" img={{ src: "/solutions/smart-building-two.webp", alt: "广场上，业主方负责人和集成商工程师一起走过，左边是新落成的写字楼，右边是已运行多年的办公楼（场景示意）" }} sub="新建的要能交付的 AI，存量的要把已建的用起来。落到楼里，都是告警有人接、问题有下文。">
         <SolCols items={types} />
@@ -90,7 +104,7 @@ export default function SmartBuildingPage() {
 
       <SolSection id="arch" title="四层结构，已建的不动，新增 AI 这一层" tone="mist"
         sub={<>现场层是楼里原有的投资，保持不动。启盟提供中间两层，应用层是楼里每天用的界面。产品细节见 <Link href="/products/fmclaw/ontology">行业数据本体</Link> 与 <Link href="/products/fmclaw/connectors/building">楼宇自控连接器</Link>。</>}>
-        <ol className="sbx-stack" aria-label="智慧楼宇 AI 改造四层结构，自上而下：应用层、FMClaw 平台层、接入层、已建子系统">
+        <ol className="sbx-stack" aria-label="智能体楼宇四层结构，自上而下：应用层、FMClaw 平台层、接入层、已建子系统">
           {layers.map((l) => (
             <li key={l.t} className={`sbx-layer${l.isNew ? " is-new" : ""}`}>
               <div className="h"><span className="t">{l.t}</span><span className="o">{l.o}</span></div>
@@ -123,7 +137,7 @@ export default function SmartBuildingPage() {
           { v: "9 周", l: "完成上线" },
         ]} />
         <div style={{ marginTop: 40 }}>
-          <SolCases items={[{ scene: "省级公共文化场馆 · 智慧楼宇 AI 改造", result: <>超标自动派单，<b>数据恢复才关单</b>；视频告警先由 AI 复核再派人</>, href: "/cases/provincial-cultural-venue-smart-building" }]} />
+          <SolCases items={[{ scene: "省级公共文化场馆 · 智能体楼宇", result: <>超标自动派单，<b>数据恢复才关单</b>；视频告警先由 AI 复核再派人</>, href: "/cases/provincial-cultural-venue-smart-building" }]} />
         </div>
         <SolAside
           meta="怎么采购"
@@ -136,14 +150,15 @@ export default function SmartBuildingPage() {
       </SolSection>
 
       <SeoFaq
-        heading="关于智慧楼宇 AI 改造，你可能想问"
-        serviceName="智慧楼宇 AI 改造"
-        serviceDesc="在已建智慧楼宇子系统之上加一层 AI：只读接入已建系统、加装传感器补盲，由行业数据本体与项目大脑统一治理数据，智能体自动派单、复核、关单与考核。"
+        heading="关于智能体楼宇，你可能想问"
+        serviceName="智能体楼宇（Building AI）"
+        serviceDesc="把已建的智慧楼宇交给智能体运营：只读接入已建系统、加装传感器补盲，由行业数据本体与项目大脑统一治理数据，智能体自动派单、复核、关单与考核。"
         items={[
-          { q: "智慧楼宇 AI 改造，要换掉原来的系统吗？", a: "不用。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统保持原样运行，FMClaw™ 通过边缘服务器上的连接器只读接入，不改原系统配置，原厂商和原维保关系不变。新增的是接入层、平台层和应用层。" },
+          { q: "智能体楼宇和智慧楼宇有什么区别？", a: "阶段和交付物不同。智慧楼宇是建设期的工程，交付的是楼宇自控、消防、安防、门禁、停车等系统。智能体楼宇（Building AI）是运营期的做法，交付的是每天处理完的告警、工单和复核记录。它建在已建系统之上，不换系统、不动设备，也不用再立一个弱电工程。" },
+          { q: "已建的智慧楼宇交给智能体运营，要换掉原来的系统吗？", a: "不用。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统保持原样运行，FMClaw™ 通过边缘服务器上的连接器只读接入，不改原系统配置，原厂商和原维保关系不变。新增的是接入层、平台层和应用层。" },
           { q: "智慧楼宇系统包括哪些子系统，能接哪些？", a: "常见的有楼宇自控、变配电、给排水、空调与恒温恒湿、消防报警、视频监控、门禁一卡通、停车场、访客、电梯、机房动环等。省级公共文化场馆项目接入了 12 个已建系统，来自 9 家以上厂商。具体能接哪些，以现场接口和数据授权为准，评估时逐个确认。" },
-          { q: "和 IBMS 集成管理平台有什么区别？", a: "IBMS 把各子系统的数据汇到一个界面，解决的是看得见；AI 改造接着解决看见之后的事：超标派给谁、处理完没有、数据恢复了没有、过程能不能考核。已有 IBMS 的楼，可以把它当作一个数据来源接进来，不必替换。" },
-          { q: "智慧楼宇 AI 改造多久能上线？", a: "能用起来的部分按天算：数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证。整楼上线看系统数量和补点范围，省级公共文化场馆接入 12 个系统并加装传感器补盲，用了 9 周。" },
+          { q: "和 IBMS 集成管理平台有什么区别？", a: "IBMS 把各子系统的数据汇到一个界面，解决的是看得见；智能体楼宇接着解决看见之后的事：超标派给谁、处理完没有、数据恢复了没有、过程能不能考核。已有 IBMS 的楼，可以把它当作一个数据来源接进来，不必替换。" },
+          { q: "已建智慧楼宇接入智能体，多久能上线？", a: "能用起来的部分按天算：数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证。整楼上线看系统数量和补点范围，省级公共文化场馆接入 12 个系统并加装传感器补盲，用了 9 周。" },
           { q: "新建楼宇招标要求智能体、大模型，怎么做？", a: "把 FMClaw™ 作为项目的 AI 部分写进方案：四层结构、可演示环境和已运行案例都现成。楼宇项目通常由集成商或弱电总包牵头，启盟作为 AI 部分联合应标和交付；甲方也可以直接与启盟沟通技术要求。" },
           { q: "数据安全怎么保证？", a: "接入是只读的，不向原系统下发配置。平台支持本地化部署，谁能看哪些数据、智能体能做哪些操作，按组织架构设定权限，关键操作先经人批准，全程有记录可查。" },
           { q: "怎么采购，怎么报价？", a: "按接入范围和功能模块报价。可以直接与启盟签约，也可以经当地的集成伙伴采购，由伙伴负责现场工程、启盟负责 AI 部分，双方联合交付。" },
@@ -153,7 +168,7 @@ export default function SmartBuildingPage() {
       <SolEnd
         title={["带一份楼里的系统清单来，", "看哪些能先用起来"]}
         sub="有哪些子系统、哪家厂商、哪些部位还靠人巡检，列出来就够。"
-        cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智慧楼宇方案沟通" }}
+        cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智能体楼宇沟通" }}
         alt={<>按系统看：<Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link> · <Link href="/products/fmclaw/connectors/access">门禁</Link> · <Link href="/products/fmclaw/connectors/parking">停车</Link> · 集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link> · 落地案例见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆</Link></>}
       />
     </SolPage>

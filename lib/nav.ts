@@ -134,7 +134,7 @@ export const MENU: MenuItem[] = [
             { label: "设备巡检", href: "/solutions/inspection" },
           ] },
           { label: "信息化部", href: "/solutions/owners#it", links: [
-            { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
+            { label: "智能体楼宇", href: "/solutions/smart-building" },
             { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
             { label: "数据治理", href: "/solutions/data-governance" },
           ] },
@@ -271,7 +271,7 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
       { label: "楼宇业主", href: "/solutions/owners" },
       { label: "降本增效", href: "/solutions/cost" },
       { label: "物业服务监督与考核", href: "/solutions/property-service-oversight" },
-      { label: "智慧楼宇改造", href: "/solutions/smart-building" },
+      { label: "智能体楼宇", href: "/solutions/smart-building" },
       { label: "智能体矩阵", href: "/agents" },
     ],
   },

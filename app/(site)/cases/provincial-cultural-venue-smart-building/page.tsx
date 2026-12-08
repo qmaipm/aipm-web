@@ -66,7 +66,7 @@ export default function Page() {
             { k: "关单标准", before: "回了单就算完", after: "数据恢复才关单" },
           ]}
         />
-        <p>处理过程有记录，可追溯，也能直接用于考核。这套做法已整理为 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link> 方案。</p>
+        <p>处理过程有记录，可追溯，也能直接用于考核。这套做法已整理为 <Link href="/solutions/smart-building">智能体楼宇</Link> 方案。</p>
       </CaseSection>
 
       <CaseFit slug="provincial-cultural-venue-smart-building"

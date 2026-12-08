@@ -69,7 +69,7 @@ const DEPTS: Dept[] = [
     alt: "业主方信息中心的中控台前，工程师看着大屏上的楼层平面和设备系统图，同事在旁边指着其中一块屏",
     lede: "已建系统只读接入，不换设备，数据留在自己的环境里。",
     gets: ["楼宇自控、消防、门禁、停车等子系统按接口逐个接入", "原来靠人工巡检的部位，加装传感器补盲", "权限按岗位和项目分开，每次访问和操作有记录"],
-    links: [{ href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" }, { href: `${C}/building`, label: "楼宇自控与设备能耗" }, { href: "/solutions/data-governance", label: "数据治理" }],
+    links: [{ href: "/solutions/smart-building", label: "智能体楼宇" }, { href: `${C}/building`, label: "楼宇自控与设备能耗" }, { href: "/solutions/data-governance", label: "数据治理" }],
   },
   {
     id: "asset", no: "03", t: "经营与资产管理部", alias: "也叫资产运营部、园区运营部", img: "/solutions/owners-asset.webp",
@@ -154,7 +154,7 @@ export default function Page() {
       </SolSection>
 
       <SolSection id="systems" title="已建系统接进来，不换设备"
-        sub={<>原厂商、原系统继续运行。数据接进行业数据本体后，按部门分别使用。完整做法见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>。</>}>
+        sub={<>原厂商、原系统继续运行。数据接进行业数据本体后，按部门分别使用。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>。</>}>
         <HubDiagram
           flow="through"
           label="楼宇已建系统接入 FMClaw 行业数据本体，再分给业主方四个部门使用"

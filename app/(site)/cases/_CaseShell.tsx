@@ -337,7 +337,7 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/ai-service/security", label: "AI 安保服务" },
     { href: "/ai-service/facility", label: "AI 设施设备服务" },
   ],  "provincial-cultural-venue-smart-building": [
-    { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
     { href: "/products/fmclaw/connectors/building", label: "楼宇自控连接器" },
   ],
 };

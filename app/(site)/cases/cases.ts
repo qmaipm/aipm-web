@@ -660,7 +660,7 @@ export const ALL_CASES: Case[] = [
   },
   {
     slug: "provincial-cultural-venue-smart-building",
-    industry: "公共建筑 · 文博场馆", scale: "整馆 · 12 个已建系统", product: "FMClaw 物业智能体—智慧楼宇 AI 改造", location: "华南",
+    industry: "公共建筑 · 文博场馆", scale: "整馆 · 12 个已建系统", product: "FMClaw 智能体楼宇（Building AI）", location: "华南",
     theme: "公共建筑",
     cover: "linear-gradient(135deg,rgba(0,112,255,.08),rgba(18,185,138,.08)), url('/cases/cover-cultural-venue.jpg')",
     title: "省级公共文化场馆：不换系统，出了问题自动派人",
@@ -672,8 +672,8 @@ export const ALL_CASES: Case[] = [
       { value: "9 家以上", label: "原系统厂商，逐个接入，原系统不动" },
       { value: "9 周", label: "从进场到完成上线" },
     ],
-    seoTitle: "智慧楼宇 AI 改造案例：省级公共文化场馆 12 个系统 9 周上线",
-    datePublished: "2026-12-07", dateModified: "2026-12-07",
+    seoTitle: "智慧楼宇案例：省级公共文化场馆 12 个已建系统交给智能体运营，9 周上线",
+    datePublished: "2026-12-07", dateModified: "2026-12-08",
     metaDescription: "智慧楼宇系统建了很多套却各看各的屏，怎么用起来？一座省级公共文化场馆不换系统、不动设备，广州启盟科技的 FMClaw 物业智能体只读接入 12 个已建系统（来自 9 家以上厂商），人工巡检部位加装传感器补盲；超标自动派单，数据恢复才关单，9 周完成上线。",
     faq: [
       {

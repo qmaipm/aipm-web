@@ -77,7 +77,7 @@ export default function Page() {
         已有 IBMS 的楼，可以把它当作一个数据来源接进来；没有 IBMS 的楼，各子系统可以直接逐个只读接入。在这之上，数据本体把楼里的空间、设备和规则统一起来，智能体按工作流派单、复核、关单。原有的 BAS、BMS、IBMS 都保持运行。
       </p>
       <p>
-        一座省级公共文化场馆的 12 个已建系统来自 9 家以上厂商，就是按这个办法接进一个平台的，见 <Link href="/cases/provincial-cultural-venue-smart-building">案例</Link>。完整做法见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>；楼里有哪些系统，见 <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link>。
+        一座省级公共文化场馆的 12 个已建系统来自 9 家以上厂商，就是按这个办法接进一个平台的，见 <Link href="/cases/provincial-cultural-venue-smart-building">案例</Link>。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>；楼里有哪些系统，见 <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link>。
       </p>
 
       <aside className="isd-source" aria-label="资料依据">

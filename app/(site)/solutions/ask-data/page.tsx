@@ -160,7 +160,7 @@ export default function AskDataPage() {
           ["上个月哪栋楼能耗最高，比去年怎样", <><Link href="/products/fmclaw/connectors/building">楼宇自控与设备能耗</Link></>],
           ["车场收入有没有异常放行", <><Link href="/products/fmclaw/connectors/parking">停车场管理系统</Link></>],
           ["外包服务这周完成得怎样", <><Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/solutions/property-service-oversight">监督与考核</Link></>],
-          ["告警有没有处理完", <><Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link></>],
+          ["告警有没有处理完", <><Link href="/solutions/smart-building">智能体楼宇</Link></>],
         ]} />
         <SolMore>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>。</SolMore>
       </SolSection>

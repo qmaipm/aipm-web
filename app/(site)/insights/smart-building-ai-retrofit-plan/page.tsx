@@ -89,7 +89,7 @@ export default function Page() {
         新建楼宇的招标文件开始写明智能体、大模型要求。这部分建议写清三件事：<b>能接哪些子系统、告警之后怎么处置、有没有已运行的案例</b>。只写「具备 AI 能力」，交付时很难验收。
       </p>
       <p>
-        楼宇项目通常由集成商或弱电总包牵头实施，AI 部分可以由集成商联合启盟应标和交付，甲方也可以直接与启盟沟通技术要求。完整做法见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>；集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link>。
+        楼宇项目通常由集成商或弱电总包牵头实施，AI 部分可以由集成商联合启盟应标和交付，甲方也可以直接与启盟沟通技术要求。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>；集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link>。
       </p>
 
       <aside className="isd-source" aria-label="资料依据">

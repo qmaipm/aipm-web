@@ -91,7 +91,7 @@ export default function Page() {
         解决这三件事，不需要换掉任何一类系统。做法是在上面加一层：已建子系统只读接入，没有数据的部位加装传感器补上，告警进工作流，派单到人、数据恢复才关单。这就是国标定义里「判断和决策」那一段，原来由人做，现在由智能体先做、人来确认。
       </p>
       <p>
-        一座省级公共文化场馆用这种做法，把 12 个已建系统接进一个平台，其中就包括恒温恒湿和消防，9 周完成上线，过程见 <Link href="/cases/provincial-cultural-venue-smart-building">案例</Link>。完整做法见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>；只有楼宇自控一套系统闲置的，见 <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么装了用不起来</Link>。
+        一座省级公共文化场馆用这种做法，把 12 个已建系统接进一个平台，其中就包括恒温恒湿和消防，9 周完成上线，过程见 <Link href="/cases/provincial-cultural-venue-smart-building">案例</Link>。完整做法见 <Link href="/solutions/smart-building">智能体楼宇</Link>；只有楼宇自控一套系统闲置的，见 <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么装了用不起来</Link>。
       </p>
 
       <aside className="isd-source" aria-label="资料依据">
