@@ -5,12 +5,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./diagrams.css";
 
-type Node = { t: string; s?: string; href?: string; id?: string };
+type Node = { t: string; s?: string; href?: string; id?: string; human?: boolean };
 
 function NodeItem({ n, side }: { n: Node; side: "l" | "r" }) {
   const inner = (<><b>{n.t}</b>{n.s && <span>{n.s}</span>}</>);
   return (
-    <li className={`dg-node is-${side}`} id={n.id}>
+    <li className={`dg-node is-${side}${n.human ? " is-human" : ""}`} id={n.id}>
       {n.href ? <Link href={n.href}>{inner}</Link> : <div>{inner}</div>}
     </li>
   );

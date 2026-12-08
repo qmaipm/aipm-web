@@ -346,11 +346,11 @@ function caseCover(href: string): string | undefined {
   return u?.[1];
 }
 
-export function SolCases({ items }: { items: { scene: string; result: ReactNode; href: string }[] }) {
+export function SolCases({ items }: { items: { scene: string; result: ReactNode; href: string; img?: string }[] }) {
   return (
     <ul className="spt-cases">
       {items.map((c) => {
-        const cover = caseCover(c.href);
+        const cover = c.img ?? caseCover(c.href);
         return (
         <li key={c.href + c.scene}>
           <Link href={c.href} className={cover ? "has-img" : undefined}>

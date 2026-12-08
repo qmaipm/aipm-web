@@ -139,3 +139,7 @@
 @media(max-width:520px){.dg-chain__row{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){.dg-node::after,.dg-chain__row>li+li::before{animation:none}}
+
+/* 人做决定的节点（琥珀） */
+.dg-node.is-human>a,.dg-node.is-human>div{border-color:var(--dg-amber-bd);background:#FFFBF4}
+.dg-node.is-human>a::before,.dg-node.is-human>div::before{background:var(--dg-amber);box-shadow:0 0 0 3px rgba(178,106,18,.14)}
