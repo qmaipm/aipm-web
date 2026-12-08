@@ -271,6 +271,36 @@ export const AGENT_GROUPS = [
   { href: "/solutions/optimization", name: "服务优化智能体群", task: "报告 · 复盘 · 结算" },
 ] as const;
 
+/** 四个智能体群插图卡（2026-12-08）：一行四张，图取各智能体群页首屏，2×2 于中屏，单列于手机。 */
+const GROUP_IMG: Record<string, { src: string; alt: string; does: string }> = {
+  "/solutions/service-design": { src: "/solutions/agent-design-hero.jpg", alt: "两位物业专业人员在会议桌上对照平面图测算服务点位", does: "定服务标准，算编制和预算" },
+  "/solutions/operations": { src: "/solutions/agent-ops-hero.jpg", alt: "保洁员推着清洁车走过写字楼走廊", does: "记录每次服务，审批与派单" },
+  "/solutions/assessment": { src: "/solutions/agent-qa-hero.jpg", alt: "工程人员在设备机房用手机拍摄仪表读数", does: "看照片和读数，判断做得好不好" },
+  "/solutions/optimization": { src: "/solutions/agent-review-hero.jpg", alt: "项目负责人在办公室翻看自动生成的运营报告", does: "出报告、做复盘、算结算" },
+};
+export function SolGroupCards() {
+  return (
+    <ol className="spt-gcards" aria-label="四个智能体群">
+      {AGENT_GROUPS.map((g, i) => {
+        const m = GROUP_IMG[g.href];
+        return (
+          <li key={g.href}>
+            <Link href={g.href}>
+              <span className="m"><img src={m.src} alt={m.alt} loading="lazy" width={1600} height={1195} /><i>{String(i + 1).padStart(2, "0")}</i></span>
+              <span className="b">
+                <b>{g.name}</b>
+                <span className="d">{m.does}</span>
+                <span className="t">{g.task}</span>
+                <span className="go">了解{g.name.replace("智能体群", "")} <Arrow s={12} /></span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 /** 定义段：一段可被整段引用的「是什么」。term 加粗，正文大字号。 */
 export function SolDefine({ term, children, foot, current }: { term: string; children: ReactNode; foot?: ReactNode; current?: string }) {
   return (

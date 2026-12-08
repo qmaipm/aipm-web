@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import JsonLd from "@/components/JsonLd";
 import SeoFaq from "@/components/SeoFaq";
-import { SolPage, SolHero, SolSection, SolTable, SolGroupNav, SolFigure, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolTable, SolGroupCards, SolFigure, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HubDiagram } from "../_tpl/Diagrams";
 
 // 物业公司 · 设施服务商身份页（2026-12-07）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §一。
@@ -94,15 +94,16 @@ export default function Page() {
       </SolSection>
 
       <SolSection id="agents" title="四个智能体群，从服务设计到结算"
-        sub="部门是按人分的，智能体群是按管理过程分的。同一个智能体群，服务多个部门。">
-        <SolGroupNav current="" />
+        sub="部门按人分，智能体群按管理过程分。同一个智能体群服务多个部门，四个群共有 50 多个岗位智能体。">
+        <SolGroupCards />
+        <SolMore>四个群怎么接力，见 <Link href="/agents">物业管理智能体矩阵</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="真实界面" tone="mist"
-        sub="打开 FMClaw™，智能体入口按服务设计、运营管理、质量评估、服务优化排列，下方是各类感知数据。">
-        <SolFigure ui src="/products/fmclaw/app-screenshot.webp" w={3338} h={1650}
-          alt="FMClaw 首页真实界面：顶部是对话输入框，中部按服务报价、运营管理、质量评估、复盘优化排列智能体入口，下方是设备、服务、环境、视觉、机器人与数据源的感知数据卡片"
-          caption="真实界面 · FMClaw™ 首页：智能体入口与感知数据（数据已脱敏）" />
+        sub="FMClaw™ 首页。中间是项目的行业数据本体图谱，两侧是各智能体入口，底部是各类感知数据。">
+        <SolFigure ui src="/solutions/fmclaw-home-real.webp" w={1024} h={635}
+          alt="FMClaw 智能物业空间首页真实界面：中间是行业数据本体的关系图谱与实体、关系数量，左侧是服务报价与运营管理智能体入口，右侧是质量评估与汇报结算入口，下方是服务感知、设施设备、数据源、视觉感知、环境感知与机器人数据卡片"
+          caption="真实界面 · FMClaw™ 首页：行业数据本体图谱与智能体入口（客户与项目名称已遮盖）" />
       </SolSection>
 
       <SolSection title="在用的项目">

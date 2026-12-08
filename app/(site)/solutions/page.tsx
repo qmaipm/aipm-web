@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import JsonLd from "@/components/JsonLd";
 import SeoFaq from "@/components/SeoFaq";
-import { SolPage, SolHero, SolSection, SolGroupNav, SolMore, SolEnd, Arrow } from "./_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolGroupCards, SolMore, SolEnd, Arrow } from "./_tpl/Sol";
 import "./solutions-index.css";
 
 // 智能体解决方案总览（2026-12-07 重排）。与顶部菜单同构：企业转型 / 物业公司 · 设施服务商 / 楼宇业主 · 园区运营方。
@@ -112,7 +112,7 @@ export default function SolutionsIndex() {
 
       <SolSection id="agents" title="背后是四个智能体群" tone="mist"
         sub="部门按人分，智能体群按管理过程分。四个智能体群共有 50 多个岗位智能体。">
-        <SolGroupNav current="" />
+        <SolGroupCards />
         <SolMore><Link href="/agents">物业管理智能体矩阵</Link> · <Link href="/products/fmclaw/connectors">全部系统（工具箱）</Link> · <Link href="/cases">客户案例</Link></SolMore>
       </SolSection>
 
