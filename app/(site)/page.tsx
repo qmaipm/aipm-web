@@ -16,7 +16,7 @@ import Scene from "@/components/Scene";
 export const metadata = pageMetadata("/", {
   title: "启盟科技 · 物业与设施管理的 AI 操作系统｜FMClaw™",
   description:
-    "物业与设施管理，正在被 AI 重写。FMClaw™ 把 AI 接入日常运营，覆盖物业管理与智慧楼宇 AI 改造。带着你的一个真实业务，在 FMClaw™ 加速营里用 1–3 天把它跑通。",
+    "启盟科技自研 AI 物业管理系统 FMClaw™，用行业数据本体接通物业与楼宇的已建系统，智能体处理巡检、工单、品质和结算。覆盖物业公司运营、业主监督考核和智慧楼宇 AI 改造，100+ 企业客户在用。",
   openGraph: {
     // 品牌分享图：源文件 scripts/og/og-home.html，用 Playwright 1200×630 截图生成
     images: [{ url: "/og/og-home.png", width: 1200, height: 630, alt: "启盟科技 Stalliance × FMClaw™ — 让智能，走进物理世界" }],
@@ -572,7 +572,7 @@ export default function Home() {
           },
           {
             q: "我们是业主方或园区，不是物业公司，也能合作吗？",
-            a: "能。除了把平台授权给物业公司自用，还有两种方式面向业主方与政企园区：由爱物管提供 AI 物业服务，或以产业基金共建的方式与地方国资合作。",
+            a: "能，而且不需要更换现有物业公司。业主可以自己用 FMClaw™：定服务标准、看每天的服务记录、做考核和结算。物业公司用同一份记录证明履约。楼宇自控、门禁、停车等已建系统只读接入，支持本地化部署。如果需要整体运营服务，也可以由爱物管提供 AI 物业服务；地方国资可以选择产业共建。",
           },
           {
             q: "AI 转型为什么需要一把手亲自推动？",
