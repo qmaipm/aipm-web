@@ -34,7 +34,7 @@
 .avtrade .avc-stand p+p{margin-top:10px}
 .avtrade .avc-stand b{font-weight:800}
 
-/* ---------- 四步闭环 ---------- */
+/* ---------- 四步流程 ---------- */
 .avtrade .avc-steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:960px){.avtrade .avc-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.avtrade .avc-steps{grid-template-columns:1fr}}

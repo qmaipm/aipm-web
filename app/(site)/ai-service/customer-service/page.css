@@ -2,7 +2,7 @@
    AI 客服管家 — 页面专属区块样式(.avcs 作用域)。
    共享标准在 ../trade.css。本文件只放本页差异化设计:
    1. 专属管家名片卡(cs-id)
-   2. 报修自动闭环五步流(cs-flow)
+   2. 报修自动五步流(cs-flow)
    3. 透明问答演示 · 暗场聊天(cs-chat)
    4. 数据来源三卡(cs-src) + 浅底案例卡变体
    ============================================================ */
@@ -31,7 +31,7 @@
 .avcs .cs-id__body p+p{margin-top:14px}
 .avcs .cs-id__body b{color:var(--av-ink);font-weight:700}
 
-/* ---------- 报修闭环五步流 ---------- */
+/* ---------- 报修五步流 ---------- */
 .avcs .cs-flow{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media(max-width:1020px){.avcs .cs-flow{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.avcs .cs-flow{grid-template-columns:1fr}}

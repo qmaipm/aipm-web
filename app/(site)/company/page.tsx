@@ -159,7 +159,7 @@ const bizModes = [
     badge: "FMClaw™ 平台授权",
     h: "AI 智能体交付",
     p: "把 FMClaw™ 平台交付给业主与物业公司，客户自主完成 AI 转型的三步跃迁。",
-    points: ["FMClaw™ 平台整体赋能", "FDE 驻场 · 数据治理与工作流打通", "端到端陪跑 · 从 IoT 接入到 Agent 上线"],
+    points: ["FMClaw™ 平台整体支持", "FDE 驻场 · 数据治理与工作流打通", "端到端陪跑 · 从 IoT 接入到 Agent 上线"],
     fit: ["物业公司", "业主自用", "集团型物业"],
     href: "/products/fmclaw",
     cta: "了解 FMClaw™ 平台",

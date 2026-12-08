@@ -72,7 +72,7 @@ const compare: { k: string; old: string; now: React.ReactNode }[] = [
   },
 ];
 
-// 四步闭环：四个 Agent 100% 跑通的工种
+// 四步流程：四个 Agent 100% 跑通的工种
 const steps = [
   {
     n: "01", h: "定标准",
@@ -226,10 +226,10 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 四步闭环 */}
+      {/* 四步流程 */}
       <section className="av-band mist">
         <div className="wrap">
-          <span className="av-eyebrow reveal">从设计到复盘的闭环</span>
+          <span className="av-eyebrow reveal">从设计到复盘，一路跑通</span>
           <h2 className="av-h2 reveal">一份清洁服务，从头到尾都在系统里</h2>
           <div className="avc-steps">
             {steps.map((s) => (
@@ -241,7 +241,7 @@ export default function Page() {
               </article>
             ))}
           </div>
-          <p className="avc-note reveal">清洁，是这四个智能体第一个 <em>100% 跑通闭环</em>的工种。</p>
+          <p className="avc-note reveal">清洁，是这四个智能体第一个 <em>100% 从头跑到尾</em>的工种。</p>
         </div>
       </section>
 

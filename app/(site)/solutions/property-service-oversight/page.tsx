@@ -82,8 +82,8 @@ export default function Page() {
 
       <SolSection id="both" title="业主和物业公司，看同一份记录" tone="mist">
         <SolCols items={[
-          { title: "业主", body: "定标准、看结果、做考核和结算。不用天天到现场，月度结果有据可查。", href: "/solutions/owners#together", linkText: "楼宇业主怎么用" },
-          { title: "物业公司", body: "做到的服务有记录，用来证明履约。问题早发现早整改，考核少争议。", href: "/solutions/property-companies", linkText: "物业公司怎么用" },
+          { title: "业主", img: { src: "/solutions/oversight-owner.webp", alt: "业主方设施负责人坐在洽谈区，端着茶看平板上的月度服务报告（场景示意）" }, body: "定标准、看结果、做考核和结算。不用天天到现场，月度结果有据可查。", href: "/solutions/owners#together", linkText: "楼宇业主怎么用" },
+          { title: "物业公司", img: { src: "/solutions/oversight-pm.webp", alt: "物业项目经理和保洁班长在走廊里看手机上的服务时间线，墙上装着点位传感器（场景示意）" }, body: "做到的服务有记录，用来证明履约。问题早发现早整改，考核少争议。", href: "/solutions/property-companies", linkText: "物业公司怎么用" },
         ]} />
       </SolSection>
 

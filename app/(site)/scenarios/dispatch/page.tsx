@@ -51,7 +51,7 @@ export default function Page() {
         ]}
       />
 
-      {/* 收口 CTA */}
+      {/* 结尾 CTA */}
       <section className="endcta">
         <div className="wrap">
           <h2 className="reveal">想在你自己的数据上，跑通这个场景？</h2>

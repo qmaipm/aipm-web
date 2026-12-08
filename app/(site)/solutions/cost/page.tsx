@@ -117,7 +117,7 @@ export default function Page() {
         title={["把一个真实项目，", "跑一遍编制测算"]}
         sub="带上人员架构和近 12 个月收支。"
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
-        alt={<>同属企业转型：<Link href="/solutions/quality">服务品质管理</Link> · <Link href="/solutions/subcontract">供应商与分包管理</Link> · 延伸阅读：<Link href="/insights/property-ai-cost-reduction">AI 降本增效的三阶段方案</Link> · <Link href="/insights/digital-labor">数字劳动力</Link></>}
+        alt={<>同属企业转型：<Link href="/solutions/quality">服务品质管理</Link> · <Link href="/solutions/subcontract">供应商与分包管理</Link> · 延伸阅读：<Link href="/insights/property-ai-cost-reduction">AI 降本增效的三阶段方案</Link> · <Link href="/insights/digital-labor">数字劳动力</Link> · <Link href="/insights/digital-labor-trends">数字劳动力的发展趋势</Link></>}
       />
     </SolPage>
   );

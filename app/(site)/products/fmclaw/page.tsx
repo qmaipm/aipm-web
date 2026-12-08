@@ -20,7 +20,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/products/fmclaw", {
   title: "AI 物业经理 FMClaw™｜物业与设施管理的生产级 AI 智能体平台",
   description:
-    "AI 物业经理 FMClaw™ 是面向物业与设施管理的生产级 AI 智能体平台与 AI 物业管理平台：项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认。个人版免费，项目团队版 19,800 元起。外部物业公司与企业设施部门可直接采购，已有系统原样接入，从工单或问数一项业务开始。",
+    "AI 物业经理 FMClaw™：面向物业与设施管理的生产级 AI 智能体平台。项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认。个人版免费，项目团队版 19,800 元起，已有系统原样接入。",
 });
 
 const DEFINITION =

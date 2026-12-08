@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./diagrams.css";
 
-type Node = { t: string; s?: string; href?: string; id?: string; human?: boolean };
+type Node = { t: string; s?: ReactNode; href?: string; id?: string; human?: boolean };
 
 function NodeItem({ n, side }: { n: Node; side: "l" | "r" }) {
   const inner = (<><b>{n.t}</b>{n.s && <span>{n.s}</span>}</>);

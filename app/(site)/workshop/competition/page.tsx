@@ -12,7 +12,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/workshop/competition", {
   title: "AI 应用创新大赛 · 承办 / 协办 / 技术底座 — 2–4 周以赛促用 | 启盟科技",
   description:
-    "面向央国企、政府与大型组织的企业内部 AI 应用创新大赛：2–4 周从组织发动、一线报名、评审辅导到决赛路演闭环。五维评分盯落地不盯表演，赛完不散场：获奖课题接着落地。我们承办、协办，或提供 FMClaw™ 统一技术底座。",
+    "面向央国企、政府与大型组织的企业内部 AI 应用创新大赛：2–4 周从组织发动、一线报名、评审辅导到决赛路演走完。五维评分盯落地不盯表演，赛完不散场：获奖课题接着落地。我们承办、协办，或提供 FMClaw™ 统一技术底座。",
   keywords: [
     "AI应用创新大赛",
     "人工智能大赛承办",
@@ -49,7 +49,7 @@ const LD = [
     name: "AI 应用创新大赛（承办 / 协办 / 技术底座）",
     serviceType: "企业内部 AI 应用创新大赛组织服务",
     description:
-      "面向央国企、政府与大型组织的企业内部 AI 应用创新大赛：2–4 周从组织发动、一线报名、评审辅导到决赛路演闭环，赛后获奖课题接续落地。可承办、协办，或提供 FMClaw™ 统一技术底座。按方案单独报价。",
+      "面向央国企、政府与大型组织的企业内部 AI 应用创新大赛：2–4 周从组织发动、一线报名、评审辅导到决赛路演走完，赛后获奖课题接续落地。可承办、协办，或提供 FMClaw™ 统一技术底座。按方案单独报价。",
     url: `${SITE_URL}/workshop/competition`,
     areaServed: "CN",
     audience: { "@type": "Audience", audienceType: "央国企、地方政府、集团总部" },
@@ -136,7 +136,7 @@ const faqs = [
   },
   {
     q: "2–4 周够吗？",
-    a: "够，而且刻意不拖。组织发动、一线报名、评审辅导、决赛路演，标准一个月内闭环。战线拉长热度就凉了；短平快打完，趁着热度把获奖课题送进落地通道，才是这场比赛真正的目的。",
+    a: "够，而且刻意不拖。组织发动、一线报名、评审辅导、决赛路演，标准一个月内走完。战线拉长热度就凉了；短平快打完，趁着热度把获奖课题送进落地通道，才是这场比赛真正的目的。",
   },
   {
     q: "承办、协办和技术底座，怎么选？",
@@ -170,7 +170,7 @@ export default function Page() {
             让转型的动力，<span className="grad">从一线长出来</span>
           </h1>
           <p className="ws-lead">
-            办一场比赛，让员工带着自己的业务痛点上台。从组织发动到决赛路演，2–4 周闭环：
+            办一场比赛，让员工带着自己的业务痛点上台。从组织发动到决赛路演，2–4 周走完：
             <b>赛完不散场，获奖课题接着落地。</b>
           </p>
           <div className="ws-cta">
@@ -178,7 +178,7 @@ export default function Page() {
             <a href="#phases" className="btn btn-ghost">看赛程怎么走 <ArrowR /></a>
           </div>
           <div className="ws-proof">
-            <span><b>2–4 周</b>闭环</span>
+            <span><b>2–4 周</b>走完</span>
             <span className="sep" />
             <span>承办 · 协办 · <b>技术底座</b></span>
             <span className="sep" />
@@ -211,7 +211,7 @@ export default function Page() {
         <div className="ws-grid dark" aria-hidden="true" />
         <div className="wrap">
           <span className="ws-eyebrow on-dark">赛程</span>
-          <h2 className="ws-h2 on-dark">2–4 周，标准一个月内闭环</h2>
+          <h2 className="ws-h2 on-dark">2–4 周，标准一个月内走完</h2>
           <p className="ws-sub on-dark-sub">刻意不拖。战线拉长热度就凉了：短平快打完，趁热落地。</p>
           <div className="ws-phases">
             {phases.map((p, i) => (

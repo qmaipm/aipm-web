@@ -17,7 +17,7 @@ const SCENES = [
   { n: "03", h: "物业费收缴", ai: "先把服务变成住户可查的记录，再做欠费分层、附服务记录的账单推送与楼栋级复盘", rec: "每户的服务记录、报事历史与缴费触点", num: "住户缴费率 99%（行业约 71%）", numHref: "/cases/south-china-mixed-use-6-to-1", href: "/insights/ai-solution-for-low-property-fee-collection", label: "收缴率 AI 解决方案" },
   { n: "04", h: "能耗与设备运行", ai: "汇总能耗、合同与历史数据识别异常，辅助费用审批；设备读数异常自动生成工单", rec: "能耗曲线、异常点与审批依据", num: "3400+ 机房逐次核验，漏检当天预警", numHref: "/cases/metro-3400-rooms-daily-inspection", href: "/scenarios/utility-bill", label: "费用审批场景" },
   { n: "05", h: "清洁与人机协同", ai: "机器人接管高频标准工序，AI 按统一标准评分每次作业，不达标即时整改", rec: "每个点位每次清洁的时间、人员、评分", num: "2000+ 卫生间达标率稳定 95% 以上", numHref: "/cases/restroom-quality", href: "/ai-service/cleaning", label: "AI 清洁服务" },
-  { n: "06", h: "安防预警", ai: "接在海康、大华等报出的预警之后：谁去看、看完谁去、去了有没有做完，直接进工单流", rec: "从预警到到场处置的闭环记录", num: "冒烟 3 分钟到场", numHref: "/cases/campus-cctv-photo-ai-review", href: "/ai-service/security", label: "AI 安保服务" },
+  { n: "06", h: "安防预警", ai: "接在海康、大华等报出的预警之后：谁去看、看完谁去、去了有没有做完，直接进工单流", rec: "从预警到到场处置的全过程记录", num: "冒烟 3 分钟到场", numHref: "/cases/campus-cctv-photo-ai-review", href: "/ai-service/security", label: "AI 安保服务" },
 ];
 
 export default function Page() {

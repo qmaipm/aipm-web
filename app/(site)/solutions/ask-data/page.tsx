@@ -3,7 +3,8 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
 import JsonLd from "@/components/JsonLd";
-import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd, SolTable } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd, SolTable } from "../_tpl/Sol";
+import { EvidenceChain, HubDiagram } from "../_tpl/Diagrams";
 
 // 物业智能问数（2026-10）。与 /solutions/data-governance 成对：本页回答「问数怎么做才可信」，
 // 治理页回答「数据要不要先治理完」。通用词「智能问数」被 ChatBI 厂商占位，本页主打行业词：物业智能问数 / 物业集团 AI 问数。
@@ -104,13 +105,32 @@ export default function AskDataPage() {
         />
       </SolSection>
 
-      <SolSection id="answer" title="一个可信的回答，有四个部分" split
+      <SolSection id="answer" title="一个可信的回答，有四个部分"
         sub={<>示例问题：「上月哪些项目停车漏收费最严重？」以下为回答结构示意，不是真实数据。</>}>
-        <SolSteps items={answer} />
+        <EvidenceChain
+          label="一个可信的回答有四个部分：结论、口径、来源与覆盖、下一步"
+          nodes={answer.map((a, i) => ({ t: a.meta, s: a.title, rec: [a.body], human: i === 3 ? "派不派单由人定" : undefined }))}
+        />
       </SolSection>
 
-      <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist" split
+      <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist"
         sub={<>接着上面的问题再问一句。工单、停车的数据都在项目大脑里，追问不用换系统、不用重新导数。以下为回答结构示意，不是真实数据。</>}>
+        <HubDiagram
+          label="跨系统追问：停车放行记录和工单报修记录按岗亭对齐，分成维修、核查和未覆盖三类"
+          flow="through"
+          left={{ title: "两个系统的记录", items: [
+            { t: "停车系统", s: "人工抬杆放行记录" },
+            { t: "工单系统", s: "道闸故障报修记录" },
+            { t: "未接入的车场", s: "没有数据" },
+          ] }}
+          hub={{ k: "FMCLAW™ 项目大脑", t: "按岗亭对齐", s: "同一时段两边都有记录的，先分开看", tags: ["岗亭", "时段", "口径"] }}
+          right={{ title: "分成三类", items: [
+            { t: "有故障工单", s: "开维修工单派给工程" },
+            { t: "没有故障记录", s: "进入放行核查名单", human: true },
+            { t: "未覆盖", s: "回答里写明，不用别处的数补" },
+          ] }}
+          caption="以下为回答结构示意，不是真实数据。"
+        />
         <SolSteps items={followUp} />
         <SolMore>工单与停车是工具箱里的两个系统：<Link href="/products/fmclaw/connectors/owner">业主小程序与工单</Link> · <Link href="/products/fmclaw/connectors/parking">停车场管理</Link>。它们怎么和你在用的系统接在一起，见 <Link href="/products/fmclaw">AI 物业经理 FMClaw™</Link>。</SolMore>
       </SolSection>
@@ -143,7 +163,10 @@ export default function AskDataPage() {
       </SolSection>
 
       <SolSection title="能问，也要管得住" tone="mist">
-        <SolCols items={guard} />
+        <EvidenceChain
+          label="问数的三条规矩：按项目隔离、权限沿用现有组织、每次问答都有记录"
+          nodes={guard.map((g) => ({ t: g.title, s: g.body, rec: [] }))}
+        />
         <SolAside
           meta="下一步"
           title="问数准不准，取决于数据治理；但治理不必先做完"

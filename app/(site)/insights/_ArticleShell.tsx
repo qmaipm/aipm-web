@@ -56,7 +56,7 @@ export function FigRow({
   );
 }
 
-// 文章 → AI 物业服务工种页回链（内链闭环：研究文章把读者引向对应服务页）
+// 文章 → AI 物业服务工种页回链（内链回路：研究文章把读者引向对应服务页）
 const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   "smart-building-systems-list": [
     { href: "/solutions/smart-building", label: "智慧楼宇 AI 改造" },
@@ -436,13 +436,13 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
   },
   "ai-solution-for-low-property-fee-collection": {
     title: "先看你项目的收缴率问题出在哪一段",
-    description: "带上近 12 个月的收缴率、投诉分类与现有服务记录，我们一起判断该先做服务可见还是报事闭环。",
+    description: "带上近 12 个月的收缴率、投诉分类与现有服务记录，我们一起判断该先做服务可见还是报事办结。",
     href: "/contact?intent=demo&from=insights/fee-collection",
     label: "预约演示",
   },
   "property-agent-vs-traditional-software": {
     title: "拿你手上的一条流程，看智能体怎么跑",
-    description: "巡检、报事、对账、日报任选一条，用你的真实数据演示：取数、推进、留痕三步各是什么样。",
+    description: "巡检、报事、对账、日报任选一条，用你的真实数据演示：取数、推进、记录三步各是什么样。",
     href: "/contact?intent=demo&from=insights/agent-vs-software",
     label: "预约演示",
   },

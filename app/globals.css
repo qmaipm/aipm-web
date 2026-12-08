@@ -363,7 +363,7 @@ section.band.dark .scenario-quote .sq-detail{color:var(--dark-mut-c)}
 .sol-chips .c{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-2); background:var(--ivory-2); border:1px solid var(--line); border-radius:999px; padding:8px 15px}
 .sol-chips .c svg{width:16px; height:16px; color:var(--blue)}
 
-/* 收口正文段 */
+/* 结尾正文段 */
 .sol-body{max-width:var(--measure); margin-top:36px; font-size:17px; line-height:1.8; color:var(--ink-2)}
 .sol-body p{margin:0 0 18px}
 

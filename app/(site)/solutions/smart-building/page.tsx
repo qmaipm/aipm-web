@@ -84,7 +84,7 @@ export default function SmartBuildingPage() {
         智慧楼宇 AI 改造，是在已建的楼宇自控、消防、安防、门禁、停车、变配电等子系统之上加一层 AI：<b>先把数据接进来，补上靠人巡检的盲点，再由数据本体和项目大脑统一治理数据，智能体集群把告警、派单、复核、考核自动跑完</b>。原系统不替换。
       </SolDefine>
 
-      <SolSection title="两类楼，来找的是同一件事" sub="新建的要能交付的 AI，存量的要把已建的用起来。落到楼里，都是告警有人接、问题有下文。">
+      <SolSection title="两类楼，来找的是同一件事" img={{ src: "/solutions/smart-building-two.webp", alt: "广场上，业主方负责人和集成商工程师一起走过，左边是新落成的写字楼，右边是已运行多年的办公楼（场景示意）" }} sub="新建的要能交付的 AI，存量的要把已建的用起来。落到楼里，都是告警有人接、问题有下文。">
         <SolCols items={types} />
       </SolSection>
 

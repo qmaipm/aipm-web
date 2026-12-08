@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import JsonLd from "@/components/JsonLd";
 import SeoFaq from "@/components/SeoFaq";
-import { SolPage, SolHero, SolSection, SolTable, SolGroupCards, SolFigure, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolDepts, SolGroupCards, SolFigure, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HubDiagram } from "../_tpl/Diagrams";
 
 // 物业公司 · 设施服务商身份页（2026-12-07）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §一。
@@ -19,15 +19,16 @@ export const metadata: Metadata = pageMetadata(PATH, {
 });
 
 const DEPTS = [
-  { id: "customer", t: "客服部", s: "报修、投诉" },
-  { id: "engineering", t: "工程部", s: "巡检、设备" },
-  { id: "security", t: "秩序维护部", s: "巡更、门禁、车场" },
-  { id: "environment", t: "环境部", s: "保洁、绿化" },
-  { id: "quality", t: "品质部", s: "检查、评分" },
-  { id: "finance", t: "财务与经营部", s: "收费、结算" },
-  { id: "hr", t: "人力行政", s: "考勤、薪酬" },
-  { id: "it", t: "信息化部", s: "系统、数据" },
+  { id: "customer", t: "客服部", s: "报修、投诉", alt: "物业服务中心前台，戴耳麦的客服人员听业主描述问题，同事在电脑上建单（场景示意）" },
+  { id: "engineering", t: "工程部", s: "巡检、设备", alt: "设备机房里，工程人员对着压力表核对平板上的读数照片（场景示意）" },
+  { id: "security", t: "秩序维护部", s: "巡更、门禁、车场", alt: "傍晚的园区广场，保安手持巡更设备经过立柱上的巡更点（场景示意）" },
+  { id: "environment", t: "环境部", s: "保洁、绿化", alt: "园区步道旁，绿化工修剪绿篱，保洁员推着清洁车经过楼门口（场景示意）" },
+  { id: "quality", t: "品质部", s: "检查、评分", alt: "茶水间里，品质主管用手机拍下刚清洁的台面，保洁员在旁等候（场景示意）" },
+  { id: "finance", t: "财务与经营部", s: "收费、结算", alt: "物业公司财务室，财务经理和会计一起看屏幕上的账单核对表（场景示意）" },
+  { id: "hr", t: "人力行政", s: "考勤、薪酬", alt: "人力行政办公室，同事给新入职保洁员发工牌，旁边屏幕上是排班表（场景示意）" },
+  { id: "it", t: "信息化部", s: "系统、数据", alt: "集团信息化部，两位同事看屏幕上的数据关系图和看板（场景示意）" },
 ];
+const DEPT_IMG: Record<string, string> = { customer: "pc-customer", engineering: "pc-engineering", security: "pc-security", environment: "pc-environment", quality: "pc-quality", finance: "pc-finance", hr: "pc-hr", it: "pc-it" };
 
 const L = ({ href, children }: { href: string; children: string }) => <Link href={href}>{children}</Link>;
 const ROWS = [
@@ -87,11 +88,11 @@ export default function Page() {
       </SolSection>
 
       <SolSection id="depts" title="每个部门接手的事" tone="mist"
-        sub="每格的能力，都能在对应的系统页找到说明。">
-        <SolTable
-          head={["部门", "AI 接手的事", "相关系统与方案"]}
-          rows={ROWS.map((r, i) => [<span id={DEPTS[i].id} key="k">{r[0]}</span>, r[1], r[2]])}
-        />
+        sub="每个部门先用一个系统。能力说明都在对应的系统页。">
+        <SolDepts items={DEPTS.map((d, i) => ({
+          id: d.id, t: d.t, s: d.s, does: ROWS[i][1] as string,
+          img: `/solutions/${DEPT_IMG[d.id]}.webp`, alt: d.alt, links: ROWS[i][2],
+        }))} />
       </SolSection>
 
       <SolSection id="agents" title="四个智能体群，从服务设计到结算"

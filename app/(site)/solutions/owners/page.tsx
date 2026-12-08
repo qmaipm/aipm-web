@@ -124,6 +124,7 @@ export default function Page() {
       />
 
       <SolSection id="pains" title="业主常说的四句话"
+        img={{ src: "/solutions/owners-pains.webp", alt: "业主方行政后勤负责人独自坐在窗边，面前是一摞月度服务报告和检查表，手里拿着手机（场景示意）" }}
         sub="物业外包了，系统也建了，事情还是落在业主方那一两个人身上。">
         <ul className="ow-pains">
           {PAINS.map((x) => (
@@ -208,7 +209,7 @@ export default function Page() {
       </SolSection>
 
       <SolSection id="start" title="从接入到每天用上" tone="mist" split
-        img={{ src: "/cases/cultural-venue-sensor.jpg", alt: "设备机房里，工程师在消防水压表旁检查新加装的传感器" }}
+        img={{ src: "/solutions/owners-start.webp", alt: "弱电机房里，部署工程师在机柜上接入边缘服务器，业主方信息化同事拿着笔记本查看接入状态（场景示意）" }}
         sub="不重建，只接入和补点。省级公共文化场馆整馆 9 周完成上线。">
         <SolSteps items={[
           { meta: "第一步", title: "盘点现状", body: "列出楼里已建的系统、外包合同和现在的考核表。" },
@@ -220,7 +221,22 @@ export default function Page() {
       </SolSection>
 
       <SolSection id="security" title="数据与安全"
-        sub="信息化部门最常问的四件事。">
+        sub="信息化部门最常问的四件事。数据只读进来，按岗位分给各方看。">
+        <HubDiagram
+          label="数据与安全：已建系统只读接入本地部署的 FMClaw，业主各部门和物业公司按岗位授权查看，每次操作有记录"
+          flow="through"
+          left={{ title: "已建系统 · 只读", items: [
+            { t: "楼宇自控与能耗", s: "不改控制逻辑" },
+            { t: "消防、安防、门禁", s: "原厂商继续运行" },
+            { t: "停车与访客", s: "不下发配置" },
+          ] }}
+          hub={{ k: "FMCLAW™ · 本地化部署", t: "数据留在业主环境", s: "每次访问、修改和人工接管都有记录", tags: ["只读", "按岗位授权", "可审计"] }}
+          right={{ title: "按岗位授权", items: [
+            { t: "业主信息化部", s: "管接入与权限", human: true },
+            { t: "业主后勤与经营", s: "看结果、做考核" },
+            { t: "物业公司", s: "只看自己的服务范围" },
+          ] }}
+        />
         <dl className="ow-assure">
           <div><dt>本地化部署</dt><dd>数据留在业主方指定的环境里。</dd></div>
           <div><dt>只读接入</dt><dd>读取已建系统数据，不改原系统配置。</dd></div>
@@ -249,7 +265,7 @@ export default function Page() {
           { scene: "全球化共享办公企业 · 设施管理部", result: <><b>近 90 个社区</b>、10 多家供应商用同一套标准考核</>, href: "/cases/coworking-supplier-reconciliation" },
           { scene: "上海某新能源汽车超级工厂 · 行政后勤", result: <><b>4 家</b>保洁供应商交付同尺衡量</>, href: "/cases/gigafactory-4-vendor-cleaning" },
         ]} />
-        <SolMore>只想把物业服务交出去？看 <Link href="/ai-service">AI 物业服务</Link>。</SolMore>
+        <SolMore>只想把物业服务交出去？看 <Link href="/ai-service">AI 物业服务</Link>。行政后勤圈的交流见 <Link href="/news/admin-summit-2025">第八届行政峰会</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq heading="楼宇业主用 AI，常被问到的问题" serviceName="楼宇业主与园区 AI 解决方案"

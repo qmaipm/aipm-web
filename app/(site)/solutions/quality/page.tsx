@@ -8,7 +8,7 @@ import { HandoffLane } from "../_tpl/Diagrams";
 
 // 服务品质管理（2026-12-07 重写，企业转型写法）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-3。
 // 核心取自草稿「质量解决方案：服务质量全链路」+ 原四个维度（过程、调度、评估、考核）。
-// 草稿里的「投诉率下降 60%」不在 §4a 白名单，不发布。原文「闭环」「管控」已按禁用词表改写。
+// 草稿里的「投诉率下降 60%」不在 §4a 白名单，不发布。原文里的禁用词已按词表改写。
 export const metadata: Metadata = pageMetadata("/solutions/quality", {
   title: "物业服务品质管理 · 定标准、管执行、评质量、做优化全链路 | 启盟科技",
   description:

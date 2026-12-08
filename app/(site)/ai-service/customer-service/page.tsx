@@ -13,7 +13,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/ai-service/customer-service", {
   title: "AI 客服管家 · 站在你这边的物业管家 | 启盟科技",
   description:
-    "传统物业也给你配管家，但那位管家替公司说话。我们把立场反过来：每一家企业、每一位住户都有一位专属 AI 客服管家，它维护的首先是你的利益。你的事，它主动办到底。7×24 秒回，说一句话自动生成工单、自动跟进、自动督促上门；你问的，它都如实回答，比如今天多少人上班、这个月计划做什么、服务质量如何，你的知情权，它来保障。由启盟科技旗下自营物业公司爱物管交付。",
+    "AI 物业客服管家：每一家企业、每一位住户都有一位专属 AI 客服管家，7×24 秒回，说一句话自动生成工单、跟进、督促上门；今天多少人上班、这个月计划做什么、服务质量如何，都如实回答。由启盟科技旗下自营物业公司爱物管交付。",
   keywords: [
     "AI 客服管家",
     "物业 AI 管家",
@@ -108,7 +108,7 @@ const SERVICE_LD = {
   name: "AI 客服管家",
   serviceType: "AI 客服管家（站在业主这边的物业管家）",
   description:
-    "每一家企业、每一位住户都有一位专属 AI 客服管家：主动。你的事它办到底（7×24 秒回、报修自动闭环）；诚实透明，你的知情权它来保障，服务过程中的一切问题如实回答。",
+    "每一家企业、每一位住户都有一位专属 AI 客服管家：主动。你的事它办到底（7×24 秒回、报修自动跟到办完）；诚实透明，你的知情权它来保障，服务过程中的一切问题如实回答。",
   areaServed: "CN",
   url: `${SITE_URL}/ai-service/customer-service`,
   provider: {
@@ -129,13 +129,13 @@ const BREADCRUMB_LD = {
   ],
 };
 
-// 报修闭环五步
+// 报修五步
 const flow = [
   { n: "第 1 步", t: "你说一句话", d: "「3 楼茶水间的饮水机不出水了」，在群里说完，事情就交出去了。", auto: false },
   { n: "第 2 步", t: "自动生成工单", d: "管家听懂意图，自动创建工单：位置、事项、优先级，一样不用你填。", auto: true },
   { n: "第 3 步", t: "自动跟进", d: "工单每个节点它都盯着，接单了、在路上、处理中：进展主动同步给你。", auto: true },
   { n: "第 4 步", t: "自动督促上门", d: "超时未响应？它去催服务人员上门：督促是它的事，不是你的事。", auto: true },
-  { n: "第 5 步", t: "办结回访", d: "修好了，它来确认你满不满意。不满意，工单重开，直到闭环。", auto: false },
+  { n: "第 5 步", t: "办结回访", d: "修好了，它来确认你满不满意。不满意，工单重开，直到办好。", auto: false },
 ];
 
 // 透明问答演示
@@ -243,7 +243,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 报修闭环 */}
+      {/* 报修五步 */}
       <section className="av-band">
         <div className="wrap">
           <span className="av-eyebrow reveal">卖点一 · 主动</span>
@@ -328,7 +328,7 @@ export default function Page() {
             <Link className="avc-case on-light reveal" href="/cases/30w-park-ai-property-manager-robot">
               <span className="tag">智慧园区 · 约 30 万㎡</span>
               <h3>物业相关投诉，下降超过 80%</h3>
-              <p>管家秒回、工单闭环、进展主动同步，投诉少了，不是嗓门小了，是事真的被办了。</p>
+              <p>管家秒回、工单跟到办完、进展主动同步，投诉少了，不是嗓门小了，是事真的被办了。</p>
               <span className="go">看这个项目 <Arrow s={13} /></span>
             </Link>
             <Link className="avc-case on-light reveal" href="/company/aipm-validation">
@@ -388,7 +388,7 @@ export default function Page() {
             <article className="avc-mode reveal">
               <span className="lab">产品与平台</span>
               <h3>把这套能力接进你的交付</h3>
-              <p>你是物业公司？专属客服管家、工单自动闭环与数据透明入口，都可以接进你自己的项目。</p>
+              <p>你是物业公司？专属客服管家、工单自动跟到办完、数据透明入口，都可以接进你自己的项目。</p>
               <span className="who"><b>入口：</b><Link className="av-link" href="/products/fmclaw" style={{ fontSize: 13 }}>FMClaw™ AI 平台 <Arrow s={12} /></Link></span>
             </article>
           </div>
@@ -404,7 +404,7 @@ export default function Page() {
         <div className="wrap">
           <h2 className="reveal">下一次，随便问你的物业</h2>
           <p className="reveal">
-            给你的项目配一位专属 AI 客服管家：秒回、闭环、什么都答得上来。先聊聊你的项目，我们把方案和账一起摆给你看。
+            给你的项目配一位专属 AI 客服管家：秒回、跟到办完、什么都答得上来。先聊聊你的项目，我们把方案和账一起摆给你看。
           </p>
           <div className="av-cta reveal">
             <Link href="/contact" className="btn btn-primary">联系我们 <Arrow /></Link>

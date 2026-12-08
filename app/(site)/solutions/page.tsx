@@ -92,7 +92,7 @@ export default function SolutionsIndex() {
         </div>
       </nav>
 
-      <SolSection id="transform" title="企业转型" split img={{ src: "/scene/cost-review.webp", alt: "财务经理和项目经理一起核对项目预算" }}
+      <SolSection id="transform" title="企业转型" split img={{ src: "/solutions/sx-transform.webp", alt: "集团董事长和两位高管在玻璃走廊里边走边谈，走向会议室（场景示意）" }}
         sub="跨部门的事，需要一把手推动。先用一场 Demo Day 带一条流程来验证。">
         <List rows={TRANSFORM} />
         <SolMore><Link href="/workshop/demo-day">先用一场 Demo Day 验证</Link></SolMore>
@@ -104,7 +104,7 @@ export default function SolutionsIndex() {
         <SolMore><Link href="/solutions/property-companies">看物业公司怎么用</Link></SolMore>
       </SolSection>
 
-      <SolSection id="owners" title="楼宇业主 · 园区运营方" split img={{ src: "/solutions/owners-fm.webp", alt: "月度服务评审会上，业主方后勤负责人看着报告，物业项目经理在对面讲解（场景示意）" }}
+      <SolSection id="owners" title="楼宇业主 · 园区运营方" split img={{ src: "/solutions/sx-owners.webp", alt: "园区运营负责人站在露台栏杆边拿着平板，俯瞰园区的办公楼、道路和停车场（场景示意）" }}
         sub="业主定标准、看结果、做考核和结算，物业公司用同一份记录证明履约。">
         <List rows={OW} />
         <SolMore><Link href="/solutions/owners">看楼宇业主怎么用</Link> · 考核外包物业，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link> · 只想把服务外包，见 <Link href="/ai-service">AI 物业服务</Link></SolMore>

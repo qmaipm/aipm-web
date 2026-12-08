@@ -9,6 +9,7 @@ import { FmFoot } from "../_brain";
 import {
   SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolTable, SolFigure, SolCases, SolMore, SolEnd,
 } from "../../../solutions/_tpl/Sol";
+import { HubDiagram, EvidenceChain } from "../../../solutions/_tpl/Diagrams";
 import { HUB, GROUPS, SYSTEMS, sysHref, type SysSlug } from "./_systems";
 import "./sys.css";
 
@@ -115,7 +116,14 @@ export function SysPage(p: SysProps) {
 
       <SolSection title="和其他系统连在一起" tone={p.extra ? undefined : "mist"}
         sub="几个系统用的是同一套数据，所以一件事能从头办到尾，不用人在系统之间来回抄。">
-        <SolCols items={p.links} />
+        <HubDiagram
+          label={`${sys.full}和其他系统接在同一个行业数据本体上`}
+          flow="through"
+          left={{ title: sys.name, items: sys.ai.map((a) => ({ t: a })) }}
+          hub={{ k: "FMCLAW™", t: "行业数据本体", s: "人、空间、设备、服务标准与规则，统一成一套业务事实" }}
+          right={{ title: "接着用这份数据", items: p.links.map((l) => ({ t: l.title, s: l.body, href: l.href })) }}
+          caption={<>系统名可点击。全部系统见 <Link href={HUB}>AI 物业管理系统</Link>。</>}
+        />
       </SolSection>
 
       {p.ui && (
@@ -131,11 +139,15 @@ export function SysPage(p: SysProps) {
       )}
 
       <SolSection title="已有系统怎么办，怎么开通">
-        <SolCols items={[
-          { title: "已有系统，原样接进来", body: "在用的系统和设备不用换，数据接进 FMClaw™，结果写回原系统；缺什么功能再补什么。" },
-          { title: "从一个系统开始", body: "按模块开通，先开最急需的这一个，跑出效果再加别的，不用一次买齐。" },
-          { title: "价格", body: <>个人版免费开始，项目团队版 19,800 元起。上线服务、数据接入和硬件按项目报价，详见 <Link href="/pricing">价格</Link>。</> },
-        ]} />
+        <EvidenceChain
+          label="开通三步：已有系统原样接入、先开最急需的一个系统、跑出效果再加"
+          nodes={[
+            { t: "原样接进来", s: "在用的系统和设备不用换", rec: ["数据接进 FMClaw™", "结果写回原系统"] },
+            { t: "先开这一个", s: "按模块开通，不用一次买齐", rec: ["个人版免费开始", "项目团队版 19,800 元起"] },
+            { t: "跑出效果再加", s: "缺什么功能再补什么", rec: ["同一份数据，不用重新接"], human: "加不加由你定" },
+          ]}
+          caption={<>上线服务、数据接入和硬件按项目报价，详见 <Link href="/pricing">价格</Link>。</>}
+        />
       </SolSection>
 
       <SeoFaq
