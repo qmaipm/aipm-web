@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { SolPage, SolHero, SolDefine, SolSection, SolSteps, SolCols, SolNums, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
 import "./smart-building.css";
 
@@ -54,9 +55,21 @@ const steps = [
   { meta: "第三步", title: "管起来", body: "告警进工作流：派单到人、复核、关单、考核。同一套规则覆盖全楼，处理过程可追溯。" },
 ];
 
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "智慧楼宇 AI 改造", item: `${SITE_URL}/solutions/smart-building` },
+  ],
+};
+
 export default function SmartBuildingPage() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumb="智慧楼宇 AI 改造"
         title={["已建的智慧楼宇，", "加一层 AI 就能用起来"]}
@@ -128,7 +141,7 @@ export default function SmartBuildingPage() {
         serviceDesc="在已建智慧楼宇子系统之上加一层 AI：只读接入已建系统、加装传感器补盲，由行业数据本体与项目大脑统一治理数据，智能体自动派单、复核、关单与考核。"
         items={[
           { q: "智慧楼宇 AI 改造，要换掉原来的系统吗？", a: "不用。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统保持原样运行，FMClaw™ 通过边缘服务器上的连接器只读接入，不改原系统配置，原厂商和原维保关系不变。新增的是接入层、平台层和应用层。" },
-          { q: "智慧楼宇一般包括哪些子系统，能接哪些？", a: "常见的有楼宇自控、变配电、给排水、空调与恒温恒湿、消防报警、视频监控、门禁一卡通、停车场、访客、电梯、机房动环等。省级公共文化场馆项目接入了 12 个已建系统，来自 9 家以上厂商。具体能接哪些，以现场接口和数据授权为准，评估时逐个确认。" },
+          { q: "智慧楼宇系统包括哪些子系统，能接哪些？", a: "常见的有楼宇自控、变配电、给排水、空调与恒温恒湿、消防报警、视频监控、门禁一卡通、停车场、访客、电梯、机房动环等。省级公共文化场馆项目接入了 12 个已建系统，来自 9 家以上厂商。具体能接哪些，以现场接口和数据授权为准，评估时逐个确认。" },
           { q: "和 IBMS 集成管理平台有什么区别？", a: "IBMS 把各子系统的数据汇到一个界面，解决的是看得见；AI 改造接着解决看见之后的事：超标派给谁、处理完没有、数据恢复了没有、过程能不能考核。已有 IBMS 的楼，可以把它当作一个数据来源接进来，不必替换。" },
           { q: "智慧楼宇 AI 改造多久能上线？", a: "能用起来的部分按天算：数据授权、接口与安全条件具备后，原则上 72 小时内完成必要数据接入与可用性验证。整楼上线看系统数量和补点范围，省级公共文化场馆接入 12 个系统并加装传感器补盲，用了 9 周。" },
           { q: "新建楼宇招标要求智能体、大模型，怎么做？", a: "把 FMClaw™ 作为项目的 AI 部分写进方案：四层结构、可演示环境和已运行案例都现成。楼宇项目通常由集成商或弱电总包牵头，启盟作为 AI 部分联合应标和交付；甲方也可以直接与启盟沟通技术要求。" },
@@ -141,7 +154,7 @@ export default function SmartBuildingPage() {
         title={["带一份楼里的系统清单来，", "看哪些能先用起来"]}
         sub="有哪些子系统、哪家厂商、哪些部位还靠人巡检，列出来就够。"
         cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智慧楼宇方案沟通" }}
-        alt={<>集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link> · 落地案例见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆</Link></>}
+        alt={<>按系统看：<Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link> · <Link href="/products/fmclaw/connectors/access">门禁</Link> · <Link href="/products/fmclaw/connectors/parking">停车</Link> · 集成商与设计院见 <Link href="/partners/smart-building">智慧楼宇 AI 伙伴</Link> · 落地案例见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆</Link></>}
       />
     </SolPage>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
@@ -9,7 +10,7 @@ import { HandoffLane } from "../_tpl/Diagrams";
 // 企业转型写法：一条跨部门流程（出勤与服务记录 → 按合同核量 → 对账 → 结算）。
 // 原页的示例指标（182 h、98.6% 等）与「260 人/天/月」不在 §4a 白名单，已删除。财务部门的对账细节仍在 /solutions/vendor。
 export const metadata: Metadata = pageMetadata("/solutions/subcontract", {
-  title: "物业供应商与分包管理 · 按合同核量、对账、结算 | 启盟科技",
+  title: "物业外包供应商与分包管理 · 按合同核量、对账、结算 | 启盟科技",
   description:
     "物业外包供应商与分包管理方案：出勤与服务记录自动采集，按合同条款核量，对账和结算用同一份记录，多家供应商用同一套标准比较。超级工厂 4 家保洁供应商同尺衡量。",
 });
@@ -21,9 +22,22 @@ const LANE = [
   { t: "结算", before: "人工出账单，月底才定", agent: "按考核结果生成账单草稿", human: "审批付款" },
 ];
 
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "企业转型", item: `${SITE_URL}/solutions#transform` },
+    { "@type": "ListItem", position: 4, name: "供应商与分包管理", item: `${SITE_URL}/solutions/subcontract` },
+  ],
+};
+
 export default function Page() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
         crumb="供应商与分包管理"
@@ -101,7 +115,7 @@ export default function Page() {
         title={["带一份外包合同来，", "看账单能不能自动出"]}
         sub="从一家供应商、一类服务开始。"
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
-        alt={<>分包之外的物料，见 <Link href="/solutions/procurement">采购管理</Link> · <Link href="/solutions">全部方案</Link></>}
+        alt={<>同属企业转型：<Link href="/solutions/cost">降本增效与人员成本</Link> · <Link href="/solutions/quality">服务品质管理</Link> · 延伸阅读：<Link href="/insights/obc-practice">OBC 成果导向合约怎么落地</Link> · <Link href="/insights/obc-in-china">OBC 在中国的实践</Link></>}
       />
     </SolPage>
   );

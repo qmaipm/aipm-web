@@ -7,7 +7,7 @@ import SeoFaq from "@/components/SeoFaq";
 export const metadata = pageMetadata("/scenarios/reconciliation", {
   title: "物业 AI 对账 · 供应商自动核量对账｜FMClaw™ 加速营场景",
   description:
-    "供应商对账：AI 按合同自动核量、对比历史与市场行情、圈出异常、生成账单草稿，人只做确认或驳回。",
+    "物业供应商对账场景：AI 按合同自动核量，对比历史与市场行情，圈出异常并生成账单草稿，人只做确认或驳回。适用于保洁、安保、维保等外包服务结算。",
 });
 
 export default function Page() {

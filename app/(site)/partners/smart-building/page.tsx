@@ -244,7 +244,7 @@ export default function Page() {
             </div>
           </div>
           <div className="bd-flow-foot">
-            <p>完整过程见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆案例</Link>；给业主看的方案页见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link>；写方案时可参考 <Link href="/insights/smart-building-ai-retrofit-plan">改造方案的五个步骤</Link>。</p>
+            <p>完整过程见 <Link href="/cases/provincial-cultural-venue-smart-building">省级公共文化场馆案例</Link>；给业主看的方案页见 <Link href="/solutions/smart-building">智慧楼宇 AI 改造</Link> 与 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>；系统能力见 <Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link>；写方案时可参考 <Link href="/insights/smart-building-ai-retrofit-plan">改造方案的五个步骤</Link>。</p>
           </div>
         </div>
       </section>

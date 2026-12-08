@@ -9,7 +9,7 @@ import { SysPage } from "../_SysPage";
 const PATH = "/products/fmclaw/connectors/building";
 
 export const metadata: Metadata = pageMetadata(PATH, {
-  title: "楼宇自控与设备能耗：设备数据接进来，漏水等异常直接变工单｜FMClaw™",
+  title: "楼宇自控（BA）与能耗管理系统：设备数据接进来，异常直接变工单｜FMClaw™",
   description:
     "带 AI 的楼宇自控与设备能耗系统：把空调、照明、给排水、电梯、消防、水电表、能耗和视频数据接进同一个平台，不换原有设备和系统；自动做同比、环比分析，发现漏水、空转、能耗突增等异常，数据可靠的直接生成工单派人；设备有接口的可远程下发指令。",
 });
@@ -68,10 +68,11 @@ export default function Page() {
         { scene: "国内一条地铁线 · 全线机房", result: <>30 余个车站、<b>3400 多个机房</b>日修日检逐次核验</>, href: "/cases/metro-3400-rooms-daily-inspection" },
         { scene: "头部互联网大厂总部 · 100 多个机房", result: <>运行班组达标率从 <b>35% 到 98%</b>，AI 拍照识别读数准确率 99% 以上</>, href: "/cases/fmclaw-equipment-inspection" },
       ]}
-      reads={[{ href: "/solutions/smart-building", title: "智慧楼宇 AI 改造：不换系统，已建楼宇加一层 AI" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }]}
+      reads={[{ href: "/solutions/smart-building", title: "智慧楼宇 AI 改造：不换系统，已建楼宇加一层 AI" }, { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法" }, { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？" }, { href: "/insights/ibms-bms-bas-difference", title: "IBMS、BMS、BAS 有什么区别" }]}
       serviceDesc="楼宇自控与设备能耗系统：空调、照明、给排水、电梯、消防、水电表与视频数据统一接入；同比环比自动分析，异常直接生成工单；有接口的设备可远程下发指令。"
       faq={[
         { q: "物业公司和业主用楼宇自控与能耗系统，有什么不同？", a: "用的是同一份设备和能耗数据。物业公司关心运维：设备异常直接变工单，巡检和设备数据一起核。业主关心资产和成本：已建系统只读接入、原厂商继续运行，能耗按楼栋、设备、时段做同比环比，告警是否处理完一眼可见。" },
+        { q: "BA 系统、BMS、IBMS 和能耗管理平台，都能接进来吗？", a: "能。BA（楼宇自控）、BMS、IBMS 集成平台和能耗管理平台都按数据源只读接入，不改原有控制逻辑，原厂商继续运行。接进来之后，设备告警、能耗同比环比和工单放在一起看，异常可以直接派单。三者区别见《IBMS、BMS、BAS 有什么区别》。" },
         { q: "楼宇自控系统闲置了，怎么盘活？", a: "多数闲置不是设备坏了，而是没人看、改不动、和别的系统不通。盘活的办法是先把数据接出来：不改原有控制逻辑，把各子系统的数据接进同一个平台，由 AI 做比对和告警分诊，真正要处理的事直接派单。用起来之后，再按需要逐步做远程调控。" },
         { q: "要换掉原来的楼宇自控系统吗？", a: "不用。原有设备和楼宇自控系统照常运行，只是把数据接进来；有控制接口的设备，可以在授权后远程下发指令。" },
         { q: "能做能耗分析吗？", a: "能。水电表和能耗数据按楼栋、设备、时段自动做同比、环比，能耗突增、夜间空转这类情况单独标出，便于找到浪费在哪。" },

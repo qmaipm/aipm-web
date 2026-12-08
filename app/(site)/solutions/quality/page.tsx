@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
@@ -21,9 +22,22 @@ const LANE = [
   { t: "做优化", before: "月底汇总，问题下月再说", agent: "日报月报自动生成，附调整建议", human: "定奖罚与调整" },
 ];
 
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "企业转型", item: `${SITE_URL}/solutions#transform` },
+    { "@type": "ListItem", position: 4, name: "服务品质管理", item: `${SITE_URL}/solutions/quality` },
+  ],
+};
+
 export default function Page() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
         crumb="服务品质管理"
@@ -99,7 +113,7 @@ export default function Page() {
         title={["带上现在的检查表，", "看哪些项能换成记录"]}
         sub="从一类服务、一个项目开始。"
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
-        alt={<>卫生间投诉多怎么办，见 <Link href="/insights/restroom-complaint-ai-solution">从抽检到全量追踪</Link> · <Link href="/solutions">全部方案</Link></>}
+        alt={<>同属企业转型：<Link href="/solutions/cost">降本增效与人员成本</Link> · <Link href="/solutions/subcontract">供应商与分包管理</Link> · 延伸阅读：<Link href="/insights/restroom-complaint-ai-solution">卫生间投诉从抽检到全量追踪</Link> · <Link href="/scenarios/inspection">AI 质检场景</Link></>}
       />
     </SolPage>
   );

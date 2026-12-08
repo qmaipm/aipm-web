@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd, SolTable } from "../_tpl/Sol";
 
 // 物业智能问数（2026-10）。与 /solutions/data-governance 成对：本页回答「问数怎么做才可信」，
@@ -52,9 +53,21 @@ const guard = [
   { title: "每次问答都有记录", body: "谁在什么时间问了什么、答案取自哪里，事后可查。" },
 ];
 
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "物业智能问数", item: `${SITE_URL}/solutions/ask-data` },
+  ],
+};
+
 export default function AskDataPage() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumb="物业智能问数"
         title={["让集团看到的数，", "就是现场真实的数"]}

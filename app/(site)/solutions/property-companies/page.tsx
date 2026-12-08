@@ -124,7 +124,7 @@ export default function Page() {
         title={["先选一个部门，", "用一场 Demo Day 看它跑不跑得通"]}
         sub="带上这个部门最常见的一件事和一份真实数据。"
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
-        alt={<>想按系统挑，见 <Link href={C}>全部系统</Link> · 想按目标挑，见 <Link href="/solutions">全部方案</Link></>}
+        alt={<>想按系统挑，见 <Link href={C}>全部系统</Link> · 一把手推动的转型，见 <Link href="/solutions/cost">降本增效</Link> · <Link href="/solutions/quality">服务品质</Link> · <Link href="/solutions/subcontract">供应商与分包</Link> · 延伸阅读：<Link href="/insights/ai-products-for-property-management-efficiency">提升管理效率的 AI 产品</Link> · <Link href="/scenarios/dispatch">智能派单场景</Link></>}
       />
     </SolPage>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
 import { HandoffLane } from "../_tpl/Diagrams";
@@ -10,7 +11,7 @@ import { HandoffLane } from "../_tpl/Diagrams";
 // 草稿里的「降低 10–20% 人力成本」不在 §4a 白名单，不发布。爱物管数字按 §4a 口径带「小规模自营验证」标注。
 // 原「决策三问」长段落挪进 FAQ（GEO 层），人看层只留结论。
 export const metadata: Metadata = pageMetadata("/solutions/cost", {
-  title: "物业公司 AI 降本增效方案 · 人员配置与排班、考勤、算薪一条线 | 启盟科技",
+  title: "物业降本增效与成本控制 · 人员配置、排班、考勤、算薪一条线 | 启盟科技",
   description:
     "物业公司的 AI 降本增效方案：按服务点位和频次测算编制，排班、考勤、算薪用同一份数据，分源头、过程、持续三个阶段把人力成本降下来。华南 6 万㎡ 综合体约 76% 执行环节自动化，项目扭亏为盈。",
 });
@@ -28,9 +29,22 @@ const STAGES = [
   { meta: "持续降本 · 服务优化智能体群", title: "每月复盘，找出还能调的地方", body: "对着运营数据看人员和物料，调整意见进入下一轮编制。", href: "/solutions/optimization", linkText: "服务优化智能体群" },
 ];
 
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "企业转型", item: `${SITE_URL}/solutions#transform` },
+    { "@type": "ListItem", position: 4, name: "降本增效与人员成本", item: `${SITE_URL}/solutions/cost` },
+  ],
+};
+
 export default function Page() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
         crumb="降本增效与人员成本"
@@ -90,6 +104,7 @@ export default function Page() {
         serviceDesc="按服务点位和频次测算编制，排班、考勤、算薪用同一份数据，分源头、过程、持续三阶段降低物业人力成本。"
         items={[
           { q: "物业公司做 AI 降本增效，通常先从哪里开始？", a: "先从现在正靠人盯着、结果又能被数据核验的一段工作开始，不从组织架构开始。多数物业公司的第一步是品质核验或设备巡检：这两件事有了数据，后面的人员配置、排班、供应商考核才有依据；第二步才是用测算重排人机编制。华南 6 万㎡ 综合体的顺序就是这样：先把 114 个执行环节里的约 76% 交给系统运行，人员调整是随之而来的结果。" },
+          { q: "物业成本控制从哪里入手？", a: "从人力成本入手，它约占物业企业总成本的 57.8%（平安证券物业管理行业研报）。先按服务点位和频次核清真实工时，再看编制、排班和外包合同哪里有富余；物料和能耗放在第二步。不建议一开始就压单价或砍人，那样往往先伤服务品质。完整思路见《物业公司 AI 降本增效，有哪些推荐的解决方案》。" },
           { q: "物业人员配置和排班怎么优化？", a: "先按服务点位、服务等级和频次算出需要多少工时，再按人效数据折成人机编制；排班按编制和工作模式自动生成，考勤记录在场与作业工时，算薪直接用这份工时和考核结果。四步用同一份数据，哪个点位人多了、哪个时段人少了，复盘时一眼能看出来。" },
           { q: "哪些动作适合交给 AI？", a: "三类：核验（到岗、作业、读数是否真实）、调度（派单、排班、机器人任务）、汇总（对账、日报、复盘）。不适合交给 AI 的：面对面沟通、纠纷处理，以及对异常的最终处置决定。一个 30 万㎡ 园区的实际分工：AI 统一调度 23 名一线人员与 16 台机器人，人负责边角、突发与客户接触。" },
           { q: "怎么判断一个项目值不值得先推进？", a: "看三个条件：人力成本占比高（行业平均 57.8%，来源：平安证券物业管理行业研报）且有量化数据；管理层愿意改流程而不只是装系统；项目规模足够让一次改造摊得开，原则上 3 万㎡ 以上优先。只满足第一条的，建议先做巡检核验把数据补起来。" },
@@ -102,7 +117,7 @@ export default function Page() {
         title={["把一个真实项目，", "跑一遍编制测算"]}
         sub="带上人员架构和近 12 个月收支。"
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
-        alt={<>不确定先从哪条流程降本，见 <Link href="/insights/ai-applications-and-solutions-in-property-management">六类 AI 应用各接手哪一段</Link> · <Link href="/solutions">全部方案</Link></>}
+        alt={<>同属企业转型：<Link href="/solutions/quality">服务品质管理</Link> · <Link href="/solutions/subcontract">供应商与分包管理</Link> · 延伸阅读：<Link href="/insights/property-ai-cost-reduction">AI 降本增效的三阶段方案</Link> · <Link href="/insights/digital-labor">数字劳动力</Link></>}
       />
     </SolPage>
   );

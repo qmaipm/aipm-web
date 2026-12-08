@@ -7,7 +7,7 @@ import SeoFaq from "@/components/SeoFaq";
 export const metadata = pageMetadata("/scenarios/dispatch", {
   title: "物业智能派单 · 自动定级按负载派单｜FMClaw™ 加速营场景",
   description:
-    "工单进来自动定位、定级，按技能与负载派给合适的人，超时自动升级，人只需确认或改派。",
+    "物业智能派单场景：报修工单进来自动定位、定级，按技能与负载派给合适的人，超时自动升级，人只需确认或改派。适用于住宅、写字楼和园区的客服与工程部门。",
 });
 
 export default function Page() {
@@ -31,12 +31,12 @@ export default function Page() {
         steps={[
           { name: "分派", before: "接单先在脑子里想派给谁，凭经验。", after: "自动定位、定级，按技能与负载派给合适的人。", tag: "即时 · 均衡" },
           { name: "通知", before: "打电话分活，忙闲不均、容易漏派。", after: "工具自动派单并给双方通知。", tag: "到位" },
-          { name: "跟踪", before: "靠人催，超时了才发现，没反馈。", after: "超时自动升级，回执闭环。", tag: "闭环" },
+          { name: "跟踪", before: "靠人催，超时了才发现，没反馈。", after: "超时自动升级，办完有回执。", tag: "跟到关闭" },
         ]}
         gains={[
           { k: "更快", b: "找人、打电话，慢", a: "工单进来即定级派出" },
           { k: "更均衡", b: "凭经验，忙闲不均", a: "按技能与负载分配" },
-          { k: "闭环", b: "超时才发现，没反馈", a: "双向通知，超时自动升级" },
+          { k: "跟到关闭", b: "超时才发现，没反馈", a: "双向通知，超时自动升级" },
         ]}
         note={`AI 接了派给谁、为什么是他、超时怎么办；人保留确认与改派的权力。它把散在各人脑子里的调度判断，收拢成一处看得见、可追溯的派单。`}
         solutionHref="/solutions/operations"

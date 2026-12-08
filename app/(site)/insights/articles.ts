@@ -1345,7 +1345,7 @@ export const ARTICLES: Article[] = [
     slug: "obc-practice",
     theme: "OBC 模式",
     title: "OBC 模式保洁服务管理的落地做法",
-    desc: "三步把成果导向落到地上：定结果、盯过程、按成果付费。",
+    desc: "OBC 成果导向合约怎么在物业项目落地：三步把成果导向落到地上，定结果、盯过程、按成果付费，附合同条款和考核口径的写法。",
     by: "启盟科技",
     date: "2026.03.20",
     read: "8 分钟",
