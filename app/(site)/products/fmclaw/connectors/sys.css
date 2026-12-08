@@ -78,3 +78,18 @@
 .sys-split__bounds li{padding:16px 0;border-top:1px solid var(--s-ink);font-size:15px;line-height:1.7;color:var(--s-ink-2)}
 .sys-split__bounds b{display:block;margin-bottom:4px;font-size:15.5px;color:var(--s-ink)}
 @media(max-width:760px){.sys-split{margin-top:40px;padding-top:28px}.sys-split__bounds{grid-template-columns:1fr}.sys-split__bounds li{border-top-color:var(--s-line)}}
+/* 2026-12-08 总页：系统组合成解决方案 */
+.sys-combo{margin-top:28px}
+.sys-combo:first-child{margin-top:0}
+.sys-combo h3{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--s-mut)}
+.sys-combo ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--s-ink)}
+.sys-combo li{display:grid;grid-template-columns:minmax(180px,240px) 20px 1fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--s-line,#e5e5e5)}
+.sys-combo .n{font-size:16px;font-weight:700;color:var(--s-ink);text-decoration:none}
+.sys-combo .n:hover{text-decoration:underline;text-underline-offset:4px}
+.sys-combo .eq{color:var(--s-mut);text-align:center}
+.sys-combo .sys{font-size:15px;line-height:1.9;color:var(--s-ink-2)}
+.sys-combo .sys a{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:4px}
+.sys-combo .sys a:hover{text-decoration-color:currentColor}
+.sys-combo .sys i{font-style:normal;color:var(--s-mut);margin:0 8px}
+.sys-combo .sys em{font-style:normal;color:var(--s-mut)}
+@media (max-width:720px){.sys-combo li{grid-template-columns:1fr;gap:4px}.sys-combo .eq{display:none}}

@@ -30,3 +30,107 @@ export const SYSTEMS = [
 export type SysSlug = (typeof SYSTEMS)[number]["slug"];
 export type GroupId = (typeof GROUPS)[number]["id"];
 export const sysHref = (slug: string) => `${HUB}/${slug}`;
+
+// 2026-12-08 工具箱 = 产品层；解决方案 = 这些系统针对某类客户或场景的组合。
+// 下面一张表同时生成：系统子页「用在哪些解决方案」与总页「组合成不同的解决方案」。改一处两边同步。
+// 只链已上线的方案页；锚点与 lib/nav.ts 部门锚点一致。
+export const SOLS = {
+  cust: { href: "/solutions/customer", label: "报事报修与投诉", who: "物业公司" },
+  pcSec: { href: "/solutions/property-companies#security", label: "秩序维护部怎么用", who: "物业公司" },
+  pcFin: { href: "/solutions/property-companies#finance", label: "财务与经营部怎么用", who: "物业公司" },
+  pcIt: { href: "/solutions/property-companies#it", label: "信息化部怎么用", who: "物业公司" },
+  inspection: { href: "/solutions/inspection", label: "设备巡检管理", who: "物业公司" },
+  assessment: { href: "/solutions/assessment", label: "质量评估智能体群", who: "物业公司" },
+  payroll: { href: "/solutions/payroll", label: "人员薪酬管理", who: "物业公司" },
+  procurement: { href: "/solutions/procurement", label: "采购管理", who: "物业公司" },
+  optimization: { href: "/solutions/optimization", label: "服务优化智能体群", who: "物业公司" },
+  serviceDesign: { href: "/solutions/service-design", label: "服务设计智能体群", who: "物业公司" },
+  quality: { href: "/solutions/quality", label: "服务品质管理", who: "企业转型" },
+  cost: { href: "/solutions/cost", label: "降本增效与人员成本", who: "企业转型" },
+  subcontract: { href: "/solutions/subcontract", label: "供应商与分包管理", who: "企业转型" },
+  askData: { href: "/solutions/ask-data", label: "物业智能问数", who: "企业转型" },
+  dataGov: { href: "/solutions/data-governance", label: "数据治理", who: "企业转型" },
+  oversight: { href: "/solutions/property-service-oversight", label: "物业服务监督与考核", who: "楼宇业主" },
+  smartBuilding: { href: "/solutions/smart-building", label: "智能体楼宇", who: "楼宇业主" },
+  ownAsset: { href: "/solutions/owners#asset", label: "经营与资产管理部怎么用", who: "楼宇业主" },
+  vendor: { href: "/solutions/vendor", label: "供应商对账", who: "楼宇业主" },
+  ownPurchase: { href: "/solutions/owners#purchase", label: "采购与供应链部怎么用", who: "楼宇业主" },
+} as const;
+export type SolKey = keyof typeof SOLS;
+
+/** 每个系统用在哪些方案，以及在方案里承担哪一段。 */
+export const USED_IN: Record<SysSlug, { sol: SolKey; role: string }[]> = {
+  owner: [
+    { sol: "cust", role: "业主在群里说一句话，工单自动建好、跟到办完。" },
+    { sol: "askData", role: "集团随口问哪个项目超时多，答案按统一口径算。" },
+    { sol: "optimization", role: "工单和满意度写进日报、周报，复盘不用导数。" },
+  ],
+  billing: [
+    { sol: "pcFin", role: "业务发生自动出账，欠费分层提醒。" },
+    { sol: "askData", role: "收费和欠费数据，管理层一句话就能查。" },
+    { sol: "dataGov", role: "收费口径边用边治，不必先治理完再上线。" },
+  ],
+  parking: [
+    { sol: "smartBuilding", role: "已建停车系统原样接入，异常交给智能体处理。" },
+    { sol: "ownAsset", role: "车场收入和流量每天有数，车位用于经营决策。" },
+    { sol: "askData", role: "停车收入、车流按项目随口查，口径统一。" },
+  ],
+  access: [
+    { sol: "smartBuilding", role: "门禁一卡通接进来，故障先发现、直接派单。" },
+    { sol: "pcSec", role: "访客一句话邀请，门禁点故障自动派单。" },
+  ],
+  building: [
+    { sol: "smartBuilding", role: "楼宇自控数据接入不换设备，异常直接变工单。" },
+    { sol: "inspection", role: "设备数据和巡检记录对照，预防性维护有依据。" },
+    { sol: "ownAsset", role: "能耗同比环比自动分析，异常单独标出。" },
+  ],
+  sensing: [
+    { sol: "oversight", role: "业主按服务记录考核外包，不再只靠抽查。" },
+    { sol: "quality", role: "服务做没做、做了多久，作为品质评分的依据。" },
+    { sol: "subcontract", role: "外包人员的在场和作业记录，用来核量结算。" },
+    { sol: "cost", role: "真实作业时长，用来测算编制和排班。" },
+  ],
+  patrol: [
+    { sol: "pcSec", role: "漏巡、停留过短自动列出，隐患直接派单。" },
+  ],
+  "fire-patrol": [
+    { sol: "pcSec", role: "每日防火巡查自动成记录，检查时拿得出手。" },
+    { sol: "assessment", role: "消防通道占用等隐患拍照识别，直接派单。" },
+  ],
+  quality: [
+    { sol: "quality", role: "按档次和空间匹配标准，问题自动划分责任。" },
+    { sol: "assessment", role: "现场照片由 AI 按同一把尺子打分。" },
+    { sol: "oversight", role: "飞行检查结果进入考核，业主和物业看同一份。" },
+  ],
+  workforce: [
+    { sol: "cost", role: "合同、考勤、在场、作业四层工时，人效算得清。" },
+    { sol: "payroll", role: "无感考勤直接算薪和 KPI，不用人工汇总。" },
+    { sol: "subcontract", role: "外包工时按记录核，结算有依据。" },
+  ],
+  reports: [
+    { sol: "askData", role: "报表和问数用同一套口径，大屏一句话生成。" },
+    { sol: "optimization", role: "日报、周报、月报自动生成，复盘直接用。" },
+    { sol: "pcIt", role: "报表和大屏不用找 IT 开发。" },
+  ],
+  procurement: [
+    { sol: "procurement", role: "库存到线自动提采购，多平台比价后再批。" },
+    { sol: "pcFin", role: "物料用量对着服务计划核，采购费用有据可查。" },
+  ],
+  contracts: [
+    { sol: "subcontract", role: "合同条款变成核算规则，按记录核量对账。" },
+    { sol: "vendor", role: "供应商账单对着现场记录自动核对。" },
+    { sol: "oversight", role: "考核结果直接进结算，扣款有记录可查。" },
+    { sol: "ownPurchase", role: "服务合同和结算单放在一起，业主按结果付款。" },
+  ],
+  space: [
+    { sol: "serviceDesign", role: "空间台账生成点位和频次，测算预算和编制。" },
+    { sol: "oversight", role: "业主按点位和频次定标准，做没做够直接核。" },
+    { sol: "quality", role: "服务标准落到每个点位，品质检查有统一尺子。" },
+    { sol: "assessment", role: "点位清单作为 AI 质检的检查范围。" },
+  ],
+};
+
+/** 反查：每个方案用到哪些系统（总页组合表用），按 SOLS 顺序。 */
+export const SOL_SYSTEMS = (Object.keys(SOLS) as SolKey[])
+  .map((k) => ({ key: k, ...SOLS[k], systems: SYSTEMS.filter((s) => USED_IN[s.slug].some((u) => u.sol === k)) }))
+  .filter((x) => x.systems.length > 0);

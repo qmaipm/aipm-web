@@ -8,7 +8,7 @@ import { BrainMap, FmFoot, MediaRow } from "../_brain";
 import {
   SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolTable, SolGallery, SolVerdict, SolMore, SolEnd,
 } from "../../../solutions/_tpl/Sol";
-import { GROUPS, SYSTEMS, sysHref } from "./_systems";
+import { GROUPS, SYSTEMS, SOL_SYSTEMS, sysHref } from "./_systems";
 import "./sys.css";
 
 // 2026-10-27 改版：工具箱 = AI 物业管理系统总页（对齐稿 docs/PRODUCT-SYSTEMS.md）。
@@ -74,7 +74,7 @@ export default function ConnectorsPage() {
 
       <SolDefine
         term="AI 物业管理系统是什么"
-        foot={<>工具箱是这些系统在 FMClaw™ 平台里的名字：客户登录后看到的，就是工具箱。</>}
+        foot={<>工具箱是这些系统在 FMClaw™ 平台里的名字：客户登录后看到的，就是工具箱。每个系统可以单独开通；<Link href="#solutions">解决方案</Link>是几个系统针对某类客户或某个场景的组合。</>}
       >
         物业管理要用的收费、工单、停车、门禁、设备等系统，加上一个会干活的 AI。传统系统负责记录，人去录入、派单、催办、做报表；AI 物业管理系统里，这些事由 AI 自动推进，人负责确认和到场处理。
       </SolDefine>
@@ -119,6 +119,31 @@ export default function ConnectorsPage() {
           );
         })}
         <p className="spt-note">模块清单以实际开通为准。设备巡检与拍照抄表见<Link href="/solutions/inspection">设备巡检管理</Link>。</p>
+      </SolSection>
+
+      {/* 2026-12-08：工具箱是产品，解决方案是组合。数据来自 _systems.ts USED_IN，子页「用在哪些解决方案」同源。 */}
+      <SolSection id="solutions" title="同一套系统，组合成不同的解决方案" tone="mist"
+        sub="系统是一个个可以单独开通的产品。解决方案把其中几个组合起来，回答某类客户的一个具体问题。">
+        {(["楼宇业主", "企业转型", "物业公司"] as const).map((who) => (
+          <section className="sys-combo" key={who} aria-label={`${who}的解决方案`}>
+            <h3>{who === "企业转型" ? "企业转型 · 给一把手" : who === "楼宇业主" ? "楼宇业主 · 园区运营方" : "物业公司 · 设施服务商"}</h3>
+            <ul>
+              {SOL_SYSTEMS.filter((x) => x.who === who).map((x) => (
+                <li key={x.key}>
+                  <Link className="n" href={x.href}>{x.label}</Link>
+                  <span className="eq" aria-hidden="true">=</span>
+                  <span className="sys">
+                    {x.systems.map((s, i) => (
+                      <span key={s.slug}>{i > 0 && <i aria-hidden="true">+</i>}<Link href={sysHref(s.slug)}>{s.name}</Link></span>
+                    ))}
+                    <i aria-hidden="true">+</i><em>AI 物业经理</em>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <SolMore>每个方案用到的系统，都接在同一个<Link href="/products/fmclaw/ontology">项目大脑</Link>上，数据不用重新接。先开一个系统，以后加方案时直接复用。全部方案见 <Link href="/solutions">智能体解决方案</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="数据通了，一件事能从头办到尾" split img={{ src: "/scene/home-pm.webp", alt: "项目经理在写字楼大堂看平板上的项目情况" }}
@@ -214,6 +239,7 @@ export default function ConnectorsPage() {
           { q: "AI 物业管理系统有哪些功能？", a: "分三组。核心系统：业主小程序与工单（一句话报修，自动建单、催办、超时升级）、物业收费（业务发生自动出账）、停车场管理（停车日报每天自动发给项目经理）、门禁与访客（门禁故障自动派单）、楼宇自控与设备能耗（异常直接变工单）。现场管理：服务感知、安保巡更、消防巡查、品质巡查与飞行检查、工时管理与考勤排班，共用一套点位传感器和智能工牌。经营管理：报表与数据大屏、采购库存、合同与供应商结算、空间与服务标准。" },
           { q: "巡更、保洁、工程要各装一套感知设备吗？", a: "不用。点位传感器装一次，保洁、工程、安保共用，每人戴一张智能工牌；已经给保洁布了点位的项目，安保加工牌就能做巡更和消防巡查。系统只记录每个服务点位谁来过、停留多久，用来证明服务做了、核算工时。" },
           { q: "AI 物业管理系统和智慧物业系统有什么区别？", a: "智慧物业系统把物业工作搬到线上，但录入、派单、催办、做报表仍然靠人；AI 物业管理系统把这些事交给 AI 自动推进：业主说一句话就能报修，工单自动生成、催办、超时升级；停车日报自动写好发给项目经理；门禁坏了、设备漏水，系统先发现并派单。另一个区别是数据互通：收费、工单、停车、门禁用同一套数据，一件事能从头办到尾。" },
+          { q: "AI 物业管理系统和解决方案是什么关系？", a: "系统是产品，解决方案是组合。工单、收费、停车、服务感知等 14 个系统可以单独开通；解决方案把其中几个组合起来，回答某类客户的一个具体问题。例如物业服务监督与考核，用的是服务感知、品质巡查、合同结算和空间标准；智能体楼宇，用的是楼宇自控、停车和门禁。所有系统接在同一个项目大脑上，先开一个，以后加方案时直接复用。" },
           { q: "已经有物业管理系统了，还能用吗？", a: "能。在用的物业 ERP、收费、停车、门禁、楼宇自控和钉钉、飞书、企业微信原样接入，不替换；AI 读取现有数据推进工作，结果写回原系统，缺什么模块再补什么。" },
           { q: "物业公司用飞书、钉钉或企业微信，能接入 AI 吗？平台自带的 AI 够不够？", a: "能接入，够不够看要做什么。会议纪要、文档总结、制度问答，平台自带的办公 AI 就够用。要把群里的报修写成工单、跨工单和停车等系统查数、跟进超时，就需要读写物业业务系统，这是 AI 物业经理做的事。入口仍在原平台，只调用企业授权的系统，结果写回在用的工单系统。" },
           { q: "没有任何系统，能直接用吗？", a: "能。直接开通需要的模块，不用先采购一套物业软件；建议从工单、收费、停车这类最常用的开始。" },
@@ -224,7 +250,7 @@ export default function ConnectorsPage() {
         ]}
       />
 
-      <FmFoot updated="2026-12-07" />
+      <FmFoot updated="2026-12-08" />
 
       <SolEnd
         title={["从最急需的一个系统开始，", "用你的数据跑一遍"]}
