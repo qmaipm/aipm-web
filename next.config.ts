@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
   // /partners/channel → /partners/reseller → /partners/program 两代旧路径均直接指向最终 URL
   async redirects() {
     return [
-      { source: "/partners/building", destination: "/partners/agent-park", permanent: true },
+      // 2026-12-07：智能体园区伙伴 → 智慧楼宇 AI 伙伴（主词改为有真实搜索量的「智慧楼宇」），两代旧路径直指最终 URL
+      { source: "/partners/building", destination: "/partners/smart-building", permanent: true },
+      { source: "/partners/agent-park", destination: "/partners/smart-building", permanent: true },
       // 第三方平台 AI 协同已并入工具箱页（2026-07）：内容整体迁移，保住收录与外链
       { source: "/products/collaboration", destination: "/products/fmclaw/connectors", permanent: true },
       { source: "/partners/channel", destination: "/partners/program", permanent: true },

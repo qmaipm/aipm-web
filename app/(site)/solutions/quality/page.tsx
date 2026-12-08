@@ -1,77 +1,119 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeoFaq from "@/components/SeoFaq";
+import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
-import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolVerdict, SolMore, SolEnd } from "../_tpl/Sol";
+import { SolPage, SolHero, SolSection, SolSteps, SolCols, SolCases, SolMore, SolEnd } from "../_tpl/Sol";
+import { HandoffLane } from "../_tpl/Diagrams";
 
+// 服务品质管理（2026-12-07 重写，企业转型写法）。大纲：docs/SOLUTIONS-OUTLINE-AND-IMAGE-RULES.md §四-3。
+// 核心取自草稿「质量解决方案：服务质量全链路」+ 原四个维度（过程、调度、评估、考核）。
+// 草稿里的「投诉率下降 60%」不在 §4a 白名单，不发布。原文里的禁用词已按词表改写。
 export const metadata: Metadata = pageMetadata("/solutions/quality", {
-  title: "物业服务品质管理 · 智能体解决方案 | 启盟科技",
+  title: "物业服务品质管理 · 定标准、管执行、评质量、做优化全链路 | 启盟科技",
   description:
-    "服务质量靠一套体系管出来：过程管控、智能调度、质量评估、考核机制四个维度，由运营管理 Agent 与质量评估 Agent 两大 Agent 协作，把质量从事后打分变成全程在管。",
+    "物业服务品质管理方案：按空间和档次定服务标准，传感器记录每次服务，照片由 AI 评分并划分责任，考核与优化用同一份数据。医院案例六周内工单及时接单率 24% → 95%。",
 });
 
-// 四个维度：前三个由两个 Agent 承担，第四个是管理动作（考核）
-const dims = [
-  { meta: "运营管理 Agent", title: "过程管控", body: "传感器无感式感知服务完成情况，确保有人来，服务有人做。", href: "/solutions/operations", linkText: "了解运营管理 Agent" },
-  { meta: "运营管理 Agent", title: "智能调度", body: "AI 自动识别质量风险点位并整体调度，项目经理只做审核，不用自己盯着派。" },
-  { meta: "质量评估 Agent", title: "质量评估", body: "主管按 AI 指引到风险点位，只需拍照，AI 自动识别问题；问题严重时，AI 自动调度人员整改。", href: "/solutions/assessment", linkText: "了解质量评估 Agent" },
-  { meta: "管理动作", title: "自有员工考核 · 外包服务考核", body: "结合工作量与服务质量，对自有员工进行激励和扣罚。用同一套指标，对供应商进行激励和扣罚。" },
+const LANE = [
+  { t: "定标准", before: "标准写在文件里，现场各做各的", agent: "按空间和档次匹配服务标准与频次", human: "确认标准" },
+  { t: "管执行", before: "主管巡场、签到表、打电话", agent: "传感器记录每次服务，漏做自动派单" },
+  { t: "评质量", before: "每月抽查，凭检查人判断", agent: "照片按同一标准评分，问题划到责任方" },
+  { t: "做优化", before: "月底汇总，问题下月再说", agent: "日报月报自动生成，附调整建议", human: "定奖罚与调整" },
 ];
 
-const reqs = [
-  { title: "传感器到位", body: "空间传感器 + 智能工牌，在场与服务执行情况自动采集，不靠人工填报。", href: "/products/iot", linkText: "查看 IoT 平台" },
-  { title: "管理动作跟上", body: "主管按 AI 指引去现场检查、拍照，严重问题进整改闭环：动作要真的做。" },
-  { title: "指标与考核挂钩", body: "工作量与工作质量都进考核，落到外包与员工头上，方案才推得动。" },
-];
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "企业转型", item: `${SITE_URL}/solutions#transform` },
+    { "@type": "ListItem", position: 4, name: "服务品质管理", item: `${SITE_URL}/solutions/quality` },
+  ],
+};
 
 export default function Page() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
+        crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
         crumb="服务品质管理"
-        title={["服务质量，靠体系", "管出来"]}
-        lead={<>质量不是靠事后抽查打分打出来的。我们用<b>过程管控、智能调度、质量评估、考核机制</b>四个维度，两个 Agent 协作，把它系统地管起来。</>}
-        secondary={{ href: "#system", label: "看四个维度" }}
-        proof={["四个维度", "两个 Agent 协作", "传感器 + 考核挂钩"]}
-        image={{ src: "/cases/cover-restroom.png", alt: "保洁完成后的洗手台，在场与作业情况由传感器自动记录（场景示意）" }}
+        title={["服务质量，", "从标准到考核一条链"]}
+        lead={<>品质部、运营、项目经理各管一段时，质量只能靠抽查。<b>四段接在同一份数据上，每次服务都有记录。</b></>}
+        cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
+        secondary={{ href: "#lane", label: "看这条流程" }}
+        proof={["按空间和档次定标准", "每次服务有记录", "考核与优化同一份数据"]}
+        image={{ src: "/solutions/quality-hero.webp", alt: "写字楼大堂卫生间通道，保洁员推着清洁车出来，品质主管拿着手机查看刚做完的区域（场景示意）" }}
       />
 
-      <SolSection title="质量不是抽查出来的，是管出来的" img={{ src: "/scene/qa-photo.webp", alt: "保洁员用手机拍下清洁完成后的洗手台" }} tone="mist" split
-        sub={<>抽查只能发现问题，而且发现时往往已经发生。质量不该是事后打分，而该是一件<b>全程在管</b>的事。</>}>
-        <SolCompare labels={["过去 · 抽查", "现在 · 全程在管"]} rows={[
-          { before: "抽样、滞后。等发现问题，往往已经发生了。", after: "覆盖全员全程，对着数据评判，问题躲不掉、能追溯、能整改。" },
+      <SolSection id="lane" title="一条跨部门流程，从定标准到做优化"
+        sub="过去每一段归一个部门，数据靠月底汇总。现在智能体全程参与，人在两个节点做决定。">
+        <HandoffLane
+          label="服务品质流程：定标准、管执行、评质量、做优化；过去部门接力，现在智能体全程参与"
+          steps={LANE}
+          caption={<>相关系统：<Link href="/products/fmclaw/connectors/space">空间与服务标准</Link> · <Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/products/fmclaw/connectors/quality">品质巡查</Link> · <Link href="/products/fmclaw/connectors/reports">报表</Link></>}
+        />
+      </SolSection>
+
+      <SolSection id="system" title="两个智能体群管执行和评估" tone="mist" split
+        img={{ src: "/scene/qa-photo.webp", alt: "保洁员用手机拍下清洁完成后的洗手台" }}
+        sub="执行交给运营管理智能体群，评估交给质量评估智能体群，考核由人定规则。">
+        <SolSteps items={[
+          { meta: "运营管理智能体群", title: "过程记录", body: "点位传感器和智能工牌记录谁来过、做了多久。", href: "/solutions/operations", linkText: "运营管理智能体群" },
+          { meta: "运营管理智能体群", title: "智能调度", body: "识别质量风险点位，派人去做，项目经理只做审核。" },
+          { meta: "质量评估智能体群", title: "质量评估", body: "主管按指引拍照，AI 识别问题，严重的自动派整改。", href: "/solutions/assessment", linkText: "质量评估智能体群" },
+          { meta: "管理动作", title: "考核", body: "工作量和质量一起算，自有员工和外包用同一套指标。" },
         ]} />
       </SolSection>
 
-      <SolSection id="system" title="两个 Agent 管质量，一套考核来落地" split
-        sub="过程管控、智能调度、质量评估三个维度交给两个 Agent；再把工作量与质量结合成一套考核，把方案落到人员和供应商头上。">
-        <SolSteps items={dims} />
-        <SolVerdict>从有没有人来，到干得好不好，再到该不该奖罚，全程有据</SolVerdict>
-        <SolMore><Link href="/agents">看四 Agent 闭环总览</Link></SolMore>
+      <SolSection id="hard" title="难在哪" split
+        img={{ src: "/solutions/quality-hard.webp", alt: "品质经理和人力经理并排坐在桌前，一起修改员工考核表和激励方案（场景示意）" }}
+        sub="四段都上系统不难，难的是下面两件事。所以这件事要一把手推动。">
+        <SolCols items={[
+          { title: "数据要接得进来", body: "点位传感器要装到位，照片和工单要进同一个地方。缺一段，考核就回到人工判断。", href: "/products/iot", linkText: "IoT 感知" },
+          { title: "考核要跟着变", body: "指标进了考核，员工激励和外包合同都要相应调整。只上系统不改考核，推不动。", href: "/solutions/subcontract", linkText: "供应商与分包管理" },
+        ]} />
       </SolSection>
 
-      <SolSection title="它跟传感器绑在一起，也跟考核绑在一起" tone="mist"
-        sub={<>这套方案<b>与传感器紧密结合</b>，需要配套相关管理动作，并把<b>指标与考核挂钩</b>：三者都到位，服务质量才能全面提上来。</>}>
-        <SolCols items={reqs} />
-        <SolMore>这是一套方法论：落地不止是上系统，还需要<b>优化组织的激励方式</b>；面向供应商时，更要对<b>原有合同做相应变更</b>。</SolMore>
-        <SolMore>同一套质量数据，也支撑 <Link href="/solutions/subcontract">服务分包管理</Link> 与 <Link href="/solutions/payroll">人员薪酬管理</Link>。</SolMore>
+      <SolSection id="numbers" title="公开的结果" tone="mist"
+        sub="口径见对应案例页。">
+        <SolCases items={[
+          { scene: "上海一家三级综合国际医院", result: <>六周内工单及时接单率 <b>24% → 95%</b>，<b>414 项</b>服务标准数字化建模</>, href: "/cases/intl-hospital-medical-grade-fm" },
+          { scene: "通信设备龙头 · 13 城 21 园区", result: <>2000 多个卫生间，达标率稳定 <b>95% 以上</b></>, href: "/cases/restroom-quality" },
+        ]} />
+      </SolSection>
+
+      <SolSection id="start" title="怎么开始" split
+        img={{ src: "/solutions/quality-start.webp", alt: "公区走廊里，部署工程师拿着平板上的照片记录，和拿纸质检查表的品质主管逐项对照（场景示意）" }}
+        sub="带一类服务和现在的检查表来，用一场 Demo Day 看哪些项能换成记录。">
+        <SolSteps items={[
+          { meta: "Demo Day · 半天到 1 天", title: "带一条流程来验证", body: "用真实点位和照片跑一遍评分和派单。", href: "/workshop/demo-day", linkText: "Demo Day" },
+          { meta: "FDE 服务", title: "工程师到现场陪着跑", body: "传感器部署、标准配置、考核规则一起落地。", href: "/workshop/fde", linkText: "FDE 服务" },
+        ]} />
+        <SolMore>业主方用同一份记录考核和结算，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq
-        heading="服务质量管理，你可能想问"
-        serviceName="服务质量管理"
-        serviceDesc="把物业服务质量数据化，实现质价相符与 AI 质检。"
+        heading="服务品质管理，常被问到的问题"
+        serviceName="物业服务品质管理"
+        serviceDesc="按空间和档次定服务标准，传感器记录每次服务，照片由 AI 评分并划分责任，考核与优化用同一份数据。"
         items={[
-          { q: "物业服务质量怎么量化考核？", a: "把“好”定义成可衡量的指标（巡检评分、服务达标率、到岗率、投诉率、响应时间），用 IoT 与智能软件实时采集并自动生成达成率报告，让质量可看、可对账。" },
-          { q: "什么是 AI 质检？", a: "用 AI 对现场服务的过程数据与影像做自动核查，替代部分人工抽查，降低抽查成本、统一扣分标准，让质检更客观、更高频。" },
-          { q: "“质价相符”对物业意味着什么？", a: "服务定价要与可衡量的服务质量挂钩。把质量数据化后，既能向业主说清楚钱花在哪，也能驱动服务商持续改进。" },
+          { q: "物业服务质量怎么量化考核？", a: "把「好」拆成可衡量的指标：服务频次与到位率、停留时长、照片评分、问题整改时效、报修响应时间、投诉数量。数据来自点位传感器、智能工牌、现场照片和工单，自动生成达成率报告，自有员工和外包用同一套指标。" },
+          { q: "什么是 AI 质检？", a: "用 AI 对现场照片和过程数据做自动核查：先判断空间类型和档次，再识别问题、划分责任、计算扣分。它替代一部分人工抽查，让检查更高频、扣分标准更统一，严重问题自动派整改工单。" },
+          { q: "服务质量全链路包括哪些环节？", a: "四段：定标准（按空间和档次匹配服务内容与频次）、管执行（记录每次服务，漏做自动派单）、评质量（照片评分与责任划分）、做优化（日报月报与调整建议，进入下一轮标准）。四段用同一份数据，所以考核有依据，优化有方向。" },
+          { q: "品质管理方案需要什么前提？", a: "三件事：服务点位装好传感器、员工佩戴智能工牌，过程数据自动采集；主管按指引去现场拍照，整改动作真的做；指标进考核，落到员工激励和外包合同上。三者都到位，质量才能提上来。" },
+          { q: "「质价相符」对物业意味着什么？", a: "服务定价要与可衡量的服务质量挂钩。质量数据化后，物业公司能向业主说清楚钱花在哪，也能据此调整对外包服务商的考核和结算。" },
         ]}
       />
 
       <SolEnd
-        title={["把一次真实的服务，", "从在场到考核都管起来"]}
-        sub="从你的一个真实业务开始。"
-        alt={<>质检记录还能接进客服、巡检、收缴，见 <Link href="/insights/ai-applications-and-solutions-in-property-management">应用与解决方案全览</Link> · 卫生间投诉多怎么办，见 <Link href="/insights/restroom-complaint-ai-solution">从抽检到全量追踪</Link></>}
+        title={["带上现在的检查表，", "看哪些项能换成记录"]}
+        sub="从一类服务、一个项目开始。"
+        cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
+        alt={<>同属企业转型：<Link href="/solutions/cost">降本增效与人员成本</Link> · <Link href="/solutions/subcontract">供应商与分包管理</Link> · 延伸阅读：<Link href="/insights/restroom-complaint-ai-solution">卫生间投诉从抽检到全量追踪</Link> · <Link href="/scenarios/inspection">AI 质检场景</Link></>}
       />
     </SolPage>
   );

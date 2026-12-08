@@ -12,7 +12,7 @@ export default function Operations() {
               <span>👁️</span> 运营管理 Agent
             </div>
             <h2 className="feature-title">
-              AI 驱动运营调度，<br/>实现人机协同闭环
+              AI 驱动运营调度，<br/>人和 AI 分工接力
             </h2>
             <p className="feature-desc">
               7×24 实时感知全域服务状态，确保执行与巡检到位，

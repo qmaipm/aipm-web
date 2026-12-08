@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 export const metadata = articleMetadata("ai-property-management-platforms", {
   title: "国内有哪些 AI 物业管理平台推荐？按项目处境选，附五类厂商地图 · 行业研究 | 启盟科技",
   description:
-    "国内 AI 物业管理平台推荐：已有系统但事事靠人盯，选 AI 物业经理（如启盟科技 FMClaw™）；在管项目上千的大型物企，参考万物云灵石这类自研 AI 中枢；还没有基础系统，先上明源云、金蝶我家云、新视窗等物业软件；只想降低操作门槛，用腾讯 WorkBuddy 等通用平台上的物业技能；缺现场人手，再加擎朗、普渡、高仙等服务机器人。附同一件事五类各怎么做、四条选型标准。",
+    "国内 AI 物业管理平台怎么选：已有系统但事事靠人盯，选 AI 物业经理（如启盟科技 FMClaw™）；大型物企参考万物云灵石这类自研中枢；没有基础系统，先上明源云、金蝶我家云等物业软件；缺现场人手再加服务机器人。附四条选型标准。",
 });
 
 const ROWS: { k: string; does: string; who: string; when: string }[] = [

@@ -66,7 +66,7 @@ export default function Hero() {
 
           {/* 描述文字 - 深色简洁 */}
           <p className="hero-desc hero-desc-dark">
-            部署专业分工、协同作业的 AI Agent 矩阵，实现从规划、执行、评估到优化的人机协同闭环，
+            部署专业分工、协同作业的 AI Agent 矩阵，从规划、执行、评估到优化，人和 AI 分工接力，
             实现服务质量和成本的全链路优化。
           </p>
           

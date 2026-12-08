@@ -1,0 +1,88 @@
+/* ============================================================
+   首页 · 智慧楼宇专区（2026-12-07）
+   位置：愿景暗场之后、访客分流之前。浅色底（首页只保留一个深色段）。
+   结构：标题 → 实拍 + 已上线项目 → 能力怎么长出来（四个已发布案例）→ 分析与控制 → 业主 / 集成商两个入口。
+   ============================================================ */
+.solhome #smart-building{background:var(--h-mist)}
+
+/* 首屏提示条 */
+.solhome .h-flash{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:0 0 26px;padding:6px 14px 6px 6px;
+  border:1px solid var(--h-line);border-radius:999px;background:rgba(255,255,255,.86);
+  font-size:13.5px;font-weight:600;color:var(--h-ink);text-decoration:none;transition:border-color .2s}
+.solhome .h-flash:hover{border-color:var(--h-ink)}
+.solhome .h-flash em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--h-green);border-radius:999px;padding:4px 10px}
+.solhome .h-flash .ar{transition:transform .2s}
+.solhome .h-flash:hover .ar{transform:translateX(3px)}
+@media(max-width:420px){.solhome .h-flash{font-size:12.5px}}
+
+/* 标题区 */
+.solhome .sb-eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--accent-ink);display:inline-flex;align-items:center;gap:10px}
+.solhome .sb-eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--h-green)}
+
+/* 实拍 + 已上线项目 */
+.solhome .sb-feature{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.solhome .sb-photo{margin:0;border-radius:14px;overflow:hidden;background:#DCE4E1}
+.solhome .sb-photo img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover;aspect-ratio:4/3}
+.solhome .sb-case{display:flex;flex-direction:column;padding-top:22px;border-top:1px solid var(--h-ink);color:inherit;text-decoration:none}
+.solhome .sb-case .k{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--h-mut)}
+.solhome .sb-case .live{display:inline-flex;align-items:center;gap:7px}
+.solhome .sb-case .live i{width:8px;height:8px;border-radius:50%;background:var(--h-vi)}
+.solhome .sb-case h3{margin:14px 0 0;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.32;color:var(--h-ink);text-wrap:balance}
+.solhome .sb-case p{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--h-ink-2)}
+.solhome .sb-stats{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--h-line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.solhome .sb-stats b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--h-ink);font-variant-numeric:tabular-nums}
+.solhome .sb-stats span{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--h-ink-2)}
+.solhome .sb-steps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
+.solhome .sb-steps li{font-size:15px;font-weight:700;color:var(--h-ink)}
+.solhome .sb-steps li+li::before{content:"→";margin:0 14px;color:#B7C0BC;font-weight:400}
+.solhome .sb-case .go{margin-top:auto;padding-top:24px;font-size:14px;font-weight:600;color:var(--accent-ink);display:inline-flex;align-items:center;gap:7px}
+.solhome .sb-case .go .ar{transition:transform .2s}
+.solhome .sb-case:hover .go .ar{transform:translateX(3px)}
+
+/* 能力是一个个项目里长出来的 */
+.solhome .sb-road-h{margin:80px 0 0;font-size:clamp(20px,2.1vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--h-ink)}
+.solhome .sb-road-sub{margin:10px 0 0;font-size:15px;line-height:1.75;color:var(--h-ink-2);max-width:64ch}
+.solhome .sb-road{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.solhome .sb-road li{position:relative;padding-top:24px;border-top:1px solid #CBD3CF}
+.solhome .sb-road li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:#9AA6A1}
+.solhome .sb-road li.is-now{border-top:2px solid var(--h-green)}
+.solhome .sb-road li.is-now::before{top:-5px;background:var(--h-green)}
+.solhome .sb-road .no{font-size:13px;font-weight:600;color:var(--h-mut)}
+.solhome .sb-road li.is-now .no{color:var(--h-green)}
+.solhome .sb-road h4{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4;color:var(--h-ink)}
+.solhome .sb-road p{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:var(--h-ink-2)}
+.solhome .sb-road .proof{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed #D5DCD9;font-size:13.5px;line-height:1.6;color:var(--h-ink-2)}
+.solhome .sb-road .proof b{color:var(--h-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.solhome .sb-road a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+@media(max-width:980px){.solhome .sb-road{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}}
+@media(max-width:560px){.solhome .sb-road{grid-template-columns:1fr;gap:30px}}
+
+/* 分析与控制 */
+.solhome .sb-ctrl{margin-top:56px;padding:30px 32px;border:1px solid var(--h-line);border-radius:14px;background:#fff;
+  display:grid;grid-template-columns:minmax(200px,.75fr) 2.25fr;gap:22px 40px;align-items:start}
+.solhome .sb-ctrl h4{margin:0;font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--h-ink)}
+.solhome .sb-ctrl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px}
+.solhome .sb-ctrl li b{display:block;font-size:16px;font-weight:700;color:var(--h-ink)}
+.solhome .sb-ctrl li span{display:block;margin-top:6px;font-size:13.5px;line-height:1.6;color:var(--h-ink-2)}
+.solhome .sb-ctrl .note{grid-column:1/-1;margin:0;padding-top:16px;border-top:1px solid var(--h-line);font-size:13px;line-height:1.6;color:var(--h-mut)}
+@media(max-width:980px){.solhome .sb-ctrl{grid-template-columns:1fr}.solhome .sb-ctrl ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.solhome .sb-ctrl{padding:22px 18px}.solhome .sb-ctrl ul{grid-template-columns:1fr}}
+
+/* 两个入口 */
+.solhome .sb-entry{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.solhome .sb-entry a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:22px 24px;
+  border:1px solid var(--h-line);border-radius:12px;background:#fff;color:var(--h-ink);text-decoration:none;transition:border-color .2s}
+.solhome .sb-entry a:hover{border-color:var(--h-ink)}
+.solhome .sb-entry .who{font-size:13px;font-weight:600;color:var(--h-mut)}
+.solhome .sb-entry .t{grid-column:1;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.solhome .sb-entry .ar{grid-column:2;grid-row:1/3;color:var(--accent-ink);transition:transform .2s}
+.solhome .sb-entry a:hover .ar{transform:translateX(3px)}
+.solhome .sb-more{margin:22px 0 0;font-size:14px;line-height:1.7;color:var(--h-ink-2)}
+.solhome .sb-more a{color:var(--accent-ink);font-weight:600}
+
+@media(max-width:820px){
+  .solhome .sb-feature{grid-template-columns:1fr;gap:28px}
+  .solhome .sb-entry{grid-template-columns:1fr}
+  .solhome .sb-road-h{margin-top:64px}
+}
+@media(max-width:420px){.solhome .sb-stats{gap:10px}.solhome .sb-stats span{font-size:12.5px}}

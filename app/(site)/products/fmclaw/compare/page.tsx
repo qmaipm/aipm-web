@@ -87,7 +87,7 @@ export default function ComparePage() {
           lead={<>它们让一个岗位更快。AI 物业经理 FMClaw™ 让<b>一整条管理流程自己跑</b>，人只在关键节点确认。</>}
           cta={{ href: `/contact?intent=demo&from=${PATH}`, label: "用你的流程对比一次" }}
           secondary={{ href: "#example", label: "看一个例子" }}
-          image={{ src: "/products/fmclaw/compare/hero.webp", alt: "一条发光的轨道依次经过考勤、单据、排班、账本四个平台，单据沿轨道自己流转，一个人在桌前做最后确认" }}
+          image={{ src: "/products/fmclaw/compare/hero.webp", alt: "一条蓝绿光带依次经过服务标准、排班、保洁与电梯、摄像头巡检、账本、报告六个平台，工单卡片沿光带自己流转，员工在旁查看，终点一人在桌前点确认" }}
           proof={[`资料截止 ${AS_OF}`]}
         />
 
@@ -133,7 +133,7 @@ export default function ComparePage() {
         <SolSection id="data" title="差别在数据谁来搬、谁来核" tone="mist"
           sub="围绕岗位，数据靠人搬、靠人核。围绕流程，交给数据本体。">
           <figure className="cmpx-concept">
-            <img src="/products/fmclaw/compare/split.webp" alt="左边四台终端之间，人抱着纸堆走木板桥传递；右边四台终端由光线连到中央的统一数据平台" width={1800} height={1005} loading="lazy" />
+            <img src="/products/fmclaw/compare/split.webp" alt="左边道闸、考勤机、工单终端、合同柜互不相连，员工抱着纸堆在中间来回传；右边同样四类系统由光带连到中央的统一数据平台，员工拿着平板站在旁边" width={1800} height={1005} loading="lazy" />
           </figure>
           <SolCompare labels={["围绕岗位提效", "围绕管理流程自动化"]} rows={DATA} />
           <SolMore>展开见 <Link href="/insights/what-is-property-data-ontology">什么是物业数据本体</Link>。</SolMore>

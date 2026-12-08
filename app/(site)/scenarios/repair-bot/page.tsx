@@ -7,7 +7,7 @@ import SeoFaq from "@/components/SeoFaq";
 export const metadata = pageMetadata("/scenarios/repair-bot", {
   title: "AI 报修客服 · 7×24 守群自动派单｜FMClaw™ 加速营场景",
   description:
-    "报修消息进群，平台 Bot 7×24 守群不漏单，FMClaw 自动派单不到 1 分钟，下单人与接单人双向通知，闭环可追溯。",
+    "报修消息进群，平台 Bot 7×24 守群不漏单，FMClaw 自动派单不到 1 分钟，下单人与接单人双向通知，每张单从接到办完都可追溯。",
 });
 
 export default function Page() {
@@ -20,7 +20,7 @@ export default function Page() {
           <div className="crumb reveal"><Link href="/workshop">FMClaw™ 加速营</Link> / 适用场景 / 报修智能客服</div>
           <span className="eyebrow reveal">适用场景</span>
           <h1 className="reveal">报修智能客服</h1>
-          <p className="lead reveal">平台 Bot 7×24 守群不漏单，FMClaw 自动派单不到 1 分钟，下单人与接单人双向通知闭环。</p>
+          <p className="lead reveal">平台 Bot 7×24 守群不漏单，FMClaw 自动派单不到 1 分钟，下单人与接单人双向通知，跟到办完。</p>
         </div>
       </section>
 
@@ -36,9 +36,9 @@ export default function Page() {
         gains={[
           { k: "不遗漏", b: "客服守不住几十个群，漏单", a: "平台 Bot 7×24 守群，一条不漏" },
           { k: "不延迟", b: "记单、派单、跟踪，链路长", a: "派单 < 1 分钟，自动通知" },
-          { k: "有反馈", b: "客户无反馈，投诉升级", a: "下单人 + 接单人双向通知，闭环" },
+          { k: "有反馈", b: "客户无反馈，投诉升级", a: "下单人 + 接单人双向通知，跟到办完" },
         ]}
-        note={`对话还在你原来的钉钉 / 飞书群里，AI 接的是"守群—接单—派单—通知"这一段；人只在派错或异常时介入。原有协作平台不替换，FMClaw 只补上业务闭环那一截。`}
+        note={`对话还在你原来的钉钉 / 飞书群里，AI 接的是"守群—接单—派单—通知"这一段；人只在派错或异常时介入。原有协作平台不替换，FMClaw 只补上从接单到办完这一段那一截。`}
         solutionHref="/solutions/operations"
       />
 
@@ -51,7 +51,7 @@ export default function Page() {
         ]}
       />
 
-      {/* 收口 CTA */}
+      {/* 结尾 CTA */}
       <section className="endcta">
         <div className="wrap">
           <h2 className="reveal">想在你自己的数据上，跑通这个场景？</h2>

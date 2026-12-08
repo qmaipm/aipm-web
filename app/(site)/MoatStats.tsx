@@ -31,8 +31,8 @@ export default function MoatStats() {
   return (
     <div className="moat-row reveal" ref={ref}>
       <CountStat inView={inView} target={100} suffix="家" label="企业客户" plus />
-      <CountStat inView={inView} target={3000} suffix="万㎡" label="全业态在管面积" />
-      <CountStat inView={inView} target={10} suffix="万+" label="传感器实时在线" />
+      <CountStat inView={inView} target={3000} suffix="万㎡" label="系统覆盖面积" />
+      <CountStat inView={inView} target={10} suffix="万+" label="在线感知设备" />
       <LiveStat inView={inView} label="数据持续沉淀" />
     </div>
   );

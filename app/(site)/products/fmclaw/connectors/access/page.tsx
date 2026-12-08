@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { SolTable } from "../../../../solutions/_tpl/Sol";
 import { SysPage } from "../_SysPage";
@@ -52,6 +53,14 @@ export default function Page() {
           ["会议室", "预约人和参会人在预约时段内通行"],
         ]} />,
       }}
+      uses={{
+        rows: [
+          { k: "访客", pm: "前台不用登记，访客车同步放行", owner: "来访记录可查，按企业、按区域授权" },
+          { k: "设备", pm: "门禁点故障自动派单给工程人员", owner: "门禁设备完好情况可查，修复有记录" },
+          { k: "通行", pm: "临时放行远程处理，每次操作有记录", owner: "通行记录用于安全复盘和合规留档" },
+        ],
+        more: <>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>；物业公司各部门的用法，见 <Link href="/solutions/property-companies">物业公司 · 设施服务商</Link>。</>,
+      }}
       compare={[
         { k: "访客", before: "前台登记、现场填表、打电话确认", after: "业主或租户一句话邀请，访客凭码通行" },
         { k: "访客车", before: "人登记一次，道闸再登记一次", after: "邀请时一起登记，到了自动放行" },
@@ -65,6 +74,7 @@ export default function Page() {
       reads={[{ href: "/insights/how-to-choose-visitor-management-system", title: "访客管理系统怎么选？小区、园区、写字楼各看什么" }, { href: "/insights/ai-property-management-system-features", title: "AI 物业管理系统有哪些功能？和智慧物业有什么区别" }]}
       serviceDesc="门禁与访客管理系统：适用于小区、园区、写字楼、道闸与会议室；一句话邀请访客、访客车同步放行；门禁点故障自动发现、自动派单；支持刷卡、NFC、二维码与人脸（经本人同意录入）。"
       faq={[
+        { q: "物业公司和业主用门禁访客系统，有什么不同？", a: "用的是同一份通行和设备数据。物业公司关心日常运转：访客一句话邀请、访客车同步放行、门禁点故障自动派单。业主关心安全和资产：来访与通行记录可查、门禁设备完好情况可查、按企业和区域授权。权限按岗位分开，各看各的范围。" },
         { q: "访客管理系统怎么选？", a: "先看场景：小区重在业主邀请、封闭管理；园区和写字楼重在按企业、按区域授权和闸机联动。再看三点：访客邀请是不是足够简单（最好一句话就办好），访客车能不能和停车一起放行，门禁设备坏了能不能自动发现。" },
         { q: "门禁坏了，系统怎么知道？", a: "系统持续读取门禁读头和控制器的状态，离线、开关异常、长时间常开都会被发现，自动生成工单派给工程人员，修好后再核对一次状态。" },
         { q: "人脸识别会不会有隐私问题？", a: "人脸只在本人同意后录入，用于本项目的通行；业主也可以选择刷卡、NFC 或二维码。" },

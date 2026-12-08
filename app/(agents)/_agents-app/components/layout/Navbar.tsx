@@ -314,7 +314,7 @@ const coreSolutions = [
   },
   { 
     name: '质量解决方案', 
-    desc: '投诉率下降60%，服务质量全链路管控', 
+    desc: '服务质量每天有记录，问题早发现', 
     highlight: '品质管理利器',
     color: 'green',
     icon: 'quality' as keyof typeof Icons,
@@ -447,7 +447,7 @@ export default function Navbar() {
                 {/* 中间：质量管理 + 业主体验 */}
                 <div className="products-middle">
                   <div className="products-section">
-                    <div className="products-section-label">质量管控</div>
+                    <div className="products-section-label">质量管理</div>
                     {qualityProducts.map((item, idx) => (
                       <Link key={idx} href={item.href} className="product-simple-item">
                         <span className="product-simple-icon">{Icons[item.icon]}</span>

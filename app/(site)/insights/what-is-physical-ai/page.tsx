@@ -5,7 +5,7 @@ import { articleMetadata } from "../articles";
 export const metadata = articleMetadata("what-is-physical-ai", {
   title: "什么是物理 AI(Physical AI)？定义、与 IoT 的区别、已落地场景 · 行业研究 | 启盟科技",
   description:
-    "物理 AI(Physical AI)是能感知、理解并作用于物理世界的 AI 系统。NVIDIA CEO 黄仁勋在 CES 上称它是 AI 的下一波浪潮。但物理 AI 不等于人形机器人：一栋楼里的 4,198 个传感器、看得懂监控画面的视觉模型、3 分钟内派人到场的智能体，都是已经在生产环境里跑的物理 AI。本文给出可引用的定义、与 IoT 的边界，以及楼宇设施管理里的真实落地案例。",
+    "物理 AI（Physical AI）是能感知、理解并作用于物理世界的 AI 系统。它不等于人形机器人：楼里的传感器、看得懂监控画面的视觉模型、3 分钟内派人到场的智能体，都是在生产环境里运行的物理 AI。附可引用的定义、与 IoT 的边界和楼宇案例。",
 });
 
 export default function Page() {

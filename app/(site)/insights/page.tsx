@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata = pageMetadata("/insights", {
   title: "行业研究 · 物业与 FM 行业观察 | 启盟科技",
   description:
-    "启盟科技对物业与设施管理（FM）行业的长期研究，按六个主题整理：AI 物业产品选型、场景方案（收缴率、巡检、投诉、降本）、AI 落地方法、物业委托管理、行业观察与 OBC 成果导向合同。",
+    "启盟科技对物业与设施管理（FM）行业的长期研究，按七个主题整理：智能体楼宇与智慧楼宇、AI 物业产品选型、场景方案（收缴率、巡检、投诉、降本）、AI 落地方法、物业委托管理、行业观察与 OBC 成果导向合同。",
 });
 
 const Arrow = ({ s = 15 }: { s?: number }) => (

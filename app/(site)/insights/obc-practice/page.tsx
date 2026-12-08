@@ -4,7 +4,7 @@ import { articleMetadata } from "../articles";
 export const metadata = articleMetadata("obc-practice", {
   title: "OBC 模式保洁服务管理的落地做法 · 行业研究 | 启盟科技",
   description:
-    "把成果导向落到地上的三步：明确目标和结果、建立绩效监控与反馈机制、让报酬与实际结果有效挂钩。",
+    "OBC 成果导向合约在物业保洁服务里怎么落地：三步把成果导向落到地上，明确目标和结果、建立绩效监控与反馈机制、让报酬与实际结果挂钩，附合同条款与考核口径的写法。",
 });
 
 export default function Page() {

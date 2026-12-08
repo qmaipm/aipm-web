@@ -50,12 +50,13 @@ export default function Page() {
         ]}
       />
 
-      {/* 收口 CTA */}
+      {/* 结尾 CTA */}
       <section className="endcta">
         <div className="wrap">
           <h2 className="reveal">想在你自己的数据上，跑通这个场景？</h2>
+          <p className="reveal">相关：<Link href="/products/fmclaw/connectors/building">楼宇自控与能耗</Link> · <Link href="/products/fmclaw/connectors/billing">物业收费系统</Link> · <Link href="/products/fmclaw/workflow-engine">工作流引擎</Link> · <Link href="/solutions/cost">降本增效</Link></p>
           <p className="reveal">带上你的真实数据，来一次 FMClaw™ 加速营，当场把它跑通。</p>
-          <div className="cta-row reveal"><Link href="/workshop" className="btn btn-primary">预约 FMClaw™ 加速营 →</Link><Link href="/agents" className="btn btn-ghost">查看从设计到优化的智能体管理闭环</Link></div>
+          <div className="cta-row reveal"><Link href="/workshop" className="btn btn-primary">预约 FMClaw™ 加速营 →</Link><Link href="/agents" className="btn btn-ghost">查看从设计到优化的四个智能体群</Link></div>
         </div>
       </section>
     </main>

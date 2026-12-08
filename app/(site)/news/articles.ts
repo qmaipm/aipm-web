@@ -69,7 +69,7 @@ export const NEWS: NewsItem[] = [
     slug: "admin-summit-2025",
     category: "展会",
     title: "启盟科技（爱物管）亮相第八届行政峰会，引领行政物管智能品控新趋势",
-    desc: "5月24日，第八届企业行政峰会在深圳启幕。启盟科技携FM重点场景智能品控解决方案亮相，展示如何通过AIoT技术与AI赋能，实现服务品质与成本控制的双赢。",
+    desc: "5月24日，第八届企业行政峰会在深圳启幕。启盟科技携FM重点场景智能品控解决方案亮相，展示如何通过AIoT 与 AI 技术，实现服务品质与成本控制的双赢。",
     date: "2025-05-26",
     cover: "/news/admin-summit-2025-cover.jpg",
     place: "深圳 · 大中华喜来登",

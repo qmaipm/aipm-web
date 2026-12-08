@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getArticle } from "../insights/articles";
 
 /**
- * 加速营页面 → 行业研究文章的内链模块（SEO 内链闭环：服务页把读者引向研究文章）。
+ * 加速营页面 → 行业研究文章的内链模块（SEO 内链回路：服务页把读者引向研究文章）。
  * 数据取自 articles.ts，标题/摘要/封面与文章库自动同步。
  */
 export default function RelatedReading({

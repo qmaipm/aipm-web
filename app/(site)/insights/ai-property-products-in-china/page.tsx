@@ -13,7 +13,7 @@ import { articleMetadata } from "../articles";
 export const metadata = articleMetadata("ai-property-products-in-china", {
   title: "国内有哪些 AI 物业产品？2026 年五类产品与代表厂商清单 · 行业研究 | 启盟科技",
   description:
-    "截至 2026 年 10 月，国内 AI 物业产品分五类：AI 物业经理（如启盟科技 FMClaw™）、头部物企自研 AI 中枢（如万物云灵石、碧桂园服务零号、保利物业 AI 巡检）、物业管理软件 + AI（如明源云、金蝶我家云、新视窗小易.AI、千丁数科）、通用智能体平台 + 物业技能（如腾讯 WorkBuddy）、服务机器人（如擎朗、普渡、高仙）。逐类给出带日期的公开事实与出处，以及怎么区分、从哪一类开始。",
+    "截至 2026 年 10 月，国内 AI 物业产品分五类：AI 物业经理（如启盟科技 FMClaw™）、头部物企自研 AI 中枢（如万物云灵石）、物业管理软件 + AI（如明源云、金蝶我家云）、通用智能体平台 + 物业技能（如腾讯 WorkBuddy）、服务机器人。附公开事实与出处。",
 });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;

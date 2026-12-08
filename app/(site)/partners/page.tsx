@@ -9,11 +9,11 @@ import Scene from "@/components/Scene";
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 
 // 用 pageMetadata 保证 canonical 与 og:url 指向页面自身（main 的 SEO 修复机制）；
-// 文案沿用本分支较新的两板块口径（智能体园区伙伴 / 行业智能体伙伴计划）
+// 文案沿用两板块口径（智慧楼宇 AI 伙伴，原智能体园区伙伴 / 行业智能体伙伴计划）
 export const metadata: Metadata = pageMetadata("/partners", {
   title: "生态伙伴 · 物业委托管理发展伙伴与行业智能体合作 | 启盟科技",
   description:
-    "启盟科技生态伙伴合作：物业委托管理发展伙伴（酒店开发、选址顾问、商业地产经纪）、智能体园区伙伴、行业智能体伙伴和具身智能数据合作。按客户关系、技术能力与场景资源选择路径，分别确认分工、项目保护与合作政策。",
+    "启盟科技生态伙伴合作：物业委托管理发展伙伴（酒店开发、选址顾问、商业地产经纪）、智能体楼宇伙伴（建筑智能化与弱电集成商）、行业智能体伙伴和具身智能数据合作。按客户关系、技术能力与场景资源选择路径，分别确认分工、项目保护与合作政策。",
 });
 
 const Arrow = ({ s = 15 }: { s?: number }) => (
@@ -44,19 +44,19 @@ const partnerTypes = [
   },
   {
     no: "01",
-    tag: "Smart Campus Partner",
-    title: "智能体园区伙伴",
+    tag: "Building AI Partner",
+    title: "智能体楼宇伙伴",
     img: "/images/partners/agent-park-photo.webp",
-    alt: "智能体园区伙伴：机电工程师在楼宇智能化机房检查线槽与楼控柜",
-    who: "从事建筑智能化工程、机电总包、设计咨询的企业。招标文件里开始出现智能体平台、大模型、AI 感知的技术要求，带着 FMClaw™ 去应。",
+    alt: "智能体楼宇伙伴：机电工程师在楼宇智能化机房检查线槽与楼控柜",
+    who: "从事建筑智能化、弱电集成、机电总包、设计咨询的企业。不换系统、不动设备，把已建的楼交给智能体运营；新楼招标要智能体、大模型，带着 FMClaw™ 去应。",
     gets: [
-      "项目方案支持 — 拿到招标文件后，方案架构与技术选型我们一起定",
-      "标书技术应答 — 智能体平台、模型与算力部分的应答，由我们的工程师完成",
-      "售前工程师支持 — 关键的技术交流与述标环节，售前工程师随队",
-      "Demo 演示环境 — 面向客户的智能体园区演示环境，随时可开",
-      "联合交付 — 平台部署、模型接入与智能体调试，交付一起扛",
+      "方案框架 — 报备商机后，3 个工作日内给出方案框架",
+      "标书技术应答 — 智能体、大模型与 AI 感知条款，由我们的工程师逐项应答",
+      "已上线案例 — 省级公共文化场馆 12 个已建系统接入，9 周上线",
+      "演示环境 — 面向客户的可运行演示环境，随时可开",
+      "联合交付 — 接入、部署与智能体调试，首个项目一起做",
     ],
-    href: "/partners/agent-park",
+    href: "/partners/smart-building",
     cta: "看完整合作方式",
     live: true,
   },
@@ -127,15 +127,15 @@ const PAGE_LD = {
   "@type": "CollectionPage",
   name: "启盟科技生态伙伴计划",
   description:
-    "面向物业委托管理项目推荐人（酒店开发、选址顾问、商业地产经纪）、智能体园区工程企业、系统集成商及数据合作机构的生态合作计划。",
+    "面向物业委托管理项目推荐人（酒店开发、选址顾问、商业地产经纪）、楼宇智能化集成与工程企业、系统集成商及数据合作机构的生态合作计划。",
   url: `${SITE_URL}/partners`,
   hasPart: [
     { "@type": "WebPage", name: "物业委托管理发展伙伴", url: `${SITE_URL}/partners/delegated-operation`, description: "V2.1 项目评级、报备保护、开业奖励与持续分润。" },
     {
       "@type": "WebPage",
-      name: "智能体园区伙伴",
-      url: `${SITE_URL}/partners/agent-park`,
-      description: "面向建筑智能化工程、机电总包与设计咨询企业：智能体园区项目的投标与交付支持。",
+      name: "智能体楼宇伙伴",
+      url: `${SITE_URL}/partners/smart-building`,
+      description: "面向建筑智能化与弱电集成商、机电总包与设计院：智能体楼宇的方案、应标与联合交付支持。",
     },
     {
       "@type": "WebPage",
@@ -180,7 +180,7 @@ export default function Page() {
               围绕楼宇、园区与物业场景，启盟提供 AI 产品、技术支持与运营能力。<b>按你的客户关系、技术能力和场景资源，选择适合的合作方式。</b>
             </p>
             <div className="pt-hero-cta">
-              <Link href="/partners/agent-park" className="btn btn-primary">智能体园区伙伴 <Arrow s={16} /></Link>
+              <Link href="/partners/smart-building" className="btn btn-primary">智能体楼宇伙伴 <Arrow s={16} /></Link>
               <Link href="/contact" className="btn btn-ghost">申请成为伙伴 <Arrow s={16} /></Link>
             </div>
             <div className="pt-proof">
@@ -291,7 +291,7 @@ export default function Page() {
           <h2 className="reveal">一起把下一个项目拿下来</h2>
           <p className="reveal">从一次沟通开始。说清楚你的资源与场景，我们把合作方式对到实处。</p>
           <div className="cta-row reveal">
-            <Link href="/partners/agent-park" className="btn btn-primary">智能体园区伙伴 <Arrow s={16} /></Link>
+            <Link href="/partners/smart-building" className="btn btn-primary">智能体楼宇伙伴 <Arrow s={16} /></Link>
             <Link href="/contact" className="btn btn-light">申请成为伙伴 <Arrow s={16} /></Link>
           </div>
         </div>

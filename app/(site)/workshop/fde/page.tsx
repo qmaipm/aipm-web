@@ -333,7 +333,7 @@ export default function Page() {
         <div className="wrap">
           <span className="ws-eyebrow">从哪走到这一步</span>
           <h2 className="ws-h2">三条路，终点都在这里</h2>
-          <p className="ws-sub">FDE 是四种方式的收口：前面三种帮你验证「值不值得」，FDE 负责「做成真的」。</p>
+          <p className="ws-sub">FDE 是四种方式的落点：前面三种帮你验证「值不值得」，FDE 负责「做成真的」。</p>
           <div className="ws-seats">
             <Link className="ws-seat" href="/workshop/demo-day" style={{ textDecoration: "none" }}>
               <div className="role">路径一</div>

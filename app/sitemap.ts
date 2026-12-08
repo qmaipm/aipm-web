@@ -30,7 +30,7 @@ const ROUTES = [
   "/partners",
   "/partners/delegated-operation",
   "/partners/delegated-operation/project",
-  "/partners/agent-park",
+  "/partners/smart-building",
   "/partners/program",
   "/partners/embodied-ai-data",
   "/contact",
@@ -62,6 +62,9 @@ const ROUTES = [
   "/products/iot",
   "/products/robots",
   "/solutions",
+  "/solutions/property-companies",
+  "/solutions/owners",
+  "/solutions/property-service-oversight",
   "/solutions/cost",
   "/solutions/quality",
   "/solutions/customer",
@@ -76,6 +79,7 @@ const ROUTES = [
   "/solutions/vendor",
   "/solutions/ask-data",
   "/solutions/data-governance",
+  "/solutions/smart-building",
   "/scenarios/utility-bill",
   "/scenarios/repair-bot",
   "/scenarios/exec-query",
@@ -86,6 +90,27 @@ const ROUTES = [
   "/legal/terms",
   "/legal/cookies",
 ];
+
+// 主路由的最近实质更新日期（2026-12-08 补：原先主路由没有 lastmod）。改了页面正文就同步改这里。
+const UPDATED: Record<string, string> = {
+  "/": "2026-12-08",
+  "/solutions": "2026-12-08",
+  "/solutions/property-companies": "2026-12-08",
+  "/solutions/owners": "2026-12-08",
+  "/solutions/property-service-oversight": "2026-12-08",
+  "/solutions/cost": "2026-12-08",
+  "/solutions/quality": "2026-12-08",
+  "/solutions/subcontract": "2026-12-08",
+  "/solutions/ask-data": "2026-12-08",
+  "/solutions/smart-building": "2026-12-08",
+  "/products/fmclaw/connectors/access": "2026-12-08",
+  "/products/fmclaw/connectors/parking": "2026-12-08",
+  "/products/fmclaw/connectors/building": "2026-12-08",
+  "/partners/smart-building": "2026-12-08",
+  "/company": "2026-12-08",
+  "/scenarios/reconciliation": "2026-12-08",
+  "/scenarios/dispatch": "2026-12-08",
+};
 
 // 行业研究文章（GEO 重点内容，优先级更高）:直接读登记表，新增文章自动进 sitemap。
 // (2026-08-07 改：手写数组导致新内容漏登记——新增视觉案例就漏了，改为从 cases.ts / articles.ts 自动生成)
@@ -103,8 +128,10 @@ const CASES = ALL_CASES.map((c) => ({ path: `/cases/${c.slug}`, lastModified: c.
 export default function sitemap(): MetadataRoute.Sitemap {
   const main = ROUTES.map((path) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,
+    ...(UPDATED[path] ? { lastModified: UPDATED[path] } : {}),
     changeFrequency: "monthly" as const,
-    priority: path === "/" ? 1 : 0.7,
+    // 身份页与 SEO 主攻页优先级高于普通栏目页
+    priority: path === "/" ? 1 : ["/solutions", "/solutions/property-companies", "/solutions/owners", "/solutions/property-service-oversight", "/products/fmclaw", "/products/fmclaw/connectors"].includes(path) ? 0.9 : 0.7,
   }));
   const insights = INSIGHTS.map(({ path, lastModified }) => ({
     url: `${SITE_URL}${path}`,

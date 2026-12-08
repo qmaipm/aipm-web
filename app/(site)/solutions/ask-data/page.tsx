@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/pageMetadata";
 import SeoFaq from "@/components/SeoFaq";
-import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolCols, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
+import JsonLd from "@/components/JsonLd";
+import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolFigure, SolNums, SolVerdict, SolAside, SolMore, SolEnd, SolTable } from "../_tpl/Sol";
+import { EvidenceChain, HubDiagram } from "../_tpl/Diagrams";
 
 // 物业智能问数（2026-10）。与 /solutions/data-governance 成对：本页回答「问数怎么做才可信」，
 // 治理页回答「数据要不要先治理完」。通用词「智能问数」被 ChatBI 厂商占位，本页主打行业词：物业智能问数 / 物业集团 AI 问数。
@@ -47,14 +49,26 @@ const followUp = [
 ];
 
 const guard = [
-  { title: "按项目隔离", body: "项目经理只问得到自己的项目，区域看区域，集团看全局，和组织架构一致。" },
-  { title: "权限沿用现有组织", body: "入口在钉钉、飞书或 FMClaw™ 首页的对话框，谁能看什么，沿用原有的组织与权限设置，不因为换成对话就放宽。" },
-  { title: "每次问答都有记录", body: "谁在什么时间问了什么、答案取自哪里，事后可查。" },
+  { title: "按项目隔离", short: "各看各的项目", body: "项目经理只问得到自己的项目，区域看区域，集团看全局，和组织架构一致。" },
+  { title: "权限沿用现有组织", short: "换成对话也不放宽", body: "入口在钉钉、飞书或 FMClaw™ 首页的对话框，谁能看什么，沿用原有的组织与权限设置，不因为换成对话就放宽。" },
+  { title: "每次问答都有记录", short: "事后可查", body: "谁在什么时间问了什么、答案取自哪里，事后可查。" },
 ];
+
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "智能体解决方案", item: `${SITE_URL}/solutions` },
+    { "@type": "ListItem", position: 3, name: "物业智能问数", item: `${SITE_URL}/solutions/ask-data` },
+  ],
+};
 
 export default function AskDataPage() {
   return (
     <SolPage>
+      <JsonLd data={LD} />
       <SolHero
         crumb="物业智能问数"
         title={["让集团看到的数，", "就是现场真实的数"]}
@@ -91,13 +105,35 @@ export default function AskDataPage() {
         />
       </SolSection>
 
-      <SolSection id="answer" title="一个可信的回答，有四个部分" split
+      <SolSection id="answer" title="一个可信的回答，有四个部分"
         sub={<>示例问题：「上月哪些项目停车漏收费最严重？」以下为回答结构示意，不是真实数据。</>}>
-        <SolSteps items={answer} />
+        <EvidenceChain
+          label="一个可信的回答有四个部分：结论、口径、来源与覆盖、下一步"
+          nodes={answer.map((a, i) => ({ t: a.meta, s: a.title, p: a.body, human: i === 3 ? "派不派单由人定" : undefined }))}
+        />
+        <SolFigure ui src="/solutions/ask-data-real.webp" w={1024} h={507}
+          alt="FMClaw™ 智能问数真实界面：左侧项目大脑图谱，中间是对话与取数路径，右侧是自动生成的保洁服务交付与人员出勤报告（客户名已遮盖）"
+          caption="真实界面，客户名已遮盖。中间先给结论，下面列出取数路径；右边是同一次问答生成的报告。" />
       </SolSection>
 
-      <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist" split
+      <SolSection id="follow-up" title="跨系统追问：工单和停车放在一起看" tone="mist"
         sub={<>接着上面的问题再问一句。工单、停车的数据都在项目大脑里，追问不用换系统、不用重新导数。以下为回答结构示意，不是真实数据。</>}>
+        <HubDiagram
+          label="跨系统追问：停车放行记录和工单报修记录按岗亭对齐，分成维修、核查和未覆盖三类"
+          flow="through"
+          left={{ title: "两个系统的记录", items: [
+            { t: "停车系统", s: "人工抬杆放行记录" },
+            { t: "工单系统", s: "道闸故障报修记录" },
+            { t: "未接入的车场", s: "没有数据" },
+          ] }}
+          hub={{ k: "FMCLAW™ 项目大脑", t: "按岗亭对齐", s: "同一时段两边都有记录的，先分开看", tags: ["岗亭", "时段", "口径"] }}
+          right={{ title: "分成三类", items: [
+            { t: "有故障工单", s: "开维修工单派给工程" },
+            { t: "没有故障记录", s: "进入放行核查名单", human: true },
+            { t: "未覆盖", s: "回答里写明，不用别处的数补" },
+          ] }}
+          caption="以下为回答结构示意，不是真实数据。"
+        />
         <SolSteps items={followUp} />
         <SolMore>工单与停车是工具箱里的两个系统：<Link href="/products/fmclaw/connectors/owner">业主小程序与工单</Link> · <Link href="/products/fmclaw/connectors/parking">停车场管理</Link>。它们怎么和你在用的系统接在一起，见 <Link href="/products/fmclaw">AI 物业经理 FMClaw™</Link>。</SolMore>
       </SolSection>
@@ -118,8 +154,22 @@ export default function AskDataPage() {
         <SolMore>完整过程见 <Link href="/cases/property-group-auto-operation-report">百强物业集团：500 多个项目的运营报告每天自动送达</Link>。</SolMore>
       </SolSection>
 
+      <SolSection id="owner-report" title="业主方也在用：给上级汇报楼里的情况"
+        sub={<>楼宇业主和园区运营方常被问的是能耗、车场和外包服务。系统接进来后，同样一句话问出来，口径与物业公司看到的一致。</>}>
+        <SolTable head={["常被问到", "数据来自"]} rows={[
+          ["上个月哪栋楼能耗最高，比去年怎样", <><Link href="/products/fmclaw/connectors/building">楼宇自控与设备能耗</Link></>],
+          ["车场收入有没有异常放行", <><Link href="/products/fmclaw/connectors/parking">停车场管理系统</Link></>],
+          ["外包服务这周完成得怎样", <><Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/solutions/property-service-oversight">监督与考核</Link></>],
+          ["告警有没有处理完", <><Link href="/solutions/smart-building">智能体楼宇</Link></>],
+        ]} />
+        <SolMore>业主方的完整用法，见 <Link href="/solutions/owners">楼宇业主 · 园区运营方</Link>。</SolMore>
+      </SolSection>
+
       <SolSection title="能问，也要管得住" tone="mist">
-        <SolCols items={guard} />
+        <EvidenceChain
+          label="问数的三条规矩：按项目隔离、权限沿用现有组织、每次问答都有记录"
+          nodes={guard.map((g) => ({ t: g.title, s: g.short, p: g.body }))}
+        />
         <SolAside
           meta="下一步"
           title="问数准不准，取决于数据治理；但治理不必先做完"
@@ -134,6 +184,7 @@ export default function AskDataPage() {
         serviceName="物业智能问数"
         serviceDesc="FMClaw™ 项目大脑从物业业务系统与现场设备直接取数，回答标明口径、来源与覆盖范围，问完可直接开单派人。"
         items={[
+          { q: "楼宇业主能用智能问数给上级汇报吗？", a: "能。楼宇自控、能耗、停车、服务感知这些系统接进项目大脑后，业主方可以直接问能耗同比、车场收入异常、外包服务完成情况、告警处理进度，回答带口径和来源。业主和物业公司看到的是同一份数据，汇报时不用再对数。" },
           { q: "什么是物业智能问数？", a: "物业智能问数，是让物业集团的管理者用一句自然语言直接查经营与运营数据，比如收缴率、能耗、工单异常、停车漏收费，系统从业务系统和现场设备取数作答。可信的回答应包含四部分：结论、按哪个口径算、数据来源与覆盖范围、下一步可以做什么。" },
           { q: "物业智能问数和 ChatBI、问数助手有什么区别？", a: "ChatBI 和多数问数助手是在已经整理好的数仓或预制指标上加一个对话框，预制指标之外往往答不了。FMClaw™ 项目大脑的数来自业务系统和门禁、停车、能耗等现场设备，口径写在数据本体里，回答时标明口径与覆盖范围；问完还能直接开单派人，跟到关闭。" },
           { q: "集团收缴率和项目收缴率口径不一样，问数怎么回答？", a: "不强行合成一个数。不同口径在数据本体里分别命名（如集团口径、项目口径、财务口径），回答时标明按哪个口径算、含不含历史欠费；需要全集团统一的那个口径，由集团层面确认一次，之后所有项目只有一种算法。" },

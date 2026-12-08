@@ -123,7 +123,7 @@ export function SolCompare({ rows, labels = ["过去", "现在"] }: {
   );
 }
 
-type Item = { no?: string; meta?: string; title: string; body: ReactNode; href?: string; linkText?: string };
+type Item = { no?: string; meta?: string; title: string; body: ReactNode; href?: string; linkText?: string; img?: { src: string; alt: string } };
 
 /** 编号列表：一行一项，编号小而灰，标题为视觉重心。meta 为标题上方的小灰字（阶段、输入/输出等）。 */
 export function SolSteps({ items }: { items: Item[] }) {
@@ -152,10 +152,30 @@ export function SolCols({ items }: { items: Item[] }) {
     <ul className={`spt-cols n${Math.min(items.length, 4)}${items.length > 4 ? " many" : ""}`}>
       {items.map((f) => (
         <li key={f.title}>
+          {f.img && <img className="spt-cols__img" src={f.img.src} alt={f.img.alt} loading="lazy" width={1600} height={1200} />}
           {f.meta && <span className="spt-meta">{f.meta}</span>}
           <h3>{f.href && !f.linkText ? <Link href={f.href}>{f.title}</Link> : f.title}</h3>
           <p>{f.body}</p>
           {f.href && f.linkText && <Link className="spt-inlink" href={f.href}>{f.linkText} <Arrow s={12} /></Link>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 部门卡（2026-12-08）：场景图 + 部门名 + 接手的事 + 相关链接。两列网格，id 作为菜单锚点。 */
+export function SolDepts({ items }: { items: { id: string; t: string; s: string; does: string; img: string; alt: string; links: ReactNode }[] }) {
+  return (
+    <ul className="spt-depts">
+      {items.map((d) => (
+        <li key={d.id} id={d.id}>
+          <figure><img src={d.img} alt={d.alt} loading="lazy" width={1600} height={1200} /><figcaption>场景示意</figcaption></figure>
+          <div className="b">
+            <span className="s">{d.s}</span>
+            <h3>{d.t}</h3>
+            <p className="d">{d.does}</p>
+            <p className="l">{d.links}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -179,10 +199,10 @@ export function SolAside({ meta, title, body, items, href, linkText }: {
   );
 }
 
-/** 四 Agent 闭环：一行文字节点，当前环节用强调色。 */
+/** 四 Agent 接力：一行文字节点，当前环节用强调色。 */
 export function SolLoop({ nodes, current, tail }: { nodes: string[]; current?: number | "all"; tail?: string }) {
   return (
-    <ol className="spt-loop" aria-label="智能体闭环">
+    <ol className="spt-loop" aria-label="智能体接力">
       {nodes.map((n, i) => (
         <li key={n} className={current === "all" || current === i ? "is-on" : undefined} aria-current={current === i ? "step" : undefined}>{n}</li>
       ))}
@@ -271,6 +291,36 @@ export const AGENT_GROUPS = [
   { href: "/solutions/optimization", name: "服务优化智能体群", task: "报告 · 复盘 · 结算" },
 ] as const;
 
+/** 四个智能体群插图卡（2026-12-08）：一行四张，图取各智能体群页首屏，2×2 于中屏，单列于手机。 */
+const GROUP_IMG: Record<string, { src: string; alt: string; does: string }> = {
+  "/solutions/service-design": { src: "/solutions/agent-design-hero.jpg", alt: "两位物业专业人员在会议桌上对照平面图测算服务点位", does: "定服务标准，算编制和预算" },
+  "/solutions/operations": { src: "/solutions/agent-ops-hero.jpg", alt: "保洁员推着清洁车走过写字楼走廊", does: "记录每次服务，审批与派单" },
+  "/solutions/assessment": { src: "/solutions/agent-qa-hero.jpg", alt: "工程人员在设备机房用手机拍摄仪表读数", does: "看照片和读数，判断做得好不好" },
+  "/solutions/optimization": { src: "/solutions/agent-review-hero.jpg", alt: "项目负责人在办公室翻看自动生成的运营报告", does: "出报告、做复盘、算结算" },
+};
+export function SolGroupCards() {
+  return (
+    <ol className="spt-gcards" aria-label="四个智能体群">
+      {AGENT_GROUPS.map((g, i) => {
+        const m = GROUP_IMG[g.href];
+        return (
+          <li key={g.href}>
+            <Link href={g.href}>
+              <span className="m"><img src={m.src} alt={m.alt} loading="lazy" width={1600} height={1195} /><i>{String(i + 1).padStart(2, "0")}</i></span>
+              <span className="b">
+                <b>{g.name}</b>
+                <span className="d">{m.does}</span>
+                <span className="t">{g.task}</span>
+                <span className="go">了解{g.name.replace("智能体群", "")} <Arrow s={12} /></span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 /** 定义段：一段可被整段引用的「是什么」。term 加粗，正文大字号。 */
 export function SolDefine({ term, children, foot, current }: { term: string; children: ReactNode; foot?: ReactNode; current?: string }) {
   return (
@@ -316,11 +366,11 @@ function caseCover(href: string): string | undefined {
   return u?.[1];
 }
 
-export function SolCases({ items }: { items: { scene: string; result: ReactNode; href: string }[] }) {
+export function SolCases({ items }: { items: { scene: string; result: ReactNode; href: string; img?: string }[] }) {
   return (
     <ul className="spt-cases">
       {items.map((c) => {
-        const cover = caseCover(c.href);
+        const cover = c.img ?? caseCover(c.href);
         return (
         <li key={c.href + c.scene}>
           <Link href={c.href} className={cover ? "has-img" : undefined}>

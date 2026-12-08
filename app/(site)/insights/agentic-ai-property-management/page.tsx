@@ -5,7 +5,7 @@ import { articleMetadata } from "../articles";
 export const metadata = articleMetadata("agentic-ai-property-management", {
   title: "物业公司怎么落地 Agentic AI？从一份自动日报开始 · 行业研究 | 启盟科技",
   description:
-    "很多物业公司的 AI 转型规划，写法和十年前上 ERP 一模一样：三个阶段，每个阶段打通几个大场景。问题在于，\"打通一个场景\"背后是几十条工作流，远比规划书上难。我们推荐的路径正好相反：从一份自动日报这样的小场景开始，在几十上百个项目里先跑起来、建立信任，再用 Demo Day 验证下一个场景，几年时间从 3 个小场景推进到 20 个。这篇文章讲清楚这套节奏，以及为什么它比雄心勃勃的三年规划更快。",
+    "物业公司的 AI 转型，不必照十年前上 ERP 的三阶段规划来写。我们推荐的路径相反：从一份自动日报这样的小场景开始，在几十上百个项目里先跑起来、建立信任，再用 Demo Day 验证下一个场景，几年从 3 个小场景推进到 20 个。",
 });
 
 export default function Page() {

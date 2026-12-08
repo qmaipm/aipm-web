@@ -42,7 +42,7 @@ export default function BuildingForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          page: "智能体园区伙伴 · 项目沟通 / 参考架构索取",
+          page: "智能体楼宇伙伴 · 报备商机 / 方案框架",
           fields: [
             { label: "姓名", value: name },
             { label: "公司", value: company },
@@ -89,7 +89,7 @@ export default function BuildingForm() {
         <div className="field"><label>所在城市</label><input type="text" placeholder="你主要开展业务的城市" value={city} onChange={(e) => setCity(e.target.value)} /></div>
       </div>
       <div className="field"><label>公司业务类型</label><input type="text" placeholder="如：弱电集成 / 机电总包 / 设计咨询" value={biz} onChange={(e) => setBiz(e.target.value)} /></div>
-      <div className="field"><label>项目情况或留言</label><textarea placeholder="可以粘贴一段脱敏的招标技术要求，或说明正在跟进的项目。需要《智能体园区参考架构》请在此注明。" value={message} onChange={(e) => setMessage(e.target.value)}></textarea></div>
+      <div className="field"><label>项目情况或留言</label><textarea placeholder="可以粘贴一段脱敏的招标技术要求，或说明正在跟进的项目。需要《智能体楼宇参考架构》请在此注明。" value={message} onChange={(e) => setMessage(e.target.value)}></textarea></div>
       {err && <p className="form-err" role="alert">{err}</p>}
       <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "提交中…" : <>带一个项目来聊 <Arrow /></>}

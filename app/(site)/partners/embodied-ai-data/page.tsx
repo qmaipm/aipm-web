@@ -12,7 +12,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/partners/embodied-ai-data", {
   title: "具身智能与物理 AI 数据合作 — 真实场景的第一视角数据与实训场 | 启盟科技",
   description:
-    "面向具身智能公司、世界模型与多模态团队、具身数据平台的数据合作：3,000 万㎡ 全业态在管场景、数以万计一线服务人员，第一视角作业数据在真实工作中自然产生，FMClaw™ 工单让每段数据自带任务语义，IoT 传感器补齐环境语义。采集融入日常作业、无需布景与专职采集员，是成本结构完全不同的数据采集与训练合作方；真实楼宇与园区同时可作机器人实训场。",
+    "具身智能数据合作：3,000 万㎡ 全业态在管场景、数以万计一线服务人员，第一视角作业数据在真实工作中自然产生，FMClaw™ 工单自带任务语义，IoT 传感器补齐环境语义；采集融入日常作业，真实楼宇与园区也可作机器人实训场。",
 });
 
 const Arrow = ({ s = 15 }: { s?: number }) => (
