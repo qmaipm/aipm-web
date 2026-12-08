@@ -37,13 +37,13 @@ const PC: Row[] = [
 ];
 
 const OW: Row[] = [
+  { href: "/solutions/owners#fm", title: "物业 / 设施管理部", body: "外包服务按记录考核和结算" },
   { href: "/solutions/owners#it", title: "信息化部", body: "已建楼宇系统只读接入，不换设备" },
-  { href: "/solutions/owners#fm", title: "物业 / 设施管理部", body: "外包物业做没做，按记录考核" },
   { href: "/solutions/owners#asset", title: "经营与资产管理部", body: "能耗、车场收入每天有数" },
   { href: "/solutions/owners#purchase", title: "采购与供应链部", body: "按合同核量，履约有记录" },
 ];
 
-const ALL = [...TRANSFORM, { href: "/solutions/property-companies", title: "物业公司 · 设施服务商", body: "8 个部门接在同一个行业数据本体上" }, { href: "/solutions/owners", title: "楼宇业主 · 园区运营方", body: "已建系统接入，外包服务按记录考核" }, { href: "/solutions/property-service-oversight", title: "物业服务监督与考核", body: "按空间和档次定标准，扣分有依据" }];
+const ALL = [...TRANSFORM, { href: "/solutions/property-companies", title: "物业公司 · 设施服务商", body: "8 个部门接在同一个行业数据本体上" }, { href: "/solutions/owners", title: "楼宇业主 · 园区运营方", body: "业主定标准、做考核，物业公司用同一份记录证明履约" }, { href: "/solutions/property-service-oversight", title: "物业服务监督与考核", body: "按空间和档次定标准，扣分有依据" }];
 
 const LD = {
   "@context": "https://schema.org",
@@ -104,8 +104,8 @@ export default function SolutionsIndex() {
         <SolMore><Link href="/solutions/property-companies">看物业公司怎么用</Link></SolMore>
       </SolSection>
 
-      <SolSection id="owners" title="楼宇业主 · 园区运营方" split img={{ src: "/scene/park-lowvolt.webp", alt: "两位工程师在弱电机房对照系统图纸" }}
-        sub="已建系统接进来，外包物业的服务也有了记录。">
+      <SolSection id="owners" title="楼宇业主 · 园区运营方" split img={{ src: "/solutions/owners-fm.webp", alt: "月度服务评审会上，业主方后勤负责人看着报告，物业项目经理在对面讲解（场景示意）" }}
+        sub="业主定标准、看结果、做考核和结算，物业公司用同一份记录证明履约。">
         <List rows={OW} />
         <SolMore><Link href="/solutions/owners">看楼宇业主怎么用</Link> · 考核外包物业，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link> · 只想把服务外包，见 <Link href="/ai-service">AI 物业服务</Link></SolMore>
       </SolSection>
@@ -120,8 +120,8 @@ export default function SolutionsIndex() {
         heading="关于物业 AI 解决方案，常被问到的问题"
         items={[
           { q: "物业 AI 解决方案有哪些？", a: "启盟按三种入口组织：企业转型类（降本增效与人员成本、服务品质管理、管理流程自动化、供应商与分包管理），物业公司按部门（客服、工程、秩序维护、环境、品质、财务与经营、人力行政、信息化），楼宇业主按部门（信息化、物业与设施管理、经营与资产管理、采购与供应链）。另有设备巡检、报事报修、智能问数、数据治理、智慧楼宇 AI 改造等专项方案。所有方案共用一个 FMClaw™ 行业数据本体。" },
-          { q: "物业公司和楼宇业主用的有什么不同？", a: "物业公司用来把自己的服务做好、管好：派单、巡检、核验、出账、算薪。业主用来把已建楼宇系统用起来，并按记录考核外包物业。门禁、停车、楼宇自控这类数据两边都用，物业公司看日报和异常，业主看收益、能耗和服务完成情况。" },
-          { q: "物业 AI 解决方案应该从哪个开始？", a: "从流程重复、结果可核、现在正靠人盯着的那一件事开始。物业公司常从设备巡检、保洁核验或报事报修开始；业主常从已建楼宇系统接入或外包服务考核开始。先跑通一件，再沿着同一份数据扩展。" },
+          { q: "物业公司和楼宇业主用的有什么不同？", a: "物业公司用来把自己的服务做好、管好：派单、巡检、核验、出账、算薪。业主用来定标准、看结果、做考核和结算，物业公司用同一份记录证明履约；已建楼宇系统也一并接进来。门禁、停车、楼宇自控这类数据两边都用，物业公司看日报和异常，业主看收益、能耗和服务完成情况。" },
+          { q: "物业 AI 解决方案应该从哪个开始？", a: "从流程重复、结果可核、现在正靠人盯着的那一件事开始。物业公司常从设备巡检、保洁核验或报事报修开始；业主常从外包服务考核或已建楼宇系统接入开始。先跑通一件，再沿着同一份数据扩展。" },
           { q: "需要替换现有的物业系统吗？", a: "不需要。FMClaw™ 通过连接器接入已有的 ERP、收费、工单、门禁、停车与钉钉、飞书、企业微信，在其上运行；结果可以写回原系统。" },
           { q: "AI 能直接提升物业费收缴率吗？", a: "我们不认为有方案能直接把收缴率提上去。收缴率是结果：服务做得更好、住户看得见服务真实发生、报修投诉有人接住并办完，缴费意愿才会上来。详见《物业费收缴率低，有什么 AI 解决方案？》。" },
         ]}

@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata("/solutions/subcontract", {
 });
 
 const LANE = [
-  { t: "服务记录", before: "供应商自报出勤和工作量", agent: "工牌和点位记录出勤、服务与时长" },
+  { t: "服务记录", before: "供应商月底整理出勤和工作量报表", agent: "工牌和点位记录出勤、服务与时长" },
   { t: "按合同核量", before: "项目经理对着合同一项项核", agent: "合同条款变成核算规则，自动核量", human: "确认规则" },
   { t: "对账", before: "财务和供应商来回对表", agent: "差异自动列出，附记录依据" },
   { t: "结算", before: "人工出账单，月底才定", agent: "按考核结果生成账单草稿", human: "审批付款" },
@@ -28,7 +28,7 @@ export default function Page() {
         crumbRoot={{ href: "/solutions#transform", label: "企业转型" }}
         crumb="供应商与分包管理"
         title={["供应商做了多少，", "按记录结算"]}
-        lead={<>外包考核要项目、品质、财务三方一起核。<b>服务记录、合同核量、对账、结算接在同一份数据上，账单有依据。</b></>}
+        lead={<>外包考核要项目、品质、财务三方一起核。<b>服务记录、合同核量、对账、结算接在同一份数据上，供应商也用这份记录证明履约。</b></>}
         cta={{ href: "/workshop/demo-day", label: "预约 Demo Day" }}
         secondary={{ href: "#lane", label: "看这条流程" }}
         proof={["出勤与服务自动记录", "按合同条款核量", "多家供应商同一把尺子"]}
@@ -60,7 +60,7 @@ export default function Page() {
       <SolSection id="hard" title="难在哪"
         sub="系统能算账，难的是下面两件事。所以这件事要一把手推动。">
         <SolCols items={[
-          { title: "服务要有记录", body: "供应商自报的数不能直接用。点位和工牌要先部署，记录才算数。", href: "/products/fmclaw/connectors/sensing", linkText: "服务感知" },
+          { title: "服务要有记录", body: "点位和工牌要先部署。双方认同一份记录，核量和结算才顺。", href: "/products/fmclaw/connectors/sensing", linkText: "服务感知" },
           { title: "合同要跟着改", body: "按结果付费，合同条款要写清考核项和计算方式，和供应商提前谈好。" },
         ]} />
       </SolSection>
@@ -80,7 +80,7 @@ export default function Page() {
           { meta: "Demo Day · 半天到 1 天", title: "带一份合同来验证", body: "把合同条款写成核算规则，对着真实记录算一遍。", href: "/workshop/demo-day", linkText: "Demo Day" },
           { meta: "FDE 服务", title: "工程师到现场陪着跑", body: "点位部署、规则配置、账单流程一起落地。", href: "/workshop/fde", linkText: "FDE 服务" },
         ]} />
-        <SolMore>财务对账的细节见 <Link href="/solutions/vendor">供应商管理与自动对账</Link> · 业主方考核物业公司，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link></SolMore>
+        <SolMore>财务对账的细节见 <Link href="/solutions/vendor">供应商管理与自动对账</Link> · 业主方和物业公司共用一份记录，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link></SolMore>
       </SolSection>
 
       <SeoFaq
@@ -91,7 +91,7 @@ export default function Page() {
           { q: "怎么管好物业的外包供应商？", a: "关键是从数人头转向看结果：用服务感知和智能工牌采集到岗、工时、服务频次等过程数据，按合同里可衡量的成果考核和对账。多家供应商用同一套标准，交付好坏放在一起比。" },
           { q: "什么是 OBC 成果导向合约？", a: "OBC（Outcome-Based Contracting）以可衡量的绩效成果作为合同要求与付费依据，而不是人员编制数量。它给供应商改进的动力，也让甲方买到确定的结果。前提是成果能被记录和核验。" },
           { q: "外包服务账单怎么自动生成？", a: "先把合同条款整理成核算规则：合同总额、人数与工时要求、考核项和扣分方式。系统把出勤、服务、质量、工单数据按规则计算，通过 FMClaw™ 工作流生成账单草稿，差异附记录依据，最后由人审批付款。" },
-          { q: "供应商对账成本高怎么办？", a: "用过程记录替代手工收集和人情分。双方看到的是同一份服务记录，差异自动列出并附依据，对账从逐项核对变成只看差异。" },
+          { q: "供应商对账成本高怎么办？", a: "用过程记录替代手工收集。双方看到的是同一份服务记录，差异自动列出并附依据，对账从逐项核对变成只看差异。供应商做到的部分有据可查，结算也更快。" },
           { q: "供应商与分包管理和供应商对账页有什么区别？", a: "本页讲整条流程：从服务记录、合同核量到对账结算，适合需要一把手推动的转型。供应商管理与自动对账页讲财务部门的对账细节：按合同核量、对比历史与市场、圈出异常。" },
         ]}
       />

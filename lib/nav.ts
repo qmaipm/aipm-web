@@ -128,15 +128,15 @@ export const MENU: MenuItem[] = [
         heading: "楼宇业主 · 园区运营方",
         items: [
           { label: "楼宇业主怎么用（总览）", href: "/solutions/owners" },
-          { label: "信息化部", href: "/solutions/owners#it", links: [
-            { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
-            { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
-            { label: "数据治理", href: "/solutions/data-governance" },
-          ] },
           { label: "物业 / 设施管理部（行政后勤）", href: "/solutions/owners#fm", links: [
             { label: "监督与考核", href: "/solutions/property-service-oversight" },
             { label: "服务感知", href: "/products/fmclaw/connectors/sensing" },
             { label: "设备巡检", href: "/solutions/inspection" },
+          ] },
+          { label: "信息化部", href: "/solutions/owners#it", links: [
+            { label: "智慧楼宇 AI 改造", href: "/solutions/smart-building" },
+            { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
+            { label: "数据治理", href: "/solutions/data-governance" },
           ] },
           { label: "经营与资产管理部", href: "/solutions/owners#asset", links: [
             { label: "停车", href: "/products/fmclaw/connectors/parking" },

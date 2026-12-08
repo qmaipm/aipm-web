@@ -79,7 +79,7 @@ export default function Page() {
           { meta: "Demo Day · 半天到 1 天", title: "带一条流程来验证", body: "用真实点位和照片跑一遍评分和派单。", href: "/workshop/demo-day", linkText: "Demo Day" },
           { meta: "FDE 服务", title: "工程师到现场陪着跑", body: "传感器部署、标准配置、考核规则一起落地。", href: "/workshop/fde", linkText: "FDE 服务" },
         ]} />
-        <SolMore>业主方考核外包物业的做法，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link>。</SolMore>
+        <SolMore>业主方用同一份记录考核和结算，见 <Link href="/solutions/property-service-oversight">物业服务监督与考核</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq

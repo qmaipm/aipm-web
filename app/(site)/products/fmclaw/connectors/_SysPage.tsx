@@ -104,7 +104,7 @@ export function SysPage(p: SysProps) {
       {p.uses && (
         <SolSection id="uses" title="物业公司怎么用，业主怎么用" tone={p.extra ? "mist" : undefined}
           sub="同一份数据，两边看的重点不同。">
-          <SolCompare labels={["物业公司怎么用", "业主怎么用"]} rows={p.uses.rows.map((r) => ({ k: r.k, before: r.pm, after: r.owner }))} />
+          <SolTable head={["看什么", "物业公司", "业主"]} rows={p.uses.rows.map((r) => [r.k, r.pm, r.owner])} />
           {p.uses.more && <SolMore>{p.uses.more}</SolMore>}
         </SolSection>
       )}
