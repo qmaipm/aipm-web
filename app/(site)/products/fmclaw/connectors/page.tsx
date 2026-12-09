@@ -8,7 +8,7 @@ import { BrainMap, FmFoot, MediaRow } from "../_brain";
 import {
   SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolTable, SolGallery, SolVerdict, SolMore, SolEnd,
 } from "../../../solutions/_tpl/Sol";
-import { GROUPS, SYSTEMS, SOL_SYSTEMS, sysHref } from "./_systems";
+import { GROUPS, SYSTEMS, sysHref } from "./_systems";
 import "./sys.css";
 
 // 2026-10-27 改版：工具箱 = AI 物业管理系统总页（对齐稿 docs/PRODUCT-SYSTEMS.md）。
@@ -74,7 +74,7 @@ export default function ConnectorsPage() {
 
       <SolDefine
         term="AI 物业管理系统是什么"
-        foot={<>工具箱是这些系统在 FMClaw™ 平台里的名字：客户登录后看到的，就是工具箱。每个系统可以单独开通；<Link href="#solutions">解决方案</Link>是几个系统针对某类客户或某个场景的组合。</>}
+        foot={<>工具箱是这些系统在 FMClaw™ 平台里的名字：客户登录后看到的，就是工具箱。每个系统可以单独开通；<Link href="/solutions">解决方案</Link>是几个系统针对某类客户或某个场景的组合。</>}
       >
         物业管理要用的收费、工单、停车、门禁、设备等系统，加上一个会干活的 AI。传统系统负责记录，人去录入、派单、催办、做报表；AI 物业管理系统里，这些事由 AI 自动推进，人负责确认和到场处理。
       </SolDefine>
@@ -119,31 +119,6 @@ export default function ConnectorsPage() {
           );
         })}
         <p className="spt-note">模块清单以实际开通为准。设备巡检与拍照抄表见<Link href="/solutions/inspection">设备巡检管理</Link>。</p>
-      </SolSection>
-
-      {/* 2026-12-08：工具箱是产品，解决方案是组合。数据来自 _systems.ts USED_IN，子页「用在哪些解决方案」同源。 */}
-      <SolSection id="solutions" title="同一套系统，组合成不同的解决方案" tone="mist"
-        sub="系统是一个个可以单独开通的产品。解决方案把其中几个组合起来，回答某类客户的一个具体问题。">
-        {(["楼宇业主", "企业转型", "物业公司"] as const).map((who) => (
-          <section className="sys-combo" key={who} aria-label={`${who}的解决方案`}>
-            <h3>{who === "企业转型" ? "企业转型 · 给一把手" : who === "楼宇业主" ? "楼宇业主 · 园区运营方" : "物业公司 · 设施服务商"}</h3>
-            <ul>
-              {SOL_SYSTEMS.filter((x) => x.who === who).map((x) => (
-                <li key={x.key}>
-                  <Link className="n" href={x.href}>{x.label}</Link>
-                  <span className="eq" aria-hidden="true">=</span>
-                  <span className="sys">
-                    {x.systems.map((s, i) => (
-                      <span key={s.slug}>{i > 0 && <i aria-hidden="true">+</i>}<Link href={sysHref(s.slug)}>{s.name}</Link></span>
-                    ))}
-                    <i aria-hidden="true">+</i><em>AI 物业经理</em>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <SolMore>每个方案用到的系统，都接在同一个<Link href="/products/fmclaw/ontology">项目大脑</Link>上，数据不用重新接。先开一个系统，以后加方案时直接复用。全部方案见 <Link href="/solutions">智能体解决方案</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="数据通了，一件事能从头办到尾" split img={{ src: "/scene/home-pm.webp", alt: "项目经理在写字楼大堂看平板上的项目情况" }}

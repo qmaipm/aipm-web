@@ -32,7 +32,7 @@ export type GroupId = (typeof GROUPS)[number]["id"];
 export const sysHref = (slug: string) => `${HUB}/${slug}`;
 
 // 2026-12-08 工具箱 = 产品层；解决方案 = 这些系统针对某类客户或场景的组合。
-// 下面一张表同时生成：系统子页「用在哪些解决方案」与总页「组合成不同的解决方案」。改一处两边同步。
+// 下面一张表生成系统子页「用在哪些解决方案」。
 // 只链已上线的方案页；锚点与 lib/nav.ts 部门锚点一致。
 export const SOLS = {
   cust: { href: "/solutions/customer", label: "报事报修与投诉", who: "物业公司" },
@@ -130,7 +130,3 @@ export const USED_IN: Record<SysSlug, { sol: SolKey; role: string }[]> = {
   ],
 };
 
-/** 反查：每个方案用到哪些系统（总页组合表用），按 SOLS 顺序。 */
-export const SOL_SYSTEMS = (Object.keys(SOLS) as SolKey[])
-  .map((k) => ({ key: k, ...SOLS[k], systems: SYSTEMS.filter((s) => USED_IN[s.slug].some((u) => u.sol === k)) }))
-  .filter((x) => x.systems.length > 0);

@@ -138,11 +138,11 @@ export function SysPage(p: SysProps) {
         </SolSection>
       )}
 
-      {/* 2026-12-08：系统是产品，解决方案是组合。数据来自 _systems.ts USED_IN，与总页组合表同源。 */}
+      {/* 2026-12-08：系统是产品，解决方案是组合。数据来自 _systems.ts USED_IN， */}
       <SolSection id="solutions" title="用在哪些解决方案" tone={p.cases && p.cases.length > 0 ? undefined : "mist"}
         sub={<>{sys.name}可以单独开通，也是下面几个解决方案的一部分。</>}>
         <SolCols items={USED_IN[p.slug].map((u) => ({ meta: SOLS[u.sol].who, title: SOLS[u.sol].label, body: u.role, href: SOLS[u.sol].href }))} />
-        <SolMore>系统和方案怎么组合，见 <Link href={`${HUB}#solutions`}>全部组合</Link>。</SolMore>
+        <SolMore>全部方案见 <Link href="/solutions">智能体解决方案</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="已有系统怎么办，怎么开通">
