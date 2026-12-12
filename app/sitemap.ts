@@ -93,7 +93,7 @@ const ROUTES = [
 
 // 主路由的最近实质更新日期（2026-12-08 补：原先主路由没有 lastmod）。改了页面正文就同步改这里。
 const UPDATED: Record<string, string> = {
-  "/": "2026-12-08",
+  "/": "2026-12-12",
   "/solutions": "2026-12-08",
   "/solutions/property-companies": "2026-12-08",
   "/solutions/owners": "2026-12-08",

@@ -219,7 +219,7 @@ export default function Page() {
               </h1>
               <p className="fmv-lead">
                 项目大脑 7×24 小时感知现场、总结问题、调度人和工具，并从每一次结果里迭代。
-                需要拍板的事，交给你一键确认。
+                需要拍板的事，交给你一键确认。同一个平台，也用来运营整栋楼：<Link href="/solutions/smart-building">智能体楼宇（Building AI）</Link>。
               </p>
               <div className="fmv-cta">
                 <TrackedLink href="/contact?intent=demo&from=products/fmclaw" action="book-demo" label="products/fmclaw-hero" className="btn btn-primary">

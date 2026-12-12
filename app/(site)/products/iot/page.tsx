@@ -36,7 +36,7 @@ export default function Page() {
           {/* 不点名任何第三方品牌做对比(2026-08-07 事故：这里曾写「如 Genspark、Manus」,
               指名道姓说别家不如自己是公关灾难)。对比只对「通用 Agent」这个类别说。 */}
           <p className="iot-lead">
-            通用 Agent 擅长语言与数据；但物业与设施管理，发生在真实的物理世界。FMClaw 多了一层能力：把楼宇、设备、环境、人车都<b>看见</b>。
+            通用 Agent 擅长语言与数据；但楼宇与设施管理，发生在真实的物理世界。FMClaw 多了一层能力：把楼宇、设备、环境、人车都<b>看见</b>。
           </p>
           <p className="iot-note">
             这层能力有个行业名字：物理 AI(Physical AI):能感知、理解并作用于物理世界的
@@ -411,7 +411,7 @@ export default function Page() {
       {/* ===== END CTA ===== */}
       <section className="endcta">
         <div className="wrap">
-          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">物业与设施管理的日常运营</span></h2>
+          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">楼宇与设施管理的日常运营</span></h2>
           <p className="reveal">从你的一个真实业务开始。<Link href="/products/fmclaw/workflow-engine" style={{ color: "#3fd9b8", fontWeight: 600 }}>了解物理数据如何进入业务工作流 →</Link></p>
           <div className="cta-row reveal">
             <Link href="/workshop" className="btn btn-primary">预约 FMClaw™ 加速营 <Arrow s={16} /></Link>
