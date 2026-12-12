@@ -58,7 +58,7 @@ export default function Page() {
         { k: "能耗", before: "月底只知道总量", after: "按楼栋、设备、时段自动分析" },
       ]}
       links={[
-        { title: "工单", body: "设备异常和业主报修进同一个工单池，不会派两次。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "设备异常和业主报修进同一个工单池，不会派两次。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
         { title: "收费", body: "水电表读数直接出账，不用人工抄录。", href: "/products/fmclaw/connectors/billing", linkText: "物业收费系统" },
         { title: "巡检", body: "巡检、保养计划和设备数据放在一起，巡检有没有做、做得对不对一起核。", href: "/solutions/inspection", linkText: "设备巡检管理" },
       ]}

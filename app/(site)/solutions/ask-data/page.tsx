@@ -135,7 +135,7 @@ export default function AskDataPage() {
           caption="以下为回答结构示意，不是真实数据。"
         />
         <SolSteps items={followUp} />
-        <SolMore>工单与停车是工具箱里的两个系统：<Link href="/products/fmclaw/connectors/owner">业主与租户小程序</Link> · <Link href="/products/fmclaw/connectors/parking">停车场管理</Link>。它们怎么和你在用的系统接在一起，见 <Link href="/products/fmclaw">AI 物业经理 FMClaw™</Link>。</SolMore>
+        <SolMore>工单与停车是工具箱里的两个系统：<Link href="/products/fmclaw/connectors/workorder">物业工单系统</Link> · <Link href="/products/fmclaw/connectors/parking">停车场管理</Link>。它们怎么和你在用的系统接在一起，见 <Link href="/products/fmclaw">AI 物业经理 FMClaw™</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="在一家百强物业集团，问数是报告之后长出来的" img={{ src: "/scene/team-review.webp", alt: "三位物业管理人员一起审阅电脑上的报告" }} split

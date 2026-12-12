@@ -67,9 +67,9 @@ export default function Page() {
         { k: "设备故障", before: "等业主刷不开门、投诉了才知道", after: "系统自动发现，直接派单" },
       ]}
       links={[
-        { title: "业主与租户小程序", body: "访客邀请、开门都在业主和租户的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "业主与租户小程序", body: "访客邀请、开门都在业主和租户的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "报事报修 · 业主小程序" },
         { title: "停车", body: "访客车和访客一起登记，道闸自动放行、按规则计费。", href: "/products/fmclaw/connectors/parking", linkText: "停车场管理系统" },
-        { title: "工单", body: "门禁点故障自动生成工单，派给工程人员，修好后自动核对设备状态。", href: "/products/fmclaw/connectors/owner", linkText: "看工单怎么跟进" },
+        { title: "工单", body: "门禁点故障自动生成工单，派给工程人员，修好后自动核对设备状态。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
       ]}
       reads={[{ href: "/insights/how-to-choose-visitor-management-system", title: "访客管理系统怎么选？小区、园区、写字楼各看什么" }, { href: "/insights/ai-property-management-system-features", title: "AI 物业管理系统有哪些功能？和智慧物业有什么区别" }]}
       serviceDesc="门禁与访客管理系统：适用于小区、园区、写字楼、道闸与会议室；一句话邀请访客、访客车同步放行；门禁点故障自动发现、自动派单；支持刷卡、NFC、二维码与人脸（经本人同意录入）。"

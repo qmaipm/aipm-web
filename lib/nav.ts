@@ -28,21 +28,16 @@ export const MENU: MenuItem[] = [
           {
             label: "工具箱 · AI 物业管理系统", href: "/products/fmclaw/connectors",
             links: [
-              // 2026-12-12 按工具箱四组排序：设施设备运维 / 物业服务 / 用户服务 / 经营管理（用户批准调整）
+              // 2026-12-12 二改（用户批准）：下拉太长，只放搜索量最高的 7 个系统，其余进「更多」（工具箱总览，按四组列全）。
+              // 排序依据 docs/SYSTEM-PLUS-AI-PLAN.md 搜索意图：工单 > 楼宇自控 > 视频监控 > 收费 > 停车 > 门禁访客 > 消防巡查。
+              { label: "工单系统", href: "/products/fmclaw/connectors/workorder" },
               { label: "楼宇自控", href: "/products/fmclaw/connectors/building" },
-              { label: "消防巡查", href: "/products/fmclaw/connectors/fire-patrol" },
-              { label: "服务感知", href: "/products/fmclaw/connectors/sensing" },
-              { label: "巡更", href: "/products/fmclaw/connectors/patrol" },
-              { label: "品质巡查", href: "/products/fmclaw/connectors/quality" },
-              { label: "考勤工时", href: "/products/fmclaw/connectors/workforce" },
-              { label: "空间与服务标准", href: "/products/fmclaw/connectors/space" },
-              { label: "业主与租户小程序", href: "/products/fmclaw/connectors/owner" },
-              { label: "门禁访客", href: "/products/fmclaw/connectors/access" },
-              { label: "停车", href: "/products/fmclaw/connectors/parking" },
+              { label: "视频监控", href: "/products/fmclaw/connectors/video" },
               { label: "收费", href: "/products/fmclaw/connectors/billing" },
-              { label: "报表大屏", href: "/products/fmclaw/connectors/reports" },
-              { label: "采购库存", href: "/products/fmclaw/connectors/procurement" },
-              { label: "合同结算", href: "/products/fmclaw/connectors/contracts" },
+              { label: "停车", href: "/products/fmclaw/connectors/parking" },
+              { label: "门禁访客", href: "/products/fmclaw/connectors/access" },
+              { label: "消防巡查", href: "/products/fmclaw/connectors/fire-patrol" },
+              { label: "更多 16 个系统 →", href: "/products/fmclaw/connectors" },
             ],
           },
           { label: "控制台", href: "/products/fmclaw/agent-runtime", small: "权限、运行、审计与人工接管" },
@@ -90,13 +85,15 @@ export const MENU: MenuItem[] = [
           { label: "物业公司怎么用（总览）", href: "/solutions/property-companies" },
           { label: "客服部", href: "/solutions/property-companies#customer", links: [
             { label: "报事报修与投诉", href: "/solutions/customer" },
-            { label: "业主与租户小程序", href: "/products/fmclaw/connectors/owner" },
+            { label: "工单系统", href: "/products/fmclaw/connectors/workorder" },
+            { label: "业主小程序", href: "/products/fmclaw/connectors/owner" },
           ] },
           { label: "工程部", href: "/solutions/property-companies#engineering", links: [
             { label: "设备巡检", href: "/solutions/inspection" },
             { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
           ] },
           { label: "秩序维护部", href: "/solutions/property-companies#security", links: [
+            { label: "视频监控", href: "/products/fmclaw/connectors/video" },
             { label: "巡更", href: "/products/fmclaw/connectors/patrol" },
             { label: "消防巡查", href: "/products/fmclaw/connectors/fire-patrol" },
             { label: "门禁", href: "/products/fmclaw/connectors/access" },

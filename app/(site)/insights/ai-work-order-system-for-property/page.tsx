@@ -72,7 +72,7 @@ export default function Page() {
         <b>分析：</b>工单量、处理时长、超时率、满意度按项目、按类别自动统计，管理者每天就能看到哪类问题反复出现、哪个环节最慢。
       </p>
       <p>
-        已发布案例中，一家大型企业总部用 AI 读懂群消息，<b>报事 1 分钟内自动派单</b>，见<Link href="/cases/property-group-chat-ai-service">案例原文</Link>。系统做法见<Link href="/products/fmclaw/connectors/owner">业主小程序与物业工单系统</Link>。
+        已发布案例中，一家大型企业总部用 AI 读懂群消息，<b>报事 1 分钟内自动派单</b>，见<Link href="/cases/property-group-chat-ai-service">案例原文</Link>。系统做法见<Link href="/products/fmclaw/connectors/workorder">物业工单系统</Link>。
       </p>
 
       <h2>四、演示时测这五件事</h2>

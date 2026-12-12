@@ -1,4 +1,4 @@
-// 工具箱 · 系统子页共用模板（2026-10-27）。14 个子页同一结构，改一处全部生效。
+// 工具箱 · 系统子页共用模板（2026-10-27）。16 个子页同一结构，改一处全部生效。
 // 2026-12-12：面包屑中段显示所属分组（设施设备运维 / 物业服务 / 用户服务 / 经营管理）；「一套感知」段按 sensing 标记显示。
 // 首屏 → 是什么（可整段引用）→ 常见问题 → 常用功能 → AI 多做的 →（现场管理组：一套感知共用）→ 对照 → 联动 → 界面/案例 → 怎么开通 → FAQ → 其他系统。
 // 文案原则：用客户的叫法；只写已有能力；外部数据注明来源；数字只用 SEO-GEO-STRATEGY §4a 白名单。
@@ -113,7 +113,8 @@ export function SysPage(p: SysProps) {
       )}
 
       <SolSection title="和传统做法比" tone={p.extra ? "mist" : undefined}>
-        <SolCompare labels={["传统做法", "AI 物业管理系统"]} rows={p.compare} />
+        {/* 2026-12-12 二改：楼宇系统和物业系统分开比，设施设备运维组对照「传统楼宇系统」，其余对照「传统物业系统」。 */}
+        <SolCompare labels={[grp.id === "asset" ? "传统楼宇系统" : "传统物业系统", "加了 AI 之后"]} rows={p.compare} />
       </SolSection>
 
       <SolSection title="和其他系统连在一起" tone={p.extra ? undefined : "mist"}

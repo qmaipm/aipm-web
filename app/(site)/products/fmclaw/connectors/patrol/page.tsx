@@ -62,7 +62,7 @@ export default function Page() {
       ]}
       links={[
         { title: "消防巡查", body: "安保兼做消防巡查的项目，同一张工牌、同一份记录，自动出防火巡查记录。", href: "/products/fmclaw/connectors/fire-patrol", linkText: "消防巡查系统" },
-        { title: "工单", body: "巡逻中发现的隐患自动生成工单，派给工程或保洁。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "巡逻中发现的隐患自动生成工单，派给工程或保洁。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
         { title: "工时", body: "保安的在场工时、巡逻工时自动算进工时报表。", href: "/products/fmclaw/connectors/workforce", linkText: "工时管理与考勤排班" },
       ]}
       ui={{ src: "/images/agents/op-sensor.webp", alt: "点位日报真实界面：可切换保洁、保安、工程，查看某个点位的服务时长、到访人数与每次进入、离开时间", caption: "真实界面 · 点位日报（可切换保洁、保安、工程）：每次进入、离开、停留多久", w: 2000, h: 990 }}

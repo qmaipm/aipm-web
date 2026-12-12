@@ -366,10 +366,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "看 AI 物业管理系统",
   },
   "ai-work-order-system-for-property": {
-    title: "业主说一句话，工单自己建好、跟到办完",
-    description: "自动建单派单、超时催办升级、完成后回访，反复报修自动标出来。",
-    href: "/products/fmclaw/connectors/owner",
-    label: "看业主与租户小程序 · 工单系统",
+    title: "所有要处理的事，进同一个工单池",
+    description: "报修、设备告警、监控预警、巡查隐患都自动建单，自动派单、催办、超时升级，复核之后再关单。",
+    href: "/products/fmclaw/connectors/workorder",
+    label: "看物业工单系统",
   },
   "how-to-choose-property-billing-software": {
     title: "修完直接出账，欠费和应收应付自动分析",
@@ -397,10 +397,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "看停车场管理系统",
   },
   "how-to-improve-property-satisfaction": {
-    title: "业主说一句话，工单自己建好、跟到办完",
-    description: "小程序和业主群都能报修，自动建单、催办、超时升级，满意度自动统计。",
+    title: "业主说一句话，报修就进了工单池",
+    description: "小程序和业主群都能报修，自动建单，进度随时问得到，办完自动回访。",
     href: "/products/fmclaw/connectors/owner",
-    label: "看业主与租户小程序",
+    label: "看报事报修 · 业主小程序",
   },
   "how-to-choose-visitor-management-system": {
     title: "访客一句话邀请，哪个门禁点坏了系统先知道",

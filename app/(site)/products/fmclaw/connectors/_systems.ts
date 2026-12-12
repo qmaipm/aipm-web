@@ -3,12 +3,15 @@
 // 2026-12-12 改为按一栋楼的三件事分组（与 /company「我们做什么」一致），再加经营管理：
 //   设施设备运维（资产）/ 物业服务（资产和人之间）/ 用户服务（人）/ 经营管理。验收见 docs/TOOLBOX-1212-ACCEPTANCE.md。
 //   网址不变；搜索层仍叫「AI 物业管理系统」。sensing = 共用一套点位传感器和智能工牌（子页显示「一套感知」段）。
+// 2026-12-12 二改：设施设备运维加「视频监控 AI 智能预警」（只写 AI 帮人看、看得更准，不写实时、不写技术细节）；
+//   物业服务加「工单系统」排第一（枢纽：报修、告警、预警、巡查隐患都进同一个工单池）；owner 回到报事报修。共 16 个。
+//   智能水电、智能照明不单列：楼宇自控页已覆盖照明控制与水电表能耗，抄表类搜索的对手是硬件厂（见 docs/SYSTEM-PLUS-AI-PLAN.md）。
 export const HUB = "/products/fmclaw/connectors";
 
 export const GROUPS = [
-  { id: "asset", tag: "资产", title: "设施设备运维", sub: "楼宇自控、能耗和消防设施的数据接进同一个平台。告警由智能体跟到处理完，能耗按楼层和设备看得清。",
+  { id: "asset", tag: "资产", title: "设施设备运维", sub: "楼宇自控、视频监控和消防设施接进同一个平台。设备告警由智能体跟到处理完，监控预警由 AI 先帮人看一遍。",
     img: "/products/fmclaw/toolbox/grp-asset.webp", alt: "两位工程师在写字楼屋顶的空调机组旁，一人看平板，一人指着检修门" },
-  { id: "service", tag: "资产和人之间", title: "物业服务", sub: "保洁、安保、工程共用一套点位传感器和智能工牌。派活、复核、考核用同一套标准。",
+  { id: "service", tag: "资产和人之间", title: "物业服务", sub: "工单是枢纽，报修、告警、巡查发现的问题都进同一个工单池。保洁、安保、工程共用一套点位传感器和智能工牌。",
     img: "/products/fmclaw/toolbox/grp-service.webp", alt: "写字楼后勤走廊里，保安巡逻经过，保洁员推着工具车，墙上装着小型点位传感器" },
   { id: "people", tag: "人", title: "用户服务", sub: "楼里的企业和住户，一句话报修、邀请访客。停车和通行一起办好。",
     img: "/products/fmclaw/toolbox/grp-people.webp", alt: "写字楼大堂里，租户拿着手机发语音，身后访客正通过闸机，前台在接待" },
@@ -18,15 +21,17 @@ export const GROUPS = [
 
 export const SYSTEMS = [
   { group: "asset", slug: "building", ai: ["数据接入不换设备", "同比环比自动分析", "异常直接变工单"], name: "楼宇自控与设备能耗", full: "楼宇自控与设备能耗系统", line: "设备数据接进来，漏水这类异常直接变工单", img: "/scene/iot-plant.webp", alt: "工程人员在水泵房检查设备" },
+  { group: "asset", slug: "video", ai: ["AI 先看一遍预警", "误报滤掉，看得更准", "确认的直接派单"], name: "视频监控 AI 预警", full: "视频监控 AI 智能预警", line: "以前预警要人一条条看，现在 AI 帮你看，看得更准", img: "/products/fmclaw/toolbox/sys-video.webp", alt: "写字楼大堂天花板上的监控摄像头下，保安看着手机快步赶往现场" },
   { group: "asset", slug: "fire-patrol", sensing: true, ai: ["每次巡查自动生成记录", "停留时长证明真的看过", "隐患拍照直接派单"], name: "消防巡查系统", full: "消防巡查系统", line: "每日、每 2 小时的防火巡查，记录自动生成、拿得出手", img: "/scene/sc-fire.webp", alt: "保安在楼梯间检查消火栓箱" },
 
+  { group: "service", slug: "workorder", ai: ["报修、告警、隐患都进一个工单池", "自动派单、催办、超时升级", "复核之后再关单"], name: "工单系统", full: "物业工单系统", line: "所有要处理的事都进同一个工单池，派到人、跟到底", img: "/products/fmclaw/toolbox/sys-workorder.webp", alt: "工程师背着工具包看着手机接单出发，身后服务中心的主管在电脑前派单" },
   { group: "service", slug: "sensing", sensing: true, ai: ["服务做没做、谁做的、做了多久", "保洁、工程、安保共用一套", "按点位还原巡逻和作业路线"], name: "服务感知系统", full: "服务感知系统（人员轨迹管理）", line: "不盯人在哪，只看服务做没做、谁做的、做了多久", img: "/scene/sv-badge.webp", alt: "保洁员佩戴工牌在写字楼卫生间擦洗台面" },
   { group: "service", slug: "patrol", sensing: true, ai: ["每个巡更点停留多久都有数", "漏巡、停留过短自动列出", "发现隐患直接派单"], name: "安保巡更系统", full: "安保巡更系统", line: "不只证明到过，还能看出停了多久、看没看", img: "/scene/pt-garage.webp", alt: "保安夜间在地下车库巡逻并打开消火栓箱检查" },
   { group: "service", slug: "quality", sensing: true, ai: ["按档次和空间自动匹配标准", "问题自动划分责任", "飞行检查拍照就能做"], name: "品质巡查与飞行检查", full: "品质巡查与飞行检查系统", line: "现场谁拍照都行，AI 按同一把尺子打分、分清责任", img: "/scene/qa-photo.webp", alt: "保洁员用手机拍摄刚清洁好的洗手台" },
   { group: "service", slug: "workforce", sensing: true, ai: ["无感考勤，自动算薪和 KPI", "合同、考勤、在场、作业四层工时", "人效和编制算得清"], name: "工时管理与考勤排班", full: "工时管理与考勤排班系统", line: "不只看来没来，还看在不在、干了多少", img: "/scene/wf-shift.webp", alt: "保洁员推着清洁车从后勤通道走向大堂，主管在旁边" },
   { group: "service", slug: "space", ai: ["空间台账一次建好", "按空间类型生成服务点位和频次", "频次做没做够，点位记录直接核"], name: "空间与服务标准", full: "空间点位与服务标准管理", line: "每个点位做什么、每天几次、做没做够，一张表管住", img: "/scene/sd-walk.webp", alt: "两位物业专业人员拿着平面图在大堂里核对服务点位" },
 
-  { group: "people", slug: "owner", ai: ["一句话或语音报修", "自动建单、超时升级", "工单与满意度看板"], name: "业主与租户小程序", full: "业主与租户小程序 · 工单系统", line: "业主和租户说一句话，工单自己建好、跟到办完", img: "/scene/ow-voice.webp", alt: "住户在家中厨房对着手机发语音报修漏水的水管" },
+  { group: "people", slug: "owner", ai: ["一句话或语音报修", "自动建单、超时升级", "工单与满意度看板"], name: "报事报修 · 业主小程序", full: "报事报修 · 业主与租户小程序", line: "业主和租户说一句话就能报修，进度随时问得到", img: "/scene/ow-voice.webp", alt: "住户在家中厨房对着手机发语音报修漏水的水管" },
   { group: "people", slug: "access", ai: ["一句话邀请访客", "访客车同步放行", "门禁故障自动派单"], name: "门禁与访客系统", full: "门禁与访客管理系统", line: "访客一句话邀请，哪个门禁点坏了系统先知道", img: "/scene/ac-visitor.webp", alt: "访客在写字楼大堂用手机扫码通过闸机" },
   { group: "people", slug: "parking", ai: ["日报每天主动送达", "违规抬杆自动列出", "长时间停放提醒"], name: "停车场管理系统", full: "停车场管理系统", line: "每天早上，停车日报自动发到项目经理手机上", img: "/scene/park-pm.webp", alt: "项目经理在地下车库道闸旁看手机上的停车日报" },
 
@@ -80,10 +85,20 @@ export type SolKey = keyof typeof SOLS;
 
 /** 每个系统用在哪些方案，以及在方案里承担哪一段。 */
 export const USED_IN: Record<SysSlug, { sol: SolKey; role: string }[]> = {
+  video: [
+    { sol: "smartBuilding", role: "监控预警和设备告警进同一个平台，智能体一起跟进。" },
+    { sol: "pcSec", role: "预警由 AI 先看一遍，确认的直接派到安保岗位。" },
+    { sol: "assessment", role: "消防通道占用这类问题，作为质量评估的依据。" },
+  ],
+  workorder: [
+    { sol: "cust", role: "报修、投诉进同一个工单池，自动派单、跟到办完。" },
+    { sol: "smartBuilding", role: "设备告警自动成单，数据恢复才关单。" },
+    { sol: "optimization", role: "工单量、时长、超时率写进日报，复盘直接用。" },
+    { sol: "askData", role: "哪个项目超时多，管理层一句话就能查。" },
+  ],
   owner: [
-    { sol: "cust", role: "业主在群里说一句话，工单自动建好、跟到办完。" },
-    { sol: "askData", role: "集团随口问哪个项目超时多，答案按统一口径算。" },
-    { sol: "optimization", role: "工单和满意度写进日报、周报，复盘不用导数。" },
+    { sol: "cust", role: "业主在群里说一句话，报修自动进工单池。" },
+    { sol: "optimization", role: "报修满意度写进日报、周报，复盘不用导数。" },
   ],
   billing: [
     { sol: "pcFin", role: "业务发生自动出账，欠费分层提醒。" },

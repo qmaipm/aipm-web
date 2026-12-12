@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { techArticleLd } from "../_shared";
 import { BrainMap, FmFoot, MediaRow } from "../_brain";
 import {
-  SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolTable, SolGallery, SolVerdict, SolMore, SolEnd,
+  SolPage, SolHero, SolDefine, SolSection, SolSteps, SolCols, SolTable, SolGallery, SolVerdict, SolMore, SolEnd,
 } from "../../../solutions/_tpl/Sol";
 import { GROUPS, SYSTEMS, sysHref } from "./_systems";
 import "./sys.css";
@@ -17,6 +17,9 @@ import "./sys.css";
 // 2026-10-28 分三组：核心系统 5 / 现场管理 5（共用一套服务感知）/ 经营管理（报表大屏成页，其余链到解决方案页）。docs/MGMT-SYSTEMS-PLAN.md
 // 2026-12-12 按一栋楼的三件事重新分组（与 /company「我们做什么」同一讲法）：设施设备运维 / 物业服务 / 用户服务，再加经营管理。
 // 人看层 h1 写「一栋楼」；搜索层（title、FAQ、LD）保留「AI 物业管理系统」。分组照片为生成的照片风格图，标「场景示意」。
+// 2026-12-12 二改（用户反馈）：楼宇系统和物业系统是两类系统、两类人在用，不能放一张表里比。
+// 对照段拆成两张卡：楼宇系统 = 数据打通，楼才真正智能体化；物业系统 = 以前人用系统，现在 AI 用系统。
+// 在用软件目录同样拆成楼宇系统 / 物业系统两栏。新增视频监控 AI 预警、工单系统，共 16 个系统。
 // 验收：docs/TOOLBOX-1212-ACCEPTANCE.md
 // 公开尺度：不列接入协议，不写具体价格（见 /pricing）；不写「智能体的工具」「Credit」等内部说法。
 const PATH = "/products/fmclaw/connectors";
@@ -24,9 +27,9 @@ const PATH = "/products/fmclaw/connectors";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata(PATH, {
-  title: "AI 物业管理系统：楼宇自控、消防巡查、工单、门禁、停车、收费全套内置｜FMClaw™ 工具箱",
+  title: "AI 物业管理系统：工单、楼宇自控、视频监控、消防巡查、门禁、停车、收费全套内置｜FMClaw™ 工具箱",
   description:
-    "AI 物业管理系统有哪些功能：FMClaw™ 工具箱按一栋楼的运营分四组，共 14 个系统。设施设备运维：楼宇自控与能耗、消防巡查；物业服务：服务感知、巡更、品质巡查、考勤工时、空间标准；用户服务：业主与租户小程序和工单、门禁访客、停车；经营管理：收费、报表大屏、采购、合同结算。系统数据互通，按模块开通。",
+    "AI 物业管理系统有哪些功能：FMClaw™ 工具箱按一栋楼的运营分四组，共 16 个系统。设施设备运维：楼宇自控与能耗、视频监控 AI 预警、消防巡查；物业服务：工单系统、服务感知、巡更、品质巡查、考勤工时、空间标准；用户服务：报事报修与业主小程序、门禁访客、停车；经营管理：收费、报表大屏、采购、合同结算。楼宇系统数据打通，物业系统由 AI 来用，按模块开通。",
 });
 
 const TECH_LD = techArticleLd({
@@ -48,15 +51,56 @@ const LIST_LD = {
   })),
 };
 
-/* 在用软件目录 */
+/* 两类系统的本质差别（2026-12-12 二改）：楼宇系统管设备，物业系统管服务和人，分开讲。 */
+const VS = [
+  {
+    tag: "楼宇系统",
+    who: "工程部、中控室、业主方资产团队在用",
+    title: "数据打通，楼才真正智能体化",
+    before: { label: "以前", nodes: ["楼宇自控", "视频监控", "消防", "能耗"], note: "各是一套屏，告警要人一块块盯" },
+    after: { label: "现在", nodes: ["楼宇自控", "视频监控", "消防", "能耗"], hub: "同一个平台", out: "工单", note: "数据放在一起看，真问题直接派单" },
+    rows: [
+      ["告警", "堆在各自后台，靠人看", "AI 先看一遍，真问题直接派单"],
+      ["视频", "只有预警，还要人一条条看", "AI 帮人看，看得更准"],
+      ["跨系统", "漏水要等人把几块屏对起来", "水表、画面、设备数据互相印证"],
+    ],
+    href: "/products/fmclaw/connectors/building", link: "楼宇自控与设备能耗",
+  },
+  {
+    tag: "物业系统",
+    who: "客服、管家、财务、项目经理在用",
+    title: "以前人用系统，现在 AI 用系统",
+    before: { label: "以前", nodes: ["人"], mid: "录入、派单、催办、做表", sys: "物业系统", note: "系统负责记，活还是人在干" },
+    after: { label: "现在", nodes: ["AI"], mid: "建单、派单、催办", sys: "物业系统", human: "人确认、到场", note: "AI 推进，人负责确认和到场处理" },
+    rows: [
+      ["报修", "客服看消息、手工录单", "AI 自动建单，人确认即派"],
+      ["跟进", "靠人记着催", "自动催办，超时升级"],
+      ["报表", "人去导数、写日报", "日报自动写好，每天送达"],
+    ],
+    href: "/products/fmclaw/connectors/workorder", link: "工单系统",
+  },
+];
+
+/* 在用软件和设备：楼宇系统 / 物业系统两栏 */
 const CATALOG = [
-  ["物业 ERP", "收费、工单、租赁、合同、客户档案"],
-  ["财务与人力", "总账、应收应付、考勤、排班、薪酬"],
-  ["协同平台", "钉钉、飞书、企业微信的消息、审批与文档"],
-  ["楼宇与 IoT", "楼宇自控、暖通、电梯、给排水、能源仪表、消防"],
-  ["视频与门禁", "摄像头、门禁、闸机、巡更、告警"],
-  ["停车", "道闸、车牌识别、停车收费系统"],
-  ["机器人与装备", "清洁机器人、巡检机器人、无人机"],
+  {
+    tag: "楼宇系统",
+    rows: [
+      ["谁在用", "工程部、中控室、业主方资产团队"],
+      ["常见系统", "楼宇自控（BA）、IBMS 集成平台、暖通、电梯、给排水、能源仪表、消防报警、视频监控、门禁闸机、停车道闸、清洁与巡检机器人"],
+      ["怎么接", "只读接入数据，原有控制逻辑不动；有控制接口的，经人批准后下发指令"],
+      ["接进来之后", "各系统的数据放在一起看，告警由 AI 先看一遍，真问题直接变工单"],
+    ],
+  },
+  {
+    tag: "物业系统",
+    rows: [
+      ["谁在用", "客服、管家、财务、人事、项目经理"],
+      ["常见系统", "物业 ERP（收费、工单、租赁、合同、客户档案）、财务与人力、钉钉、飞书、企业微信"],
+      ["怎么接", "按授权读写，结果写回原系统，不另起一套台账"],
+      ["接进来之后", "AI 像人一样用这些系统：在收费系统出账单，在工单系统派工，在协同平台通知人"],
+    ],
+  },
 ];
 
 export default function ConnectorsPage() {
@@ -68,10 +112,10 @@ export default function ConnectorsPage() {
         crumbRoot={{ href: "/products/fmclaw", label: "AI 物业经理 FMClaw™" }}
         crumb="工具箱 · AI 物业管理系统"
         title={["一栋楼要用的系统，", "都在工具箱里"]}
-        lead={<>设施设备、物业服务、用户服务和经营管理，四组 14 个系统，<b>数据是通的</b>。活不再等人去点，<b>AI 主动把它推进完</b>。</>}
+        lead={<>设施设备、物业服务、用户服务和经营管理，四组 16 个系统，<b>数据是通的</b>。活不再等人去点，<b>AI 主动把它推进完</b>。</>}
         cta={{ href: `/contact?intent=demo&from=${PATH}`, label: "预约演示" }}
         secondary={{ href: "#systems", label: "看有哪些系统" }}
-        proof={["14 个系统，分四组", "按模块开通", "已有系统原样接入", "物业服务共用一套感知"]}
+        proof={["16 个系统，分四组", "按模块开通", "已有系统原样接入", "物业服务共用一套感知"]}
         media={{ node: <img className="bm-shot" src="/images/agents/op-workbench.webp" alt="FMClaw™ 工作台真实界面：待办事项、工单进度与智能体运行状态" width={2000} height={989} />, caption: "真实产品界面 · 工作台" }}
       />
 
@@ -82,16 +126,59 @@ export default function ConnectorsPage() {
         一栋楼运营要用的设备、服务、用户和经营系统，加上一个会干活的 AI。传统系统负责记录，人去录入、派单、催办、做报表。AI 物业管理系统里，这些事由 AI 自动推进，人负责确认和到场处理。
       </SolDefine>
 
-      <SolSection title="和传统物业系统、楼宇系统，差在哪" tone="mist"
-        sub="一句话：系统上了，活还是人在干。下面六件事，是差别所在。">
-        <SolCompare labels={["传统物业系统、楼宇系统", "AI 物业管理系统"]} rows={[
-          { k: "报修入口", before: "下载 App，找入口、填表", after: "在小程序或业主群里说一句话、发一段语音" },
-          { k: "建单", before: "客服看消息、判断、手工录单", after: "自动识别诉求、自动生成工单，人确认即派" },
-          { k: "跟进", before: "靠人催、靠人记", after: "自动催办，超时自动升级到对应负责人" },
-          { k: "设备与门禁", before: "告警在楼宇系统里，要人自己去看", after: "哪个门禁点坏了、哪里漏水，系统先发现、直接派单" },
-          { k: "报表", before: "人去导数、做表、写日报", after: "日报自动写好，每天发给项目经理" },
-          { k: "系统之间", before: "楼宇、工单、门禁、停车、收费各买各的，数据不通", after: "同一套数据：设备告警直接成单，修完出收费单，访客车自动放行" },
-        ]} />
+      <SolSection id="vs" title="楼宇系统和物业系统，加了 AI 各变在哪" tone="mist"
+        sub="两类系统，两类人在用。楼宇系统管设备，物业系统管服务和人，变化也不一样。">
+        <div className="sys-vs">
+          {VS.map((v) => (
+            <article className="sys-vs__card" key={v.tag}>
+              <span className="sys-vs__tag">{v.tag}</span>
+              <p className="sys-vs__who">{v.who}</p>
+              <h3>{v.title}</h3>
+              <div className="sys-vs__fig" aria-hidden="true">
+                <div className="sys-vs__row is-before">
+                  <span className="lb">{v.before.label}</span>
+                  {"sys" in v.before ? (
+                    <div className="vs-flow">
+                      <span className="n is-person">{v.before.nodes[0]}</span>
+                      <span className="ar">{v.before.mid}</span>
+                      <span className="n">{v.before.sys}</span>
+                    </div>
+                  ) : (
+                    <div className="vs-silo">{v.before.nodes.map((n) => <span className="n" key={n}>{n}<i>人盯</i></span>)}</div>
+                  )}
+                  <span className="nt">{v.before.note}</span>
+                </div>
+                <div className="sys-vs__row is-after">
+                  <span className="lb">{v.after.label}</span>
+                  {"sys" in v.after ? (
+                    <div className="vs-flow">
+                      <span className="n is-ai">{v.after.nodes[0]}</span>
+                      <span className="ar">{v.after.mid}</span>
+                      <span className="n">{v.after.sys}</span>
+                      <span className="ar is-short" />
+                      <span className="n is-person">{v.after.human}</span>
+                    </div>
+                  ) : (
+                    <div className="vs-join">
+                      <div className="vs-srcs">{v.after.nodes.map((n) => <span className="n" key={n}>{n}</span>)}</div>
+                      <span className="ar is-short" />
+                      <span className="n is-ai">{v.after.hub}</span>
+                      <span className="ar is-short" />
+                      <span className="n is-out">{v.after.out}</span>
+                    </div>
+                  )}
+                  <span className="nt">{v.after.note}</span>
+                </div>
+              </div>
+              <table className="sys-vs__tbl">
+                <thead><tr><th scope="col">看什么</th><th scope="col">以前</th><th scope="col">现在</th></tr></thead>
+                <tbody>{v.rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+              </table>
+              <Link className="sys-vs__go" href={v.href}>看{v.link} →</Link>
+            </article>
+          ))}
+        </div>
+        <p className="spt-note">楼宇系统和物业系统的数据接在同一个项目大脑上：设备异常、监控预警和业主报修，进的是同一个工单池。</p>
       </SolSection>
 
       <SolSection id="systems" title="一栋楼的系统，分四组"
@@ -161,7 +248,8 @@ export default function ConnectorsPage() {
         sub="几个系统用同一套数据，不用人在系统之间来回抄。三个例子：">
         <SolSteps items={[
           { meta: "设施设备运维", title: "夜间漏水 → 自动报单 → 写进日报", body: "用水数据异常，系统直接生成工单派给值班工程师。处理结果第二天自动写进项目日报。", href: sysHref("building"), linkText: "楼宇自控与设备能耗" },
-          { meta: "用户服务 · 经营管理", title: "语音报修 → 自动派单 → 修完出账", body: "住户发一段语音说厨房漏水，AI 认出房号、生成工单派给师傅。有偿维修办完，收费单直接推给住户。", href: sysHref("owner"), linkText: "业主与租户小程序" },
+          { meta: "设施设备运维", title: "监控预警 → AI 先看 → 确认的派单", body: "充电区冒烟的预警，AI 先看一遍，确认是真问题，直接派给最近的安保人员。", href: sysHref("video"), linkText: "视频监控 AI 预警" },
+          { meta: "物业服务 · 经营管理", title: "语音报修 → 自动派单 → 修完出账", body: "住户发一段语音说厨房漏水，AI 认出房号、生成工单派给师傅。有偿维修办完，收费单直接推给住户。", href: sysHref("workorder"), linkText: "工单系统" },
           { meta: "用户服务", title: "邀请访客 → 门禁和道闸一起放行", body: "租户在小程序里邀请客人并登记车牌，访客到了扫码进门，车辆自动放行、按规则计费。", href: sysHref("access"), linkText: "门禁与访客系统" },
         ]} />
       </SolSection>
@@ -188,8 +276,15 @@ export default function ConnectorsPage() {
       </SolSection>
 
       <SolSection title="在用的软件和设备，原样接进来" img={{ src: "/scene/park-lowvolt.webp", alt: "两位工程师在弱电机房对照系统图纸" }} tone="mist"
-        sub="接进来之后，AI 像人一样使用这些系统：在收费系统出账单，在工单系统派工，在协同平台通知人。">
-        <SolTable head={["类别", "常见软件与设备"]} rows={CATALOG} />
+        sub="楼宇系统和物业系统分两类接：一类接数据，一类交给 AI 来用。">
+        <div className="sys-cat">
+          {CATALOG.map((c) => (
+            <section key={c.tag} aria-label={c.tag}>
+              <h3>{c.tag}</h3>
+              <dl>{c.rows.map((r) => <div key={r[0]}><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}</dl>
+            </section>
+          ))}
+        </div>
         <SolVerdict>你在用的系统和设备，原样接进来就能用，不替换。</SolVerdict>
       </SolSection>
 
@@ -217,7 +312,7 @@ export default function ConnectorsPage() {
             <li><b>结果写回原系统</b>工单结果写回在用的工单系统，不另起一套台账。</li>
           </ul>
         </div>
-        <SolMore>具体做法见 <Link href={sysHref("owner")}>业主与租户小程序</Link>（群消息成单、超时升级）和 <Link href="/solutions/ask-data">物业智能问数</Link>（跨系统查数）。为什么协同平台和行业系统谁也离不开谁，见 <Link href="/insights/general-platform-vs-industry-agent">这篇行业研究</Link>；和腾讯 WorkBuddy 等产品的区别，见 <Link href="/products/fmclaw/compare">产品对比</Link>。</SolMore>
+        <SolMore>具体做法见 <Link href={sysHref("workorder")}>工单系统</Link>（群消息成单、超时升级）和 <Link href="/solutions/ask-data">物业智能问数</Link>（跨系统查数）。为什么协同平台和行业系统谁也离不开谁，见 <Link href="/insights/general-platform-vs-industry-agent">这篇行业研究</Link>；和腾讯 WorkBuddy 等产品的区别，见 <Link href="/products/fmclaw/compare">产品对比</Link>。</SolMore>
       </SolSection>
 
       <SolSection title="能做什么，有授权" img={{ src: "/scene/approve-phone.webp", alt: "区域经理在手机上确认一笔申请" }} tone="mist"
@@ -245,13 +340,14 @@ export default function ConnectorsPage() {
       <SeoFaq
         heading="关于 AI 物业管理系统，常被问到的问题"
         serviceName="AI 物业管理系统 · FMClaw™ 工具箱"
-        serviceDesc="按一栋楼的运营分四组。设施设备运维：楼宇自控与能耗、消防巡查。物业服务：服务感知、巡更、品质巡查、工时考勤、空间标准。用户服务：业主与租户小程序和工单、门禁访客、停车。经营管理：收费、报表大屏、采购、合同结算。系统之间数据互通，由 AI 主动推进日常工作；按模块开通，已有系统原样接入。"
+        serviceDesc="按一栋楼的运营分四组，共 16 个系统。设施设备运维：楼宇自控与能耗、视频监控 AI 预警、消防巡查。物业服务：工单系统、服务感知、巡更、品质巡查、工时考勤、空间标准。用户服务：报事报修与业主小程序、门禁访客、停车。经营管理：收费、报表大屏、采购、合同结算。系统之间数据互通，由 AI 主动推进日常工作；按模块开通，已有系统原样接入。"
         items={[
-          { q: "AI 物业管理系统有哪些功能？", a: "按一栋楼的运营分四组，共 14 个系统。设施设备运维：楼宇自控与设备能耗（异常直接变工单）、消防巡查（记录自动生成）。物业服务：服务感知、安保巡更、品质巡查与飞行检查、工时管理与考勤排班、空间与服务标准，保洁、安保、工程共用一套点位传感器和智能工牌。用户服务：业主与租户小程序和工单（一句话报修，自动建单、催办、超时升级）、门禁与访客、停车场管理。门禁故障自动派单，停车日报每天自动发给项目经理。经营管理：物业收费（业务发生自动出账）、报表与数据大屏、采购库存、合同与供应商结算。" },
+          { q: "AI 物业管理系统有哪些功能？", a: "按一栋楼的运营分四组，共 16 个系统。设施设备运维：楼宇自控与设备能耗（异常直接变工单）、视频监控 AI 预警（AI 帮人看预警）、消防巡查（记录自动生成）。物业服务：工单系统（所有要处理的事进同一个工单池）、服务感知、安保巡更、品质巡查与飞行检查、工时管理与考勤排班、空间与服务标准。保洁、安保、工程共用一套点位传感器和智能工牌。用户服务：报事报修与业主小程序（一句话报修，进度随时问）、门禁与访客、停车场管理。门禁故障自动派单，停车日报每天自动发给项目经理。经营管理：物业收费（业务发生自动出账）、报表与数据大屏、采购库存、合同与供应商结算。" },
           { q: "AI 物业管理系统和智能体楼宇是什么关系？", a: "工具箱里的系统是产品，可以单独开通。智能体楼宇（Building AI）是把一栋已建的楼整体交给智能体运营，用到的是同一套系统。楼宇自控、消防、门禁、停车接进来，物业服务和用户服务的工单由智能体跟进。先开一个系统，以后做整栋楼时直接复用。" },
           { q: "巡更、保洁、工程要各装一套感知设备吗？", a: "不用。点位传感器装一次，保洁、工程、安保共用，每人戴一张智能工牌；已经给保洁布了点位的项目，安保加工牌就能做巡更和消防巡查。系统只记录每个服务点位谁来过、停留多久，用来证明服务做了、核算工时。" },
-          { q: "AI 物业管理系统和智慧物业系统有什么区别？", a: "智慧物业系统把物业工作搬到线上，但录入、派单、催办、做报表仍然靠人；AI 物业管理系统把这些事交给 AI 自动推进：业主说一句话就能报修，工单自动生成、催办、超时升级；停车日报自动写好发给项目经理；门禁坏了、设备漏水，系统先发现并派单。另一个区别是数据互通：收费、工单、停车、门禁用同一套数据，一件事能从头办到尾。" },
-          { q: "AI 物业管理系统和解决方案是什么关系？", a: "系统是产品，解决方案是组合。工单、收费、停车、服务感知等 14 个系统可以单独开通；解决方案把其中几个组合起来，回答某类客户的一个具体问题。例如物业服务监督与考核，用的是服务感知、品质巡查、合同结算和空间标准；智能体楼宇，用的是楼宇自控、消防巡查、门禁和停车。所有系统接在同一个项目大脑上，先开一个，以后加方案时直接复用。" },
+          { q: "AI 物业管理系统和智慧物业系统有什么区别？", a: "一句话：以前人用系统，现在 AI 用系统。智慧物业系统把物业工作搬到线上，录入、派单、催办、做报表仍然靠人在系统里点。AI 物业管理系统里，这些事由 AI 在系统里推进：报修自动建单、派单、催办、超时升级，日报自动写好送到项目经理手上，人负责确认和到场处理。" },
+          { q: "和楼宇自控（BA）、IBMS 集成平台有什么区别？", a: "楼宇自控和 IBMS 负责把设备连起来、把数据显示出来，告警和曲线仍要人盯。区别在数据怎么用：这里把楼宇自控、视频监控、消防和能耗的数据接进同一个平台一起看，AI 判断哪些是真问题，直接变成工单派人，处理完再核对。原有系统只读接入、照常运行。数据打通、AI 来跟，楼才真正智能体化。" },
+          { q: "AI 物业管理系统和解决方案是什么关系？", a: "系统是产品，解决方案是组合。工单、收费、停车、服务感知等 16 个系统可以单独开通；解决方案把其中几个组合起来，回答某类客户的一个具体问题。例如物业服务监督与考核，用的是服务感知、品质巡查、合同结算和空间标准；智能体楼宇，用的是楼宇自控、视频监控、消防巡查、门禁和停车。所有系统接在同一个项目大脑上，先开一个，以后加方案时直接复用。" },
           { q: "已经有物业管理系统了，还能用吗？", a: "能。在用的物业 ERP、收费、停车、门禁、楼宇自控和钉钉、飞书、企业微信原样接入，不替换；AI 读取现有数据推进工作，结果写回原系统，缺什么模块再补什么。" },
           { q: "物业公司用飞书、钉钉或企业微信，能接入 AI 吗？平台自带的 AI 够不够？", a: "能接入，够不够看要做什么。会议纪要、文档总结、制度问答，平台自带的办公 AI 就够用。要把群里的报修写成工单、跨工单和停车等系统查数、跟进超时，就需要读写物业业务系统，这是 AI 物业经理做的事。入口仍在原平台，只调用企业授权的系统，结果写回在用的工单系统。" },
           { q: "没有任何系统，能直接用吗？", a: "能。直接开通需要的模块，不用先采购一套物业软件；建议从工单、收费、停车这类最常用的开始。" },
