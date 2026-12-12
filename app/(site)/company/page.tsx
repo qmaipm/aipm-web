@@ -7,7 +7,7 @@ import "./page.css";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 // 2026-12-12 改版：参照 Anthropic / OpenAI / Palantir / NVIDIA 的公司页写法。
-// 只回答三件事：启盟在做什么、怎么合作、凭什么。正文写给人看，不堆案例和数字；
+// 只回答三件事：启盟在做什么、怎么合作（按身份分，委托管理主推）、凭什么。正文写给人看，不堆案例和数字；
 // 给 AI 的事实放在底部 FAQ 与结构化数据里。证据类数字留在 /company/aipm-validation 与案例页。
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 const PATH = "/company";
@@ -15,7 +15,7 @@ const PATH = "/company";
 export const metadata: Metadata = pageMetadata(PATH, {
   title: "关于启盟科技 · 让智能走进物理世界 | 启盟科技",
   description:
-    "启盟科技（广州启盟科技有限公司）2017 年创立于广州，做物业与设施管理的 AI。核心产品 FMClaw™ AI 物业经理，自营物业公司爱物管。合作方式有平台交付、AI 物业服务与产业共建。",
+    "启盟科技（广州启盟科技有限公司）2017 年创立于广州，做物业与设施管理的 AI。核心产品 FMClaw™ AI 物业经理，自营物业公司爱物管。合作方式有物业委托管理、智能体楼宇、FMClaw™ 平台交付、产业共建与生态伙伴。",
   keywords: ["启盟科技", "广州启盟科技有限公司", "关于启盟科技", "Stalliance", "爱物管", "FMClaw", "物业管理 AI 公司", "让智能走进物理世界"],
 });
 
@@ -41,7 +41,7 @@ const ABOUT_LD = {
     foundingDate: "2017",
     foundingLocation: "广州",
     slogan: "让智能走进物理世界",
-    description: "做物业与设施管理（FM）AI 的公司。核心产品 FMClaw™ AI 物业经理；自营物业公司爱物管提供 AI 物业服务；与地方国资以产业共建方式合作。",
+    description: "做物业与设施管理（FM）AI 的公司。核心产品 FMClaw™ AI 物业经理；为楼宇业主提供物业委托管理与智能体楼宇；自营物业公司爱物管提供 AI 物业服务；与地方国资以产业共建方式合作。",
     award: [
       "广州市人工智能百强企业",
       "NVIDIA Inception 成员",
@@ -68,22 +68,42 @@ const FORMS = [
   { n: "03", tag: "感知", h: "物理 AI", p: "楼里的传感器持续读取能耗、环境和设备状态，空间成了 AI 的数据来源。", href: "/products/iot", link: "IoT 物理感知" },
 ];
 
-/* ---------- 怎么合作 ---------- */
+/* ---------- 怎么合作：按身份找（2026-12-12：委托管理主推；智能体楼宇在列） ---------- */
+const LEAD = {
+  who: "楼宇业主 · 资产管理方", tag: "主推", h: "物业委托管理",
+  say: "您拥有物业，我们负责经营",
+  p: [
+    "像酒店管理公司管酒店一样，管写字楼、产业园区和商业综合体。",
+    "业主保留产权、收款账户和重大事项决定权。我们投入 AI 运营体系、机器人和团队，负责日常经营。",
+    "业主按月拿保底收益，再分享经营盈余。",
+  ],
+  img: "/company/way-delegated.webp", alt: "委托管理示意：业主守着保险柜与钥匙，运营团队和清洁机器人在楼里负责日常经营，收益沿线回到业主",
+  href: "/ai-service/delegated-operation", cta: "了解物业委托管理",
+};
 const WAYS = [
   {
-    k: "platform", tag: "平台交付", h: "FMClaw™ 交给你的团队用",
-    p: "我们派工程师驻场，接数据、通流程，陪到智能体在你的项目里上线。",
-    fit: "楼宇业主、物业公司、集团型企业", href: "/products/fmclaw", cta: "了解 FMClaw™",
+    k: "building", who: "楼宇业主 · 已建的楼", h: "智能体楼宇",
+    p: "已建的楼交给智能体运营。楼宇自控、消防、门禁、停车原样接进来，告警由智能体跟到处理完。",
+    img: "/company/way-building.webp", alt: "智能体楼宇示意：楼宇自控柜、电梯、消防面板、摄像头和道闸接入同一个智能体，工程师在水泵旁处理工单",
+    href: "/solutions/smart-building", cta: "了解智能体楼宇",
   },
   {
-    k: "service", tag: "AI 物业服务", h: "由爱物管直接交付",
-    p: "爱物管用 FMClaw™ 提供物业服务，也可以把项目整体委托给我们运营。",
-    fit: "楼宇业主、园区运营方", href: "/ai-service", cta: "了解 AI 物业服务",
+    k: "platform", who: "物业公司 · 设施服务商", h: "FMClaw™ 平台交付",
+    p: "把 FMClaw™ 交给你的团队用。工程师驻场接数据、通流程，陪到智能体在你的项目里上线。",
+    img: "/company/way-platform.webp", alt: "平台交付示意：物业公司办公室与多个项目楼宇接入同一个平台，工程师在现场接线",
+    href: "/products/fmclaw", cta: "了解 FMClaw™",
   },
   {
-    k: "cobuild", tag: "产业共建", h: "和地方一起落地",
-    p: "与地方国资、城投产投共建，项目和本地 AI 产业一起落地。背后有亿元规模专项基金（2025 年 6 月设立）。",
-    fit: "地方政府、国资平台", href: "/cobuild", cta: "了解产业共建",
+    k: "cobuild", who: "地方政府 · 国资平台", h: "人工智能产业共建",
+    p: "从本地国有物业和园区开始，项目和 AI 产业一起落地。背后有亿元规模专项基金（2025 年 6 月设立）。",
+    img: "/company/way-cobuild.webp", alt: "产业共建示意：政府建筑、公园、产业园和数据中心连成一片，机器人在广场和园路上作业",
+    href: "/cobuild", cta: "了解产业共建",
+  },
+  {
+    k: "partners", who: "集成商 · 渠道伙伴", h: "生态伙伴",
+    p: "楼宇项目的智能体部分，或手上的业主资源，都可以带着 FMClaw™ 一起做、一起交付。",
+    img: "/company/way-partners.webp", alt: "生态伙伴示意：集成商工程师把一个智能体模块从图纸桌搬到在建和已建的楼宇里",
+    href: "/partners", cta: "了解生态伙伴",
   },
 ];
 
@@ -118,7 +138,7 @@ const FAQS = [
   { q: "启盟科技是一家什么公司？", a: "启盟科技（广州启盟科技有限公司，英文名 Stalliance）2017 年创立于广州，是一家做物业与设施管理 AI 的公司。核心产品是 FMClaw™ AI 物业经理。自营物业公司爱物管，提供 AI 物业服务。" },
   { q: "为什么从物业开始？", a: "物业同时容纳智能的三种形态。AI 智能体接手排班、巡检、工单这类管理工作，机器人承担一线劳动，传感器让空间被持续读取。三种形态都发生在真实世界，所以我们认为物业是智能走进物理世界最天然的入口。" },
   { q: "爱物管和启盟科技是什么关系？", a: "爱物管是启盟科技 2019 年创办的自营物业公司。新的智能体先在爱物管的项目里跑通，再交付给客户。爱物管的全部项目由 FMClaw™ 运营，也是 AI 物业服务的交付主体。" },
-  { q: "和启盟科技有哪几种合作方式？", a: "三种。平台交付：把 FMClaw™ 交给客户团队自用，工程师驻场陪到上线。AI 物业服务：由爱物管直接交付，也可以整体委托运营。产业共建：与地方国资、城投产投共建，背后有亿元规模专项基金（2025 年 6 月设立）。可以选一种，也可以组合。" },
+  { q: "和启盟科技有哪几种合作方式？", a: "按身份分。楼宇业主可以选物业委托管理：业主保留产权和收款账户，我们负责日常经营，业主拿保底收益再分享盈余；已建的楼也可以交给智能体运营（智能体楼宇）。物业公司可以把 FMClaw™ 交给自己的团队用。地方政府和国资平台可以做人工智能产业共建，背后有亿元规模专项基金（2025 年 6 月设立）。集成商和渠道伙伴可以加入生态伙伴，一起交付。" },
   { q: "启盟科技有哪些资质和认可？", a: "广州市人工智能百强企业、NVIDIA Inception 成员、国家高新技术企业、专精特新企业、广州市黄埔区具身智能「算力+应用」双链主单位，并通过 ISO 9001 与 ISO 27001 认证。" },
 ];
 
@@ -138,7 +158,7 @@ export default function Page() {
             启盟科技做物业与设施管理的 AI，2017 年创立于广州。我们的产品 FMClaw™，让 AI 智能体接手物业的日常管理。<b>物业，是智能走进物理世界最天然的入口。</b>
           </p>
           <div className="cm-cta">
-            <Link href="/products/fmclaw" className="btn btn-primary">了解 FMClaw™ <Arrow /></Link>
+            <Link href="#business" className="btn btn-primary">看合作方式 <Arrow /></Link>
             <Link href="/company/master-plan" className="btn btn-ghost">观看愿景片：秘密蓝图 <Arrow /></Link>
           </div>
         </div>
@@ -190,26 +210,40 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 04 怎么合作 */}
+      {/* 04 怎么合作：按身份找 */}
       <section className="cm-band" id="business">
         <div className="wrap">
           <span className="cm-eyebrow">怎么合作</span>
-          <h2 className="cm-h2">三种合作方式</h2>
-          <p className="cm-sub">按你的角色选一种，也可以组合。</p>
+          <h2 className="cm-h2">你是谁，就从哪里开始</h2>
+          <p className="cm-sub">楼宇业主、物业公司、地方政府和合作伙伴，各有一条路。可以只选一种，也可以组合。</p>
+
+          <Link className="cm-lead-way" href={LEAD.href}>
+            <figure><img src={LEAD.img} alt={LEAD.alt} loading="lazy" width={1600} height={1195} /></figure>
+            <div className="b">
+              <span className="who">{LEAD.who}<em>{LEAD.tag}</em></span>
+              <h3>{LEAD.h}</h3>
+              <p className="say">{LEAD.say}</p>
+              {LEAD.p.map((x) => <p key={x}>{x}</p>)}
+              <span className="go">{LEAD.cta} <Arrow s={14} /></span>
+            </div>
+          </Link>
+
           <ul className="cm-ways">
             {WAYS.map((w) => (
               <li key={w.k}>
                 <Link href={w.href}>
-                  <span className="tag">{w.tag}</span>
-                  <h3>{w.h}</h3>
-                  <p>{w.p}</p>
-                  <span className="fit">适合：{w.fit}</span>
-                  <span className="go">{w.cta} <Arrow s={13} /></span>
+                  <figure><img src={w.img} alt={w.alt} loading="lazy" width={1600} height={1073} /></figure>
+                  <div className="b">
+                    <span className="who">{w.who}</span>
+                    <h3>{w.h}</h3>
+                    <p>{w.p}</p>
+                    <span className="go">{w.cta} <Arrow s={13} /></span>
+                  </div>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="cm-ways__more">做楼宇集成或系统交付，想带着 FMClaw™ 去应标？<Link href="/partners">看生态伙伴 <Arrow s={13} /></Link></p>
+          <p className="cm-ways__more">只想换一家物业服务商？爱物管也直接提供 AI 物业服务。<Link href="/ai-service">了解 AI 物业服务 <Arrow s={13} /></Link></p>
         </div>
       </section>
 
