@@ -369,7 +369,7 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     title: "业主说一句话，工单自己建好、跟到办完",
     description: "自动建单派单、超时催办升级、完成后回访，反复报修自动标出来。",
     href: "/products/fmclaw/connectors/owner",
-    label: "看业主小程序与工单系统",
+    label: "看业主与租户小程序 · 工单系统",
   },
   "how-to-choose-property-billing-software": {
     title: "修完直接出账，欠费和应收应付自动分析",
@@ -400,7 +400,7 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     title: "业主说一句话，工单自己建好、跟到办完",
     description: "小程序和业主群都能报修，自动建单、催办、超时升级，满意度自动统计。",
     href: "/products/fmclaw/connectors/owner",
-    label: "看业主小程序与工单",
+    label: "看业主与租户小程序",
   },
   "how-to-choose-visitor-management-system": {
     title: "访客一句话邀请，哪个门禁点坏了系统先知道",

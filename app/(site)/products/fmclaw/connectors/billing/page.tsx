@@ -49,7 +49,7 @@ export default function Page() {
         { k: "多项目", before: "等各项目报上来，再汇总", after: "按项目、类别、账龄随时看" },
       ]}
       links={[
-        { title: "业主小程序与工单", body: "有偿维修办完直接出收费单；业主在同一个入口缴费、查账单。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "业主与租户小程序", body: "有偿维修办完直接出收费单；业主在同一个入口缴费、查账单。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
         { title: "停车", body: "月卡、临停收入自动入账，和物业费在一张账里。", href: "/products/fmclaw/connectors/parking", linkText: "停车场管理系统" },
         { title: "楼宇自控与表计", body: "水电表读数直接出账，不用人工抄录。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
       ]}

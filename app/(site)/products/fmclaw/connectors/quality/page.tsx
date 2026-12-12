@@ -50,7 +50,7 @@ export default function Page() {
         { k: "飞检", before: "出差到现场，一年几次", after: "远程拍照评分，想查就查" },
       ]}
       links={[
-        { title: "工单", body: "重要或紧急的问题直接生成工单，整改照片回传后再评一次分。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "重要或紧急的问题直接生成工单，整改照片回传后再评一次分。", href: "/products/fmclaw/connectors/owner", linkText: "业主与租户小程序" },
         { title: "服务感知", body: "哪些点位该做没做，自动安排人去复核，不用固定抽查。", href: "/products/fmclaw/connectors/sensing", linkText: "服务感知系统" },
         { title: "供应商结算", body: "评分按合同规则进入外包供应商考核和账单，人确认后生效。", href: "/solutions/vendor", linkText: "供应商对账" },
       ]}

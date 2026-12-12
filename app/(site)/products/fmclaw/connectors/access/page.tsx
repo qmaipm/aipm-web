@@ -67,7 +67,7 @@ export default function Page() {
         { k: "设备故障", before: "等业主刷不开门、投诉了才知道", after: "系统自动发现，直接派单" },
       ]}
       links={[
-        { title: "业主小程序", body: "访客邀请、开门都在业主的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "业主与租户小程序", body: "访客邀请、开门都在业主和租户的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
         { title: "停车", body: "访客车和访客一起登记，道闸自动放行、按规则计费。", href: "/products/fmclaw/connectors/parking", linkText: "停车场管理系统" },
         { title: "工单", body: "门禁点故障自动生成工单，派给工程人员，修好后自动核对设备状态。", href: "/products/fmclaw/connectors/owner", linkText: "看工单怎么跟进" },
       ]}

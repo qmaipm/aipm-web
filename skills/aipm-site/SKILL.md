@@ -224,6 +224,11 @@
       生成时传站内 4 张实景首屏做参考（solutions-hero、agent-ops-hero、smart-building-hero、ask-data-hero），出图后拼图比对 + 象限放大查文字/标识/车牌，
       角标「场景示意」。第 6 条的等距插画规范只适用于产品/场景概念图。
    8. 改公司页 CSS 时注意 `/company/master-plan` 共用 `page.css`（cm-kicker / cm-hero-en / cm-band / cm-h2 / cm-sub）；删 `public/company/*` 前先 grep 全站（`/team` 用 evt-*.webp，首页用 aw-site.webp）。
+9. **全站叫法跟着公司页走**（2026-12-12，验收见 `docs/TOOLBOX-1212-ACCEPTANCE.md`）：
+   1. 人看的地方写「楼宇与设施管理」，搜索层（title、keywords、FAQ 问句、/agents、行业模型名）保留「物业」词。首页 h1、首屏小字、页脚、分享图、IoT/机器人/团队结尾、llms.txt 首句已改。
+   2. 工具箱按「一栋楼的三件事」分四组：设施设备运维 / 物业服务 / 用户服务 / 经营管理。分组单一来源 `connectors/_systems.ts`，总页、子页面包屑、底部导航、`lib/nav.ts` 下拉顺序都跟它。新增系统先定归属组。
+   3. 「业主小程序与工单」显示名改为「业主与租户小程序」；owner 子页 title 保留原搜索词。改名后 `grep -rn 旧名 app lib` 清链接文字，dated 研究文章正文不改。
+   4. 长检查脚本（50+ 次页面加载）用 `setsid -f` 后台跑再轮询日志，前台会撞 2 分钟超时。
 8. **场景/案例互链必须带插图**:凡是链去 `/scenarios/*`、`/cases/*` 的互链卡,
    一律用 `_shared.tsx` 的 `ScenarioCards`(插图 + 标签 pill + 标题/描述/箭头),
    **禁止用纯图标 LinkCards 承载场景或案例链接**。平台层级互链(工具箱/控制台/
