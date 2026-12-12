@@ -227,14 +227,27 @@ export default function Page() {
             ))}
           </ul>
           <div className="cm-brain">
-            <div className="cm-brain__flow" aria-hidden="true">
-              <span>设施设备</span><span>物业服务</span><span>用户服务</span>
+            <div className="cm-brain__c">
+              <span className="cm-brain__k">FMClaw™ · 项目大脑</span>
+              <h3><span className="nb">三件事，</span><span className="nb">共用一个项目大脑</span></h3>
+              <ul className="cm-brain__in" aria-label="接入项目大脑的三件事">
+                <li>设施设备</li><li>物业服务</li><li>用户服务</li>
+              </ul>
+              <p className="cm-brain__say">告警派给谁、服务做没做到位、用户的诉求怎么办，由项目大脑来判断。</p>
+              <ul className="cm-brain__parts">
+                <li><b>行业数据本体</b><span>把设备、空间、人和工单对应起来，让 AI 读懂一个项目。</span></li>
+                <li><b>行业模型<em>国内首个</em></b><span>物业设施管理行业模型，启盟自研。研发完成，拥有自主知识产权。</span></li>
+              </ul>
+              <div className="cm-brain__foot">
+                <span className="lab">训练依据</span>
+                <span className="val">20 万 GB 已标注行业数据<i>·</i>七年现场积累</span>
+              </div>
+              <Link className="cm-link" href="/products/fmclaw/ontology">了解项目大脑 <Arrow s={13} /></Link>
             </div>
-            <div className="cm-brain__txt">
-              <h3>三件事，共用一个项目大脑</h3>
-              <p>项目大脑由两部分组成。行业数据本体把设备、空间、人和工单对应起来；行业模型负责理解现场、做出判断。</p>
-              <Link className="cm-link" href="/products/fmclaw/ontology">了解行业数据本体 <Arrow s={13} /></Link>
-            </div>
+            <figure className="cm-brain__fig">
+              <img src="/company/brain.webp" alt="三位同事在会议室大屏前讨论一张发光的知识网络图" loading="lazy" width={1248} height={832} />
+              <span className="cm-ph-note">场景示意</span>
+            </figure>
           </div>
         </div>
       </section>
