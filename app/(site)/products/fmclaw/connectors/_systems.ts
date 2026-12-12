@@ -7,11 +7,11 @@ export const HUB = "/products/fmclaw/connectors";
 
 export const GROUPS = [
   { id: "asset", tag: "资产", title: "设施设备运维", sub: "楼宇自控、能耗和消防设施的数据接进同一个平台。告警由智能体跟到处理完，能耗按楼层和设备看得清。",
-    img: "/products/fmclaw/toolbox/grp-asset.webp", alt: "两位工程师在楼宇运营中心的监控屏前查看设备运行情况" },
+    img: "/products/fmclaw/toolbox/grp-asset.webp", alt: "两位工程师在写字楼屋顶的空调机组旁，一人看平板，一人指着检修门" },
   { id: "service", tag: "资产和人之间", title: "物业服务", sub: "保洁、安保、工程共用一套点位传感器和智能工牌。派活、复核、考核用同一套标准。",
     img: "/products/fmclaw/toolbox/grp-service.webp", alt: "写字楼后勤走廊里，保安巡逻经过，保洁员推着工具车，墙上装着小型点位传感器" },
   { id: "people", tag: "人", title: "用户服务", sub: "楼里的企业和住户，一句话报修、邀请访客。停车和通行一起办好。",
-    img: "/products/fmclaw/toolbox/grp-people.webp", alt: "地下车库入口，道闸抬起放行访客车辆，租户在电梯厅旁用手机确认" },
+    img: "/products/fmclaw/toolbox/grp-people.webp", alt: "写字楼大堂里，租户拿着手机发语音，身后访客正通过闸机，前台在接待" },
   { id: "ops", tag: "经营", title: "经营管理", sub: "收费、报表、采购、合同。数据从上面三组系统里直接来，不用人导数、抄表。",
     img: "/products/fmclaw/toolbox/grp-ops.webp", alt: "物业经理和财务人员在会议室里对着纸质报表和笔记本电脑做月度复盘" },
 ] as const;
