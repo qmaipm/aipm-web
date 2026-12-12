@@ -53,7 +53,7 @@ export default function Home() {
             <div>
               <Link href="/solutions/smart-building" className="h-flash reveal"><em>智能体楼宇</em>已建的楼，交给智能体运营 <ArrowR s={13} /></Link>
               <p className="h-kicker reveal">物业与设施管理的 AI 操作系统</p>
-              <h1 className="reveal">让 AI 真正在<br />物业与设施管理里<span className="nb">干活</span></h1>
+              <h1 className="reveal">让 AI 真正在<br />楼宇与设施管理里<span className="nb">干活</span></h1>
               <p className="h-note reveal">
                 不是再加一个工具，而是把巡检、工单、客服、品质、结算等运营工作，一件件交给 AI。
               </p>
