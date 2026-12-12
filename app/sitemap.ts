@@ -119,7 +119,7 @@ const UPDATED: Record<string, string> = {
   "/products/fmclaw/connectors/parking": "2026-12-08",
   "/products/fmclaw/connectors/building": "2026-12-08",
   "/partners/smart-building": "2026-12-08",
-  "/company": "2026-12-08",
+  "/company": "2026-12-12",
   "/scenarios/reconciliation": "2026-12-08",
   "/scenarios/dispatch": "2026-12-08",
 };
