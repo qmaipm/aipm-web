@@ -1,4 +1,5 @@
-// 工具箱 · 系统子页共用模板（2026-10-27）。5 个子页同一结构，改一处全部生效：
+// 工具箱 · 系统子页共用模板（2026-10-27）。16 个子页同一结构，改一处全部生效。
+// 2026-12-12：面包屑中段显示所属分组（设施设备运维 / 物业服务 / 用户服务 / 经营管理）；「一套感知」段按 sensing 标记显示。
 // 首屏 → 是什么（可整段引用）→ 常见问题 → 常用功能 → AI 多做的 →（现场管理组：一套感知共用）→ 对照 → 联动 → 界面/案例 → 怎么开通 → FAQ → 其他系统。
 // 文案原则：用客户的叫法；只写已有能力；外部数据注明来源；数字只用 SEO-GEO-STRATEGY §4a 白名单。
 import Link from "next/link";
@@ -10,7 +11,7 @@ import {
   SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolTable, SolFigure, SolCases, SolMore, SolEnd,
 } from "../../../solutions/_tpl/Sol";
 import { HubDiagram, EvidenceChain } from "../../../solutions/_tpl/Diagrams";
-import { HUB, GROUPS, SYSTEMS, sysHref, type SysSlug } from "./_systems";
+import { HUB, GROUPS, SYSTEMS, SOLS, USED_IN, sysHref, groupOf, groupHref, usesSensing, type SysSlug } from "./_systems";
 import "./sys.css";
 
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
@@ -54,6 +55,7 @@ export function SysPage(p: SysProps) {
     ],
   };
   const others = SYSTEMS.filter((s) => s.slug !== p.slug);
+  const grp = groupOf(p.slug);
 
   return (
     <SolPage>
@@ -61,7 +63,7 @@ export function SysPage(p: SysProps) {
 
       <SolHero
         crumbRoot={{ href: HUB, label: "工具箱 · AI 物业管理系统" }}
-        crumb={sys.name}
+        crumb={`${grp.title} · ${sys.name}`}
         title={p.hero.title}
         lead={p.hero.lead}
         cta={{ href: `/contact?intent=demo&from=${path}`, label: "预约演示" }}
@@ -85,7 +87,7 @@ export function SysPage(p: SysProps) {
         <SolSteps items={p.ai} />
       </SolSection>
 
-      {sys.group === "field" && (
+      {usesSensing(p.slug) && (
         <SolSection title="一套感知，保洁、工程、安保共用"
           sub="不用每个工种各装一套。点位传感器装一次，每个人戴一张智能工牌，同一份记录同时用在下面几个系统里。">
           <SolCols items={[
@@ -111,7 +113,8 @@ export function SysPage(p: SysProps) {
       )}
 
       <SolSection title="和传统做法比" tone={p.extra ? "mist" : undefined}>
-        <SolCompare labels={["传统做法", "AI 物业管理系统"]} rows={p.compare} />
+        {/* 2026-12-12 二改：楼宇系统和物业系统分开比，设施设备运维组对照「传统楼宇系统」，其余对照「传统物业系统」。 */}
+        <SolCompare labels={[grp.id === "asset" ? "传统楼宇系统" : "传统物业系统", "加了 AI 之后"]} rows={p.compare} />
       </SolSection>
 
       <SolSection title="和其他系统连在一起" tone={p.extra ? undefined : "mist"}
@@ -137,6 +140,13 @@ export function SysPage(p: SysProps) {
           <SolCases items={p.cases} />
         </SolSection>
       )}
+
+      {/* 2026-12-08：系统是产品，解决方案是组合。数据来自 _systems.ts USED_IN， */}
+      <SolSection id="solutions" title="用在哪些解决方案" tone={p.cases && p.cases.length > 0 ? undefined : "mist"}
+        sub={<>{sys.name}可以单独开通，也是下面几个解决方案的一部分。</>}>
+        <SolCols items={USED_IN[p.slug].map((u) => ({ meta: SOLS[u.sol].who, title: SOLS[u.sol].label, body: u.role, href: SOLS[u.sol].href }))} />
+        <SolMore>全部方案见 <Link href="/solutions">智能体解决方案</Link>。</SolMore>
+      </SolSection>
 
       <SolSection title="已有系统怎么办，怎么开通">
         <EvidenceChain
@@ -164,7 +174,7 @@ export function SysPage(p: SysProps) {
             if (!list.length) return null;
             return (
               <div key={g.id}>
-                <p className="h">{g.title}</p>
+                <p className="h"><Link href={groupHref(g.id)}>{g.title}</Link></p>
                 <ul>{list.map((s) => <li key={s.slug}><Link href={sysHref(s.slug)}>{s.name}</Link></li>)}</ul>
               </div>
             );

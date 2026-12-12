@@ -76,7 +76,7 @@ export default function Page() {
         <b>更懂他：</b>系统带出业主的历史记录，客服不用让业主重复解释；管理者每天能看到工单量、处理时长、超时率和满意度，哪类问题最多、哪个环节最慢，一眼看出来，可以提前处理。
       </p>
       <p>
-        这三件事的做法，见 <Link href="/products/fmclaw/connectors/owner">业主小程序与物业工单系统</Link>；客服团队怎么随之调整，见 <Link href="/solutions/customer">报事报修与投诉</Link>。
+        这三件事的做法，见 <Link href="/products/fmclaw/connectors/owner">报事报修 · 业主小程序</Link>与<Link href="/products/fmclaw/connectors/workorder">物业工单系统</Link>；客服团队怎么随之调整，见 <Link href="/solutions/customer">报事报修与投诉</Link>。
       </p>
 
       <h2>五、自查清单</h2>

@@ -63,7 +63,7 @@ export default function Page() {
       ]}
       links={[
         { title: "安保巡更", body: "安保兼做消防巡查时，同一张工牌、同一条路线，巡更和防火巡查记录一起出。", href: "/products/fmclaw/connectors/patrol", linkText: "安保巡更系统" },
-        { title: "工单", body: "隐患自动生成工单，派给工程或保洁，整改完成后写回巡查记录。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "隐患自动生成工单，派给工程或保洁，整改完成后写回巡查记录。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
         { title: "楼宇与消防设备", body: "消防泵、报警主机等设备数据接入后，异常和巡查记录放在一起看。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
       ]}
       cases={[

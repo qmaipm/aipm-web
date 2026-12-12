@@ -74,7 +74,7 @@ export default function Page() {
       links={[
         { title: "门禁与访客", body: "业主邀请访客时一起登记车牌，访客车到了自动放行、按规则计费。", href: "/products/fmclaw/connectors/access", linkText: "门禁与访客系统" },
         { title: "收费", body: "临停、月卡收入自动入账，和物业费在同一张账里。", href: "/products/fmclaw/connectors/billing", linkText: "物业收费系统" },
-        { title: "工单", body: "道闸故障、车牌识别异常自动生成工单，派给工程人员。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "道闸故障、车牌识别异常自动生成工单，派给工程人员。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
       ]}
       reads={[{ href: "/insights/parking-daily-report-template", title: "停车场日报怎么写？每天必看的五项数据（附模板）" }, { href: "/insights/parking-fee-evasion-prevention", title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理" }]}
       serviceDesc="停车场管理系统：车牌识别、道闸、临停计费、月卡、访客车；AI 每天自动生成停车日报发给项目经理，含收费、进出流量、在场车辆、长时间停放与违规抬杆。"

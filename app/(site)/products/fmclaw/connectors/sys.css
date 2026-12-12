@@ -78,3 +78,78 @@
 .sys-split__bounds li{padding:16px 0;border-top:1px solid var(--s-ink);font-size:15px;line-height:1.7;color:var(--s-ink-2)}
 .sys-split__bounds b{display:block;margin-bottom:4px;font-size:15.5px;color:var(--s-ink)}
 @media(max-width:760px){.sys-split{margin-top:40px;padding-top:28px}.sys-split__bounds{grid-template-columns:1fr}.sys-split__bounds li{border-top-color:var(--s-line)}}
+
+/* ---------- 2026-12-12 总页：四组照片卡（设施设备运维 / 物业服务 / 用户服务 / 经营管理），点击跳到组锚点 ---------- */
+.sys-map{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sys-map a{display:flex;flex-direction:column;height:100%;color:var(--s-ink);text-decoration:none}
+.sys-map figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--s-mist)}
+.sys-map img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .35s}
+.sys-map a:hover img{transform:scale(1.03)}
+.sys-map .ph{position:absolute;right:8px;bottom:8px;font-size:11px;line-height:1;padding:4px 7px;border-radius:4px;color:#fff;background:rgba(7,15,13,.48);letter-spacing:.04em}
+.sys-map .tag{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--s-mut)}
+.sys-map h3{margin:4px 0 0;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+.sys-map .cnt{margin-top:4px;font-size:14px;color:var(--s-ink-2)}
+.sys-map a:hover h3{color:var(--s-blue,#0058CC)}
+@media(max-width:980px){.sys-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
+@media(max-width:480px){.sys-map h3{font-size:18px}}
+
+.sys-grp{scroll-margin-top:96px}
+.sys-grp__tag{display:block;margin-bottom:6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--s-blue,#0058CC)}
+.sys-list>li.is-sol .k{color:var(--s-blue,#0058CC)}
+.sys-nav2 .h a{color:inherit}
+.sys-nav2 .h a:hover{color:var(--s-blue,#0058CC)}
+
+/* ---------- 2026-12-12 二改 总页：楼宇系统 / 物业系统两张对照卡 ----------
+   两类系统不放一张表比；每张卡：标签 → 谁在用 → 一句话 → 以前/现在小示意 → 三行对照 → 链接。
+   示意只用描边和单一强调色，无图标、无渐变。 */
+.sys-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.sys-vs__card{display:flex;flex-direction:column;min-width:0;padding:32px 30px 28px;background:#fff;border:1px solid var(--s-line);border-radius:14px}
+.sys-vs__tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--s-blue,#0058CC);letter-spacing:.02em}
+.sys-vs__who{margin:6px 0 0;font-size:13.5px;color:var(--s-mut)}
+.sys-vs__card h3{margin:12px 0 22px;font-size:clamp(20px,2.1vw,24px);font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--s-ink)}
+.sys-vs__fig{display:grid;gap:10px;margin:0 0 22px}
+.sys-vs__row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;align-items:center;padding:16px;border-radius:10px;background:var(--s-mist,#F5F7FA)}
+.sys-vs__row.is-after{background:#EEF4FC}
+.sys-vs__row .lb{font-size:13px;font-weight:700;color:var(--s-mut)}
+.sys-vs__row.is-after .lb{color:var(--s-blue,#0058CC)}
+.sys-vs__row .nt{grid-column:2;font-size:13.5px;line-height:1.55;color:var(--s-ink-2)}
+.sys-vs .n{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:4px 10px;border:1px solid #C9D3E0;border-radius:7px;background:#fff;font-size:13px;font-weight:600;line-height:1.3;color:var(--s-ink);white-space:nowrap}
+.sys-vs .n i{font-style:normal;font-size:11.5px;font-weight:500;color:var(--s-mut)}
+.sys-vs .n.is-ai{border-color:var(--s-blue,#0058CC);background:var(--s-blue,#0058CC);color:#fff}
+.sys-vs .n.is-out{border-color:var(--s-blue,#0058CC);color:var(--s-blue,#0058CC)}
+.sys-vs .n.is-person{border-style:dashed}
+.sys-vs .vs-silo{display:flex;flex-wrap:wrap;gap:6px}
+.sys-vs .vs-flow,.sys-vs .vs-join{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sys-vs .vs-srcs{display:grid;grid-template-columns:repeat(2,auto);gap:4px}
+.sys-vs .vs-srcs .n{min-height:24px;padding:2px 8px;font-size:12px}
+.sys-vs .ar{position:relative;display:inline-flex;align-items:center;padding:0 14px 0 2px;font-size:12px;color:var(--s-mut);white-space:nowrap}
+.sys-vs .ar::after{content:"→";position:absolute;right:0;color:var(--s-mut)}
+.sys-vs .ar.is-short{padding:0 12px 0 0}
+.sys-vs .is-after .ar,.sys-vs .is-after .ar::after{color:var(--s-blue,#0058CC)}
+.sys-vs__tbl{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+.sys-vs__tbl th,.sys-vs__tbl td{padding:10px 8px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--s-line)}
+.sys-vs__tbl thead th{font-size:12.5px;font-weight:600;color:var(--s-mut);border-bottom-color:var(--s-ink)}
+.sys-vs__tbl tbody th{width:4.5em;font-weight:700;color:var(--s-ink)}
+.sys-vs__tbl td{color:var(--s-ink-2)}
+.sys-vs__tbl td:last-child{color:var(--s-ink);font-weight:600}
+.sys-vs__go{align-self:flex-start;margin-top:auto;padding-top:20px;font-size:15px;font-weight:600;color:var(--s-blue,#0058CC)}
+.sys-vs__go:hover{text-decoration:underline}
+@media(max-width:960px){.sys-vs{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .sys-vs__card{padding:24px 18px 22px}
+  .sys-vs__row{grid-template-columns:1fr;padding:14px}
+  .sys-vs__row .nt{grid-column:1}
+  .sys-vs .ar{white-space:normal}
+  .sys-vs__tbl{font-size:13.5px}
+}
+
+/* ---------- 2026-12-12 二改 总页：在用的软件和设备，楼宇系统 / 物业系统两栏 ---------- */
+.sys-cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.sys-cat section{min-width:0;border-top:1px solid var(--s-ink)}
+.sys-cat h3{margin:16px 0 4px;font-size:18px;font-weight:700;color:var(--s-ink)}
+.sys-cat dl{margin:0}
+.sys-cat dl>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--s-line)}
+.sys-cat dt{font-size:13.5px;font-weight:600;color:var(--s-mut);line-height:1.7}
+.sys-cat dd{margin:0;font-size:15px;line-height:1.7;color:var(--s-ink-2)}
+@media(max-width:860px){.sys-cat{grid-template-columns:1fr}}
+@media(max-width:480px){.sys-cat dl>div{grid-template-columns:1fr;gap:2px}}
