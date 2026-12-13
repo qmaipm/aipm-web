@@ -271,6 +271,8 @@
   .spt-table,.spt-table tbody,.spt-table tr,.spt-table th,.spt-table td{display:block;width:100%}
   .spt-table{border:none;background:none;border-radius:0}
   .spt-table thead{display:none}
+  .spt-table{display:flex;flex-direction:column}
+  .spt-table caption{display:block;order:2;width:100%;padding-top:12px}
   .spt-table tbody{display:flex;flex-direction:column;gap:10px}
   .spt-table tr{padding:16px;border:1px solid var(--s-line);border-radius:var(--s-r);background:#fff}
   .spt-table th,.spt-table td{padding:0;border:none}

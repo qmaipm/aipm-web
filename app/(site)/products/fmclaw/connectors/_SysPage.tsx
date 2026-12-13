@@ -31,6 +31,8 @@ export type SysProps = {
   /** 2026-12-07：同一份数据，物业公司与业主两种用法（门禁、停车、楼宇自控）。 */
   uses?: { rows: { k: string; pm: ReactNode; owner: ReactNode }[]; more?: ReactNode };
   compare: { k: string; before: ReactNode; after: ReactNode }[];
+  /** 对照表左列名，默认按组：设施设备运维「传统楼宇系统」，其余「传统物业系统」。 */
+  compareLabel?: string;
   links: { title: string; body: ReactNode; href?: string; linkText?: string }[];
   ui?: { src: string; alt: string; caption: string; w: number; h: number };
   cases?: { scene: string; result: ReactNode; href: string }[];
@@ -93,7 +95,7 @@ export function SysPage(p: SysProps) {
           <SolCols items={[
             { title: "点位传感器装一次", body: "装在卫生间、机房、消防点位、巡更点这些服务点位上，无需布线，所有工种共用。" },
             { title: "每人一张智能工牌", body: "已经给保洁布了点位的项目，安保、工程加工牌就能用；反过来也一样。" },
-            { title: "一份记录，多处用", body: "同一份点位记录，同时用于保洁达标、巡更、消防巡查、品质复核和工时核算。", ...(p.slug === "sensing" ? {} : { href: sysHref("sensing"), linkText: "服务感知系统" }) },
+            { title: "一份记录，多处用", body: "同一份点位记录，同时用于保洁达标、巡更、设备巡检的人单合一、消防巡查、品质复核和工时核算。", ...(p.slug === "sensing" ? {} : { href: sysHref("sensing"), linkText: "服务感知系统" }) },
           ]} />
         </SolSection>
       )}
@@ -114,7 +116,7 @@ export function SysPage(p: SysProps) {
 
       <SolSection title="和传统做法比" tone={p.extra ? "mist" : undefined}>
         {/* 2026-12-12 二改：楼宇系统和物业系统分开比，设施设备运维组对照「传统楼宇系统」，其余对照「传统物业系统」。 */}
-        <SolCompare labels={[grp.id === "asset" ? "传统楼宇系统" : "传统物业系统", "加了 AI 之后"]} rows={p.compare} />
+        <SolCompare labels={[p.compareLabel ?? (grp.id === "asset" ? "传统楼宇系统" : "传统物业系统"), "加了 AI 之后"]} rows={p.compare} />
       </SolSection>
 
       <SolSection title="和其他系统连在一起" tone={p.extra ? undefined : "mist"}

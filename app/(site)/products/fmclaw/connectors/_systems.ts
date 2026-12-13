@@ -33,7 +33,7 @@ export const GROUPS = [
 
 export const SYSTEMS = [
   { group: "asset", slug: "building", ai: ["数据接入不换设备", "同比环比自动分析", "异常直接变工单"], name: "楼宇自控与设备能耗", full: "楼宇自控与设备能耗系统", line: "设备数据接进来，漏水这类异常直接变工单", img: "/scene/iot-plant.webp", alt: "工程人员在水泵房检查设备" },
-  { group: "asset", slug: "equipment", sensing: true, ai: ["一物一码，台账自己长全", "巡检单按计划自动派出", "读数拍照识别，异常提前预警"], name: "设施设备管理", full: "设施设备管理系统", line: "台账、巡检、保养、维修，一台设备一份完整记录", img: "/products/fmclaw/toolbox/sys-equipment.webp", alt: "工程师在水泵房用手机扫描水泵上的设备标签" },
+  { group: "asset", slug: "equipment", sensing: true, ai: ["无感人单合一，不到场填不了单", "读数和异常由 AI 判断", "二维码是设备的病历卡"], name: "设施设备管理", full: "设施设备管理系统", line: "人在现场，巡检单才打得开；读数和判断交给 AI", img: "/products/fmclaw/toolbox/sys-equipment.webp", alt: "工程师佩戴智能工牌走进水泵房，门边墙上装着点位传感器" },
   { group: "asset", slug: "video", ai: ["AI 先看一遍预警", "误报滤掉，看得更准", "确认的直接派单"], name: "视频监控 AI 预警", full: "视频监控 AI 智能预警", line: "以前预警要人一条条看，现在 AI 帮你看，看得更准", img: "/products/fmclaw/toolbox/sys-video.webp", alt: "写字楼大堂天花板上的监控摄像头下，保安看着手机快步赶往现场" },
   { group: "asset", slug: "fire-patrol", sensing: true, ai: ["每次巡查自动生成记录", "停留时长证明真的看过", "隐患拍照直接派单"], name: "消防巡查系统", full: "消防巡查系统", line: "每日、每 2 小时的防火巡查，记录自动生成、拿得出手", img: "/scene/sc-fire.webp", alt: "保安在楼梯间检查消火栓箱" },
 
@@ -108,7 +108,7 @@ export type SolKey = keyof typeof SOLS;
 /** 每个系统用在哪些方案，以及在方案里承担哪一段。 */
 export const USED_IN: Record<SysSlug, { sol: SolKey; role: string }[]> = {
   equipment: [
-    { sol: "inspection", role: "巡检单按计划派出，人到现场才能填，读数拍照识别。" },
+    { sol: "inspection", role: "服务感知做无感人单合一，读数和异常由 AI 判断。" },
     { sol: "pcEng", role: "台账、巡检、保养、维修在一张表里，工程部不用几套系统来回切。" },
     { sol: "smartBuilding", role: "楼宇自控报上来的数据和人工巡检记录放在一起看。" },
     { sol: "ownAsset", role: "企业自用楼的设施部门，按设备看维保和维修记录。" },
