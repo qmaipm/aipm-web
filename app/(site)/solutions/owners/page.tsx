@@ -62,7 +62,7 @@ const DEPTS: Dept[] = [
     alt: "月度服务评审会上，业主方后勤负责人看着打印出来的报告，物业项目经理在对面讲解",
     lede: "定标准、看结果、做考核和结算。不用天天盯现场。",
     gets: ["每个点位的服务频次和时长，物业公司做没做够一目了然", "照片按同一标准评分，问题划到责任方，整改有时限", "月度考核直接用记录算，结算依据双方都认"],
-    links: [{ href: "/solutions/property-service-oversight", label: "物业服务监督与考核" }, { href: `${C}/sensing`, label: "服务感知" }, { href: "/solutions/inspection", label: "设备巡检" }],
+    links: [{ href: "/solutions/property-service-oversight", label: "物业服务监督与考核" }, { href: `${C}/space`, label: "服务标准与点位" }, { href: `${C}/equipment`, label: "设施设备管理" }],
   },
   {
     id: "it", no: "02", t: "信息化部", alias: "也叫信息中心、网络中心、智慧园区部", img: "/solutions/owners-it.webp",

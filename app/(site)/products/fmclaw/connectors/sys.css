@@ -153,3 +153,14 @@
 .sys-cat dd{margin:0;font-size:15px;line-height:1.7;color:var(--s-ink-2)}
 @media(max-width:860px){.sys-cat{grid-template-columns:1fr}}
 @media(max-width:480px){.sys-cat dl>div{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- 2026-12-13 四改 总页：物业服务组分「业务系统 / 共用底座」两层 ----------
+   层名用小号灰字，不加色块；底座层整体收在浅底卡里，和上面的业务系统在视觉上分开。 */
+.sys-layer{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--s-mut)}
+.sys-grp>p+.sys-layer{margin-top:4px}
+.sys-base-layer{margin-top:28px;padding:22px 26px 6px;border-radius:14px;background:var(--s-mist,#F4F7F6)}
+.sys-base-layer .sys-layer{margin-top:0}
+.sys-layer__note{margin:-4px 0 12px;max-width:44em;font-size:14.5px;line-height:1.7;color:var(--s-ink-2)}
+.sys-base-layer .sys-list{border-top-color:var(--s-line)}
+.sys-base-layer .sys-list>li:last-child{border-bottom:none}
+@media(max-width:560px){.sys-base-layer{padding:18px 16px 2px}}

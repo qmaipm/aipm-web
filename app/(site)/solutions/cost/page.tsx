@@ -61,7 +61,7 @@ export default function Page() {
         <HandoffLane
           label="人员成本流程：编制测算、排班、考勤、算薪；过去岗位接力，现在智能体全程参与"
           steps={LANE}
-          caption={<>相关系统：<Link href="/products/fmclaw/connectors/space">空间与服务标准</Link> · <Link href="/products/fmclaw/connectors/workforce">工时与考勤排班</Link> · <Link href="/solutions/payroll">人员薪酬</Link></>}
+          caption={<>相关系统：<Link href="/products/fmclaw/connectors/space">服务标准与点位</Link> · <Link href="/products/fmclaw/connectors/workforce">工时与考勤排班</Link> · <Link href="/solutions/payroll">人员薪酬</Link></>}
         />
       </SolSection>
 

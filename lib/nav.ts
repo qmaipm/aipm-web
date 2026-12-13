@@ -29,16 +29,18 @@ export const MENU: MenuItem[] = [
             label: "工具箱 · 楼宇与物业系统", href: "/products/fmclaw/connectors",
             links: [
               // 2026-12-12 二改（用户批准）：下拉太长，只放搜索量最高的 7 个系统，其余进「更多」（工具箱总览，按四组列全）。
-              // 排序依据搜索意图：工单 > 楼宇自控 > 视频监控 > 保洁管理 > 收费 > 停车 > 门禁访客。
+              // 排序依据搜索意图：工单 > 楼宇自控 > 设备管理 > 视频监控 > 保洁管理 > 收费 > 停车 > 门禁访客。
+              // 2026-12-13 四改：加「设备管理」（设备巡检系统、维保管理系统联想以找软件为主），下拉 8 项 +「更多」。
               // 2026-12-13：名称改「楼宇与物业系统」（总页已拆两类）；保洁管理进下拉（百度联想采购意图明显），消防巡查联想以记录表模板为主，移入「更多」。
               { label: "工单系统", href: "/products/fmclaw/connectors/workorder" },
               { label: "楼宇自控", href: "/products/fmclaw/connectors/building" },
+              { label: "设备管理", href: "/products/fmclaw/connectors/equipment" },
               { label: "视频监控", href: "/products/fmclaw/connectors/video" },
               { label: "保洁管理", href: "/products/fmclaw/connectors/cleaning" },
               { label: "收费", href: "/products/fmclaw/connectors/billing" },
               { label: "停车", href: "/products/fmclaw/connectors/parking" },
               { label: "门禁访客", href: "/products/fmclaw/connectors/access" },
-              { label: "更多 17 个系统 →", href: "/products/fmclaw/connectors" },
+              { label: "更多 18 个系统 →", href: "/products/fmclaw/connectors" },
             ],
           },
           { label: "控制台", href: "/products/fmclaw/agent-runtime", small: "权限、运行、审计与人工接管" },
@@ -90,8 +92,9 @@ export const MENU: MenuItem[] = [
             { label: "业主小程序", href: "/products/fmclaw/connectors/owner" },
           ] },
           { label: "工程部", href: "/solutions/property-companies#engineering", links: [
+            { label: "设施设备管理", href: "/products/fmclaw/connectors/equipment" },
+            { label: "楼宇自控", href: "/products/fmclaw/connectors/building" },
             { label: "设备巡检", href: "/solutions/inspection" },
-            { label: "楼宇自控与能耗", href: "/products/fmclaw/connectors/building" },
           ] },
           { label: "秩序维护部", href: "/solutions/property-companies#security", links: [
             { label: "视频监控", href: "/products/fmclaw/connectors/video" },

@@ -283,7 +283,7 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     title: "每个点位做什么、几次，做没做够自动核",
     description: "标准和频次落到每个服务点位，点位记录和计划逐点比对。",
     href: "/products/fmclaw/connectors/space",
-    label: "看空间与服务标准",
+    label: "看服务标准与点位",
   },
   "security-guard-shift-schedule": {
     title: "排班、考勤、巡逻用同一份数据",
@@ -457,10 +457,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "预约演示",
   },
   "how-to-stop-equipment-inspection-going-through-motions": {
-    title: "把你的一条巡检路线拿来核一遍",
-    description: "选一类故障最多的设备，先并行跑两周，看真实达标率是多少。不换系统。",
-    href: "/contact?intent=demo&from=insights/inspection",
-    label: "预约演示",
+    title: "台账、巡检、保养、维修，一台设备一份完整记录",
+    description: "人到设备旁才能填巡检单，读数拍照由 AI 识别，异常提前预警。先拿一类故障最多的设备跑两周。",
+    href: "/products/fmclaw/connectors/equipment",
+    label: "看设施设备管理系统",
   },
   "property-project-assessment-data": {
     title: "先把已知资料填进去",

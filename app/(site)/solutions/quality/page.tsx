@@ -54,7 +54,7 @@ export default function Page() {
         <HandoffLane
           label="服务品质流程：定标准、管执行、评质量、做优化；过去部门接力，现在智能体全程参与"
           steps={LANE}
-          caption={<>相关系统：<Link href="/products/fmclaw/connectors/space">空间与服务标准</Link> · <Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/products/fmclaw/connectors/quality">品质巡查</Link> · <Link href="/products/fmclaw/connectors/reports">报表</Link></>}
+          caption={<>相关系统：<Link href="/products/fmclaw/connectors/space">服务标准与点位</Link> · <Link href="/products/fmclaw/connectors/sensing">服务感知</Link> · <Link href="/products/fmclaw/connectors/quality">品质巡查</Link> · <Link href="/products/fmclaw/connectors/reports">报表</Link></>}
         />
       </SolSection>
 

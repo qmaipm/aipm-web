@@ -39,7 +39,7 @@ export default function Page() {
       base={["保洁点位与区域台账", "排班与作业计划", "巡检与质检记录", "保洁工单与整改", "耗材领用", "供应商考核与结算"]}
       aiImg={{ src: "/scene/robot-cleaner.webp", alt: "清洁机器人与保洁员在办公走廊里同时作业" }}
       ai={[
-        { title: "点位和频次一次排好", body: <>按空间类型和服务档次，自动给每个点位匹配保洁标准和频次，算出要多少人、怎么排班。见 <Link href="/products/fmclaw/connectors/space">空间与服务标准</Link>。</> },
+        { title: "点位和频次一次排好", body: <>按空间类型和服务档次，自动给每个点位匹配保洁标准和频次，算出要多少人、怎么排班。见 <Link href="/products/fmclaw/connectors/space">服务标准与点位</Link>。</> },
         { title: "每次保洁都有记录", body: "点位传感器加智能工牌，记录谁、几点到、做了多久。漏做、停留过短的点位每天自动列出。" },
         { title: "照片 AI 评分，漏做自动派单", body: <>现场谁拍照都行，AI 按同一标准评分、分清责任；不达标的直接派单整改，整改后再评一次。见 <Link href="/products/fmclaw/connectors/quality">品质巡查与飞行检查</Link>。</> },
         { title: "人和机器人排进同一张时间表", body: "清洁机器人接夜间和高频的重复工序，人负责边角、突发和深度保洁，作业记录放在一起看。" },
