@@ -1,4 +1,4 @@
-// 工具箱 · AI 物业管理系统：系统清单（总页列表、子页底部导航、导航菜单共用）。
+// 工具箱 · 楼宇与物业系统（搜索层叫 AI 物业管理系统）：系统清单（总页列表、子页底部导航、导航菜单共用）。
 // 2026-10-28 分三组：核心系统 / 现场管理 / 经营管理。docs/MGMT-SYSTEMS-PLAN.md
 // 2026-12-12 改为按一栋楼的三件事分组（与 /company「我们做什么」一致），再加经营管理：
 //   设施设备运维（资产）/ 物业服务（资产和人之间）/ 用户服务（人）/ 经营管理。验收见 docs/TOOLBOX-1212-ACCEPTANCE.md。
@@ -6,6 +6,10 @@
 // 2026-12-12 二改：设施设备运维加「视频监控 AI 智能预警」（只写 AI 帮人看、看得更准，不写实时、不写技术细节）；
 //   物业服务加「工单系统」排第一（枢纽：报修、告警、预警、巡查隐患都进同一个工单池）；owner 回到报事报修。共 16 个。
 //   智能水电、智能照明不单列：楼宇自控页已覆盖照明控制与水电表能耗，抄表类搜索的对手是硬件厂（见 docs/SYSTEM-PLUS-AI-PLAN.md）。
+// 2026-12-13：物业服务加「保洁管理系统」排第二（工单之后），共 17 个。依据百度联想 2026-12-13（docs/research-data/baidu-suggest-cleaning-2026-12-13.json）：
+//   保洁管理系统 → 免费 / 报价 / app / 软件 / 有哪些，物业保洁管理系统、保洁考核系统、保洁巡检系统、保洁工单系统都带「有哪些 / app」，
+//   采购意图明显；此前站内没有以「保洁」命名的系统页，相关能力散在服务感知、品质巡查、空间标准三页。保洁是人数最多的工种。
+//   导航名同步改为「工具箱 · 楼宇与物业系统」（总页已拆楼宇系统 / 物业系统两类），title、FAQ、LD 仍保留「AI 物业管理系统」。
 export const HUB = "/products/fmclaw/connectors";
 
 export const GROUPS = [
@@ -25,6 +29,7 @@ export const SYSTEMS = [
   { group: "asset", slug: "fire-patrol", sensing: true, ai: ["每次巡查自动生成记录", "停留时长证明真的看过", "隐患拍照直接派单"], name: "消防巡查系统", full: "消防巡查系统", line: "每日、每 2 小时的防火巡查，记录自动生成、拿得出手", img: "/scene/sc-fire.webp", alt: "保安在楼梯间检查消火栓箱" },
 
   { group: "service", slug: "workorder", ai: ["报修、告警、隐患都进一个工单池", "自动派单、催办、超时升级", "复核之后再关单"], name: "工单系统", full: "物业工单系统", line: "所有要处理的事都进同一个工单池，派到人、跟到底", img: "/products/fmclaw/toolbox/sys-workorder.webp", alt: "工程师背着工具包看着手机接单出发，身后服务中心的主管在电脑前派单" },
+  { group: "service", slug: "cleaning", sensing: true, ai: ["点位和频次一次排好", "每次保洁都有记录", "照片 AI 评分，漏做自动派单"], name: "保洁管理系统", full: "物业保洁管理系统", line: "保洁做没做、做得好不好，一套系统看清楚", img: "/scene/cl-office.webp", alt: "保洁员清晨在办公区擦拭玻璃隔断" },
   { group: "service", slug: "sensing", sensing: true, ai: ["服务做没做、谁做的、做了多久", "保洁、工程、安保共用一套", "按点位还原巡逻和作业路线"], name: "服务感知系统", full: "服务感知系统（人员轨迹管理）", line: "不盯人在哪，只看服务做没做、谁做的、做了多久", img: "/scene/sv-badge.webp", alt: "保洁员佩戴工牌在写字楼卫生间擦洗台面" },
   { group: "service", slug: "patrol", sensing: true, ai: ["每个巡更点停留多久都有数", "漏巡、停留过短自动列出", "发现隐患直接派单"], name: "安保巡更系统", full: "安保巡更系统", line: "不只证明到过，还能看出停了多久、看没看", img: "/scene/pt-garage.webp", alt: "保安夜间在地下车库巡逻并打开消火栓箱检查" },
   { group: "service", slug: "quality", sensing: true, ai: ["按档次和空间自动匹配标准", "问题自动划分责任", "飞行检查拍照就能做"], name: "品质巡查与飞行检查", full: "品质巡查与飞行检查系统", line: "现场谁拍照都行，AI 按同一把尺子打分、分清责任", img: "/scene/qa-photo.webp", alt: "保洁员用手机拍摄刚清洁好的洗手台" },
@@ -61,6 +66,7 @@ export const sysHref = (slug: string) => `${HUB}/${slug}`;
 // 只链已上线的方案页；锚点与 lib/nav.ts 部门锚点一致。
 export const SOLS = {
   cust: { href: "/solutions/customer", label: "报事报修与投诉", who: "物业公司" },
+  pcEnv: { href: "/solutions/property-companies#environment", label: "环境部怎么用", who: "物业公司" },
   pcSec: { href: "/solutions/property-companies#security", label: "秩序维护部怎么用", who: "物业公司" },
   pcFin: { href: "/solutions/property-companies#finance", label: "财务与经营部怎么用", who: "物业公司" },
   pcIt: { href: "/solutions/property-companies#it", label: "信息化部怎么用", who: "物业公司" },
@@ -95,6 +101,12 @@ export const USED_IN: Record<SysSlug, { sol: SolKey; role: string }[]> = {
     { sol: "smartBuilding", role: "设备告警自动成单，数据恢复才关单。" },
     { sol: "optimization", role: "工单量、时长、超时率写进日报，复盘直接用。" },
     { sol: "askData", role: "哪个项目超时多，管理层一句话就能查。" },
+  ],
+  cleaning: [
+    { sol: "pcEnv", role: "点位、频次、作业记录和质检放在一起，环境部一张表管住。" },
+    { sol: "oversight", role: "业主按保洁记录和评分考核外包，不再只靠抽查。" },
+    { sol: "subcontract", role: "多家保洁供应商用同一把尺子核量结算。" },
+    { sol: "assessment", role: "保洁照片由 AI 按同一标准评分，问题划到责任方。" },
   ],
   owner: [
     { sol: "cust", role: "业主在群里说一句话，报修自动进工单池。" },

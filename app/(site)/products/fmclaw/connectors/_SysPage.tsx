@@ -1,4 +1,4 @@
-// 工具箱 · 系统子页共用模板（2026-10-27）。16 个子页同一结构，改一处全部生效。
+// 工具箱 · 系统子页共用模板（2026-10-27）。17 个子页同一结构，改一处全部生效。
 // 2026-12-12：面包屑中段显示所属分组（设施设备运维 / 物业服务 / 用户服务 / 经营管理）；「一套感知」段按 sensing 标记显示。
 // 首屏 → 是什么（可整段引用）→ 常见问题 → 常用功能 → AI 多做的 →（现场管理组：一套感知共用）→ 对照 → 联动 → 界面/案例 → 怎么开通 → FAQ → 其他系统。
 // 文案原则：用客户的叫法；只写已有能力；外部数据注明来源；数字只用 SEO-GEO-STRATEGY §4a 白名单。
@@ -50,7 +50,7 @@ export function SysPage(p: SysProps) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "AI 物业经理 FMClaw™", item: `${SITE_URL}/products/fmclaw` },
-      { "@type": "ListItem", position: 3, name: "工具箱 · AI 物业管理系统", item: `${SITE_URL}${HUB}` },
+      { "@type": "ListItem", position: 3, name: "工具箱 · 楼宇与物业系统", item: `${SITE_URL}${HUB}` },
       { "@type": "ListItem", position: 4, name: sys.full, item: `${SITE_URL}${path}` },
     ],
   };
@@ -62,7 +62,7 @@ export function SysPage(p: SysProps) {
       <JsonLd data={breadcrumbLd} />
 
       <SolHero
-        crumbRoot={{ href: HUB, label: "工具箱 · AI 物业管理系统" }}
+        crumbRoot={{ href: HUB, label: "工具箱 · 楼宇与物业系统" }}
         crumb={`${grp.title} · ${sys.name}`}
         title={p.hero.title}
         lead={p.hero.lead}
@@ -125,7 +125,7 @@ export function SysPage(p: SysProps) {
           left={{ title: sys.name, items: sys.ai.map((a) => ({ t: a })) }}
           hub={{ k: "FMCLAW™", t: "行业数据本体", s: "人、空间、设备、服务标准与规则，统一成一套业务事实" }}
           right={{ title: "接着用这份数据", items: p.links.map((l) => ({ t: l.title, s: l.body, href: l.href })) }}
-          caption={<>系统名可点击。全部系统见 <Link href={HUB}>AI 物业管理系统</Link>。</>}
+          caption={<>系统名可点击。全部系统见 <Link href={HUB}>楼宇与物业系统总览</Link>。</>}
         />
       </SolSection>
 
@@ -181,7 +181,7 @@ export function SysPage(p: SysProps) {
           })}
           <div>
             <p className="h">总览</p>
-            <ul><li><Link href={HUB}>AI 物业管理系统</Link></li><li><Link href="/products/iot">IoT 物理世界感知</Link></li></ul>
+            <ul><li><Link href={HUB}>楼宇与物业系统总览</Link></li><li><Link href="/products/iot">IoT 物理世界感知</Link></li></ul>
           </div>
         </nav>
         {p.reads && p.reads.length > 0 && (
@@ -198,7 +198,7 @@ export function SysPage(p: SysProps) {
         title={["先开这一个系统，", "用你的数据跑一遍"]}
         sub="不换现有系统，先看 AI 在你的项目上能多做什么。"
         cta={{ href: `/contact?intent=demo&from=${path}`, label: "预约演示" }}
-        alt={<>继续了解：<Link href={HUB}>AI 物业管理系统总览</Link> · <Link href="/pricing">价格</Link> · <Link href="/cases">客户案例</Link></>}
+        alt={<>继续了解：<Link href={HUB}>楼宇与物业系统总览</Link> · <Link href="/pricing">价格</Link> · <Link href="/cases">客户案例</Link></>}
       />
     </SolPage>
   );

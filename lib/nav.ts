@@ -26,18 +26,19 @@ export const MENU: MenuItem[] = [
           { label: "项目大脑", href: "/products/fmclaw/ontology", small: "行业数据本体 · 国内首个物业行业模型" },
           { label: "工作流引擎", href: "/products/fmclaw/workflow-engine", small: "让项目管理工作自动跑完" },
           {
-            label: "工具箱 · AI 物业管理系统", href: "/products/fmclaw/connectors",
+            label: "工具箱 · 楼宇与物业系统", href: "/products/fmclaw/connectors",
             links: [
               // 2026-12-12 二改（用户批准）：下拉太长，只放搜索量最高的 7 个系统，其余进「更多」（工具箱总览，按四组列全）。
-              // 排序依据 docs/SYSTEM-PLUS-AI-PLAN.md 搜索意图：工单 > 楼宇自控 > 视频监控 > 收费 > 停车 > 门禁访客 > 消防巡查。
+              // 排序依据搜索意图：工单 > 楼宇自控 > 视频监控 > 保洁管理 > 收费 > 停车 > 门禁访客。
+              // 2026-12-13：名称改「楼宇与物业系统」（总页已拆两类）；保洁管理进下拉（百度联想采购意图明显），消防巡查联想以记录表模板为主，移入「更多」。
               { label: "工单系统", href: "/products/fmclaw/connectors/workorder" },
               { label: "楼宇自控", href: "/products/fmclaw/connectors/building" },
               { label: "视频监控", href: "/products/fmclaw/connectors/video" },
+              { label: "保洁管理", href: "/products/fmclaw/connectors/cleaning" },
               { label: "收费", href: "/products/fmclaw/connectors/billing" },
               { label: "停车", href: "/products/fmclaw/connectors/parking" },
               { label: "门禁访客", href: "/products/fmclaw/connectors/access" },
-              { label: "消防巡查", href: "/products/fmclaw/connectors/fire-patrol" },
-              { label: "更多 16 个系统 →", href: "/products/fmclaw/connectors" },
+              { label: "更多 17 个系统 →", href: "/products/fmclaw/connectors" },
             ],
           },
           { label: "控制台", href: "/products/fmclaw/agent-runtime", small: "权限、运行、审计与人工接管" },
@@ -100,6 +101,7 @@ export const MENU: MenuItem[] = [
             { label: "停车", href: "/products/fmclaw/connectors/parking" },
           ] },
           { label: "环境部", href: "/solutions/property-companies#environment", links: [
+            { label: "保洁管理", href: "/products/fmclaw/connectors/cleaning" },
             { label: "服务感知", href: "/products/fmclaw/connectors/sensing" },
             { label: "质量评估智能体群", href: "/solutions/assessment" },
           ] },
@@ -254,7 +256,7 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
       { label: "FMClaw™ 产品", href: "/products/fmclaw" },
       { label: "项目大脑", href: "/products/fmclaw/ontology" },
       { label: "工作流引擎", href: "/products/fmclaw/workflow-engine" },
-      { label: "AI 物业管理系统", href: "/products/fmclaw/connectors" },
+      { label: "楼宇与物业系统", href: "/products/fmclaw/connectors" },
       { label: "IoT 与机器人", href: "/products/iot" },
       { label: "产品对比", href: "/products/fmclaw/compare" },
       { label: "价格", href: "/pricing" },
