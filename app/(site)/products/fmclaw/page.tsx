@@ -20,7 +20,7 @@ const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 export const metadata: Metadata = pageMetadata("/products/fmclaw", {
   title: "AI 物业经理 FMClaw™｜物业与设施管理的生产级 AI 智能体平台",
   description:
-    "AI 物业经理 FMClaw™：面向物业与设施管理的生产级 AI 智能体平台。项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认。个人版免费，项目团队版 19,800 元起，已有系统原样接入。",
+    "AI 物业经理 FMClaw™：面向物业与设施管理的生产级 AI 智能体平台。项目大脑自动感知、总结、调度、迭代，114 条工作流、87 条在线运行，关键节点由人一键确认，已有系统原样接入。",
 });
 
 const DEFINITION =
@@ -195,7 +195,7 @@ const FAQ = [
   },
   {
     q: "AI 物业经理怎么收费？",
-    a: "个人免费版每月含 2,000 Credit，适合个人试用；个人专业版 2,980 元/人；项目团队版 19,800 元起；集团版和企业专属版请联系销售报价。只接收报告的人员不计账号。",
+    a: "按项目报价：按开通的模块、项目规模和接入范围报价，集团部署和私有化单独报价。个人可以先在 fmclaw.cn 免费试用。",
   },
   {
     q: "如何开始使用？",
@@ -411,7 +411,7 @@ export default function Page() {
             <li>
               <span className="spt-meta">个人</span>
               <h3>免费试用</h3>
-              <p>每月 2,000 Credit，注册就能自己搭一条工作流。</p>
+              <p>注册 fmclaw.cn，自己搭一条工作流试试。</p>
               <TrackedLink href={FMCLAW_URL} action="start-free" label="products/fmclaw-start" className="spt-inlink">进入 fmclaw.cn <Arrow s={12} /></TrackedLink>
             </li>
             <li>
@@ -428,7 +428,7 @@ export default function Page() {
             </li>
           </ol>
           <div className="fmv-price">
-            <p><span>价格</span><b>个人版免费</b><i>·</i><b>项目团队版 19,800 元起</b></p>
+            <p><span>报价</span><b>按模块开通</b><i>·</i><b>按项目报价</b></p>
             <TrackedLink href="/contact?intent=quote&from=products/fmclaw-start" action="contact-quote" label="products/fmclaw-start" className="spt-inlink">获取报价 <Arrow s={12} /></TrackedLink>
           </div>
           <SolMore>
