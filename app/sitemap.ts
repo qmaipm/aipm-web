@@ -25,7 +25,6 @@ const ROUTES = [
   "/workshop/competition",
   "/workshop/fde",
   "/cases",
-  "/pricing",
   "/cobuild",
   "/partners",
   "/partners/delegated-operation",

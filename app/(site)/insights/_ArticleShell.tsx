@@ -122,7 +122,6 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "ai-property-products-in-china": [
     { href: "/products/fmclaw", label: "AI 物业经理 FMClaw™" },
-    { href: "/pricing", label: "价格" },
     { href: "/cases", label: "客户案例" },
   ],
   "ai-property-products-in-production": [
@@ -131,7 +130,6 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "ai-property-management-platforms": [
     { href: "/products/fmclaw", label: "AI 物业经理 FMClaw™" },
-    { href: "/pricing", label: "价格" },
     { href: "/workshop/demo-day", label: "Demo Day" },
   ],
   "restroom-complaint-ai-solution": [

@@ -53,9 +53,6 @@ export const MENU: MenuItem[] = [
           { label: "机器人与智能装备", href: "/products/robots", small: "把管理指令转化为现场执行" },
         ],
       },
-      {
-        items: [{ label: "价格", href: "/pricing", small: "个人免费 · 项目团队版 19,800 元起" }],
-      },
     ],
   },
   {
@@ -262,7 +259,6 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
       { label: "楼宇与物业系统", href: "/products/fmclaw/connectors" },
       { label: "IoT 与机器人", href: "/products/iot" },
       { label: "产品对比", href: "/products/fmclaw/compare" },
-      { label: "价格", href: "/pricing" },
       { label: "登录 FMClaw →", href: FMCLAW_URL },
     ],
   },

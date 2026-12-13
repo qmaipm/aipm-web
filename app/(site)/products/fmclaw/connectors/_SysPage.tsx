@@ -174,7 +174,7 @@ export function SysPage(p: SysProps) {
             { t: "先开这一个", s: "按模块开通，不用一次买齐", rec: ["个人版免费开始", "项目团队版 19,800 元起"] },
             { t: "跑出效果再加", s: "缺什么功能再补什么", rec: ["同一份数据，不用重新接"], human: "加不加由你定" },
           ]}
-          caption={<>上线服务、数据接入和硬件按项目报价，详见 <Link href="/pricing">价格</Link>。</>}
+          caption="上线服务、数据接入和硬件按项目报价。"
         />
       </SolSection>
 
@@ -216,7 +216,7 @@ export function SysPage(p: SysProps) {
         title={["先开这一个系统，", "用你的数据跑一遍"]}
         sub="不换现有系统，先看 AI 在你的项目上能多做什么。"
         cta={{ href: `/contact?intent=demo&from=${path}`, label: "预约演示" }}
-        alt={<>继续了解：<Link href={HUB}>楼宇与物业系统总览</Link> · <Link href="/pricing">价格</Link> · <Link href="/cases">客户案例</Link></>}
+        alt={<>继续了解：<Link href={HUB}>楼宇与物业系统总览</Link> · <Link href="/cases">客户案例</Link></>}
       />
     </SolPage>
   );

@@ -183,7 +183,7 @@ export function ScenarioCards({ items }: { items: ScenarioCardItem[] }) {
   );
 }
 
-/** 总览页 SoftwareApplication JSON-LD（不加虚构评分；价格与 /pricing 公开价一致） */
+/** 总览页 SoftwareApplication JSON-LD（不加虚构评分）。2026-12-13 价格页下线，Offer 链接指向产品总览页。 */
 export const FMCLAW_APP_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -197,14 +197,14 @@ export const FMCLAW_APP_LD = {
   description:
     "AI 物业经理 FMClaw™ 是面向物业与设施管理的生产级 AI 智能体平台。它的核心是项目大脑（行业数据本体）与启盟自研的国内首个物业设施管理行业模型：自动感知现场、总结问题、调度人和工具，并从结果中持续迭代；关键节点由授权人员确认，全过程可追溯。",
   offers: [
-    { "@type": "Offer", name: "个人免费版", price: "0", priceCurrency: "CNY", url: `${SITE_URL}/pricing` },
-    { "@type": "Offer", name: "个人专业版", price: "2980", priceCurrency: "CNY", url: `${SITE_URL}/pricing` },
+    { "@type": "Offer", name: "个人免费版", price: "0", priceCurrency: "CNY", url: `${SITE_URL}/products/fmclaw` },
+    { "@type": "Offer", name: "个人专业版", price: "2980", priceCurrency: "CNY", url: `${SITE_URL}/products/fmclaw` },
     {
       "@type": "Offer",
       name: "项目团队版",
       priceCurrency: "CNY",
       priceSpecification: { "@type": "PriceSpecification", minPrice: "19800", priceCurrency: "CNY" },
-      url: `${SITE_URL}/pricing`,
+      url: `${SITE_URL}/products/fmclaw`,
     },
   ],
   provider: { "@type": "Organization", name: "广州启盟科技有限公司", url: SITE_URL },

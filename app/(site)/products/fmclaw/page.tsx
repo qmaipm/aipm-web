@@ -195,7 +195,7 @@ const FAQ = [
   },
   {
     q: "AI 物业经理怎么收费？",
-    a: "个人免费版每月含 2,000 Credit，适合个人试用；个人专业版 2,980 元/人；项目团队版 19,800 元起；集团版和企业专属版请联系销售报价。只接收报告的人员不计账号。价格详见官网「价格」页。",
+    a: "个人免费版每月含 2,000 Credit，适合个人试用；个人专业版 2,980 元/人；项目团队版 19,800 元起；集团版和企业专属版请联系销售报价。只接收报告的人员不计账号。",
   },
   {
     q: "如何开始使用？",
@@ -429,7 +429,7 @@ export default function Page() {
           </ol>
           <div className="fmv-price">
             <p><span>价格</span><b>个人版免费</b><i>·</i><b>项目团队版 19,800 元起</b></p>
-            <TrackedLink href="/pricing" action="view-pricing" label="products/fmclaw-start" className="spt-inlink">查看价格 <Arrow s={12} /></TrackedLink>
+            <TrackedLink href="/contact?intent=quote&from=products/fmclaw-start" action="contact-quote" label="products/fmclaw-start" className="spt-inlink">获取报价 <Arrow s={12} /></TrackedLink>
           </div>
           <SolMore>
             想把项目直接交给我们运营：<Link href="/ai-service">AI 物业服务</Link>。让智能体参与管理，是<Link href="/company/master-plan">启盟秘密蓝图</Link>的第三步，已经完成。

@@ -24,7 +24,7 @@ import "./sys.css";
 // 2026-12-13 四改：设施设备运维加「设施设备管理系统」（替换原「设备巡检管理」方案行）；「空间与服务标准」改名「服务标准与点位」；
 // 物业服务组分「业务系统 + 共用底座」两层。共 18 个。依据 docs/research-data/baidu-suggest-space-equip-2026-12-13.json。
 // 验收：docs/TOOLBOX-1212-ACCEPTANCE.md
-// 公开尺度：不列接入协议，不写具体价格（见 /pricing）；不写「智能体的工具」「Credit」等内部说法。
+// 公开尺度：不列接入协议，不写具体价格（价格页 2026-12-13 已下线，不再链接）；不写「智能体的工具」「Credit」等内部说法。
 const PATH = "/products/fmclaw/connectors";
 
 export const dynamic = "force-dynamic";
@@ -326,7 +326,7 @@ export default function ConnectorsPage() {
         <SolCols items={[
           { meta: "按模块开通", title: "从一个系统开始", body: "先开最急需的那一个，跑出效果再加别的，不用一次买齐。" },
           { meta: "按用量计费", title: "用多少，付多少", body: "团队版按项目与账号容量一次性启用，之后按实际用量付费；只接收报告的人不计账号。" },
-          { meta: "价格", title: "个人版免费开始", body: <>项目团队版 19,800 元起；上线服务、数据接入与硬件按项目报价，见 <Link href="/pricing">价格</Link>。</> },
+          { meta: "价格", title: "个人版免费开始", body: <>项目团队版 19,800 元起；上线服务、数据接入与硬件按项目报价。</> },
         ]} />
       </SolSection>
 
@@ -352,7 +352,7 @@ export default function ConnectorsPage() {
           { q: "业主和租户要下载 App 吗？", a: "不用。业主和租户可以用小程序，也可以直接在微信群里说话报修、查账单、查进度。" },
           { q: "门禁的人脸数据怎么处理？", a: "人脸只在本人同意后录入，用于本项目的通行；也可以用刷卡、NFC 或二维码。" },
           { q: "AI 会不会乱操作？", a: "不会。查信息、算数据可以直接做；发出去、扣到钱、动到设备的动作，先经人批准；每一次操作都有记录，收回授权立即生效。" },
-          { q: "AI 物业管理系统多少钱？", a: "个人版免费开始；团队版按项目与账号容量一次性启用，之后按实际用量付费，项目团队版 19,800 元起；上线服务、数据接入与硬件按项目报价，详见价格页。" },
+          { q: "AI 物业管理系统多少钱？", a: "个人版免费开始；团队版按项目与账号容量一次性启用，之后按实际用量付费，项目团队版 19,800 元起；上线服务、数据接入与硬件按项目报价。" },
         ]}
       />
 
@@ -362,7 +362,7 @@ export default function ConnectorsPage() {
         title={["从最急需的一个系统开始，", "用你的数据跑一遍"]}
         sub="楼宇自控、工单、停车、巡更或考勤工时，选一个先跑起来。"
         cta={{ href: `/contact?intent=demo&from=${PATH}`, label: "预约演示" }}
-        alt={<>继续了解：<Link href="/products/fmclaw/ontology">项目大脑</Link> · <Link href="/products/fmclaw/workflow-engine">工作流引擎</Link> · <Link href="/products/fmclaw/agent-runtime">控制台</Link> · <Link href="/pricing">价格</Link></>}
+        alt={<>继续了解：<Link href="/products/fmclaw/ontology">项目大脑</Link> · <Link href="/products/fmclaw/workflow-engine">工作流引擎</Link> · <Link href="/products/fmclaw/agent-runtime">控制台</Link></>}
       />
     </SolPage>
   );
