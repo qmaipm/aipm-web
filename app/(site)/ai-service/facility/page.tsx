@@ -73,7 +73,7 @@ const compare: { k: string; old: string; now: React.ReactNode }[] = [
   {
     k: "做不到怎么办",
     old: "口头承诺，出了问题再协商",
-    now: <>签到率、达标率、响应时效写进合同，<b>按数据考核</b>,做不到按合同处理</>,
+    now: <>到岗率、达标率、响应时效写进合同，<b>按数据考核</b>,做不到按合同处理</>,
   },
 ];
 
@@ -112,7 +112,7 @@ const faq = [
   },
   {
     q: "怎么杜绝设备巡检的漏检、补签、冒签？",
-    a: "靠机制，不靠自觉：巡检人员必须真实到达指定机房、通过 IoT 在场核验，才能解锁巡检单；每次巡检的时间、位置、时长系统全程有记录，漏检自动预警。在一个头部互联网大厂总部（100+ 机房）的项目里，这套机制把整体巡检签到率做到 99%，运行班组达标率从 35% 提升到 98%。",
+    a: "靠机制，不靠自觉：巡检人员必须真实到达指定机房、通过 IoT 在场核验，才能解锁巡检单；每次巡检的时间、位置、时长系统全程有记录，漏检自动预警。在一个头部互联网企业总部（100+ 机房）的项目里，这套机制把整体巡检到岗率做到 99%，运行班组达标率从 35% 提升到 98%。",
   },
   {
     q: "巡检人员经验不足，数据会不会不准？",
@@ -128,7 +128,7 @@ const faq = [
   },
   {
     q: "AI 设施设备服务的收费和考核怎么约定？",
-    a: "报价明码标价，包含人员、AI 系统与物联硬件等部分。考核全部量化并写进合同：巡检点位与频次、签到率、达标率、异常响应时效等。做不到约定，按合同处理，不需要争论，数据和合同都摆在那里。",
+    a: "报价明码标价，包含人员、AI 系统与物联硬件等部分。考核全部量化并写进合同：巡检点位与频次、到岗率、达标率、异常响应时效等。做不到约定，按合同处理，不需要争论，数据和合同都摆在那里。",
   },
 ];
 
@@ -322,18 +322,18 @@ export default function Page() {
         <div className="av-core__bg" aria-hidden="true" />
         <div className="wrap">
           <span className="av-eyebrow on-dark reveal">已经在运行的项目</span>
-          <h2 className="av-h2 on-dark reveal">从大厂总部到枢纽机场</h2>
+          <h2 className="av-h2 on-dark reveal">从互联网企业总部到枢纽机场</h2>
           <div className="av-metrics reveal">
-            <div className="av-metric"><div className="mv"><em>99%</em></div><div className="ml">整体巡检签到率（头部互联网大厂总部）</div></div>
+            <div className="av-metric"><div className="mv"><em>99%</em></div><div className="ml">整体巡检到岗率（头部互联网企业总部）</div></div>
             <div className="av-metric"><div className="mv">35% → <em>98%</em></div><div className="ml">运行班组服务达标率</div></div>
             <div className="av-metric"><div className="mv"><em>99%+</em></div><div className="ml">AI 拍照识别读数准确率</div></div>
             <div className="av-metric"><div className="mv"><em>-70%</em></div><div className="ml">维修工单（某大型货运枢纽机场）</div></div>
           </div>
           <div className="avc-cases">
             <Link className="avc-case reveal" href="/cases/fmclaw-equipment-inspection">
-              <span className="tag">头部互联网大厂总部 · 100+ 机房</span>
+              <span className="tag">头部互联网企业总部 · 100+ 机房</span>
               <h3>设施设备巡检，交给一个 AI 物业智能体</h3>
-              <p>整体签到率 99%，运行班组达标率从 35% 到 98%，AI 拍照识别读数准确率 99%+。</p>
+              <p>整体到岗率 99%，运行班组达标率从 35% 到 98%，AI 拍照识别读数准确率 99%+。</p>
               <span className="go">看这个项目 <Arrow s={13} /></span>
             </Link>
             <Link className="avc-case reveal" href="/cases/30w-park-ai-property-manager-robot">
@@ -380,7 +380,7 @@ export default function Page() {
             <article className="avc-mode reveal">
               <span className="lab">全委服务</span>
               <h3>设施设备整体交给爱物管</h3>
-              <p>人、AI 系统、物联硬件一体交付。巡检频次、签到率、达标率写进合同，按数据结算。</p>
+              <p>人、AI 系统、物联硬件一体交付。巡检频次、到岗率、达标率写进合同，按数据结算。</p>
               <span className="who"><b>适合：</b>想彻底告别漏修漏检的业主</span>
             </article>
             <article className="avc-mode is-main reveal">

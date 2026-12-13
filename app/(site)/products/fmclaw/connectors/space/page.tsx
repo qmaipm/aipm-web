@@ -82,7 +82,6 @@ export default function Page() {
       ui={{ src: "/images/agent-service-design.png", alt: "协同中心保洁服务设计方案界面：左侧为逐步测算过程，右侧为方案汇总", caption: "真实界面 · 服务设计：按点位和服务等级匹配服务计划，算出编制与预算", w: 3334, h: 1644 }}
       cases={[
         { scene: "广州一个协同中心保洁项目", result: <>规模不大的单个项目真实测算：496 个点位、每月 12,496 次服务，全部逐点位排进计划。</>, href: "/solutions/service-design" },
-        { scene: "一个 30 万㎡ 园区", result: <>1000 多个服务点位，每天约 4 万次服务交付。</>, href: "/cases/30w-park-ai-property-manager-robot" },
       ]}
       reads={[
         { href: "/insights/cleaning-sop-and-frequency", title: "保洁 SOP 怎么写？清洁频次怎么定才合理" },

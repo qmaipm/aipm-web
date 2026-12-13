@@ -1,5 +1,5 @@
 // app/(site)/cases/gigafactory-4-vendor-cleaning/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -30,15 +30,28 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="统一标准、过程可见、投诉即时反馈">
-        <p>FMClaw 接入后先把「干净」变成一套统一标准：哪个区域、什么动作、什么频次、达到什么程度。四家供应商执行同一套，标准之争先被终结。</p>
+        <p>FMClaw 接入后先把「干净」变成一套统一标准：哪个区域、什么动作、什么频次、达到什么程度。四家供应商执行同一套，标准之争先停下来。</p>
+        <CaseShift
+          before={{ steps: ["四家各有标准", "投诉靠回忆定责", "考核会开成辩论"] }}
+          after={{ steps: ["甲方定一套标准", "每次服务有记录", "投诉当天派回", "各家按数据改进"] }}
+          point="多供应商管理的难点在甲方手里有没有一份各方都认的事实。尺子归甲方，供应商比的才是同一件事。"
+        />
         <CaseFlow steps={[
           { k: "统一服务标准", d: "把模糊的「干净」拆成区域、动作、频次、程度四项可核对的要求。" },
           { k: "执行过程数据化", d: "每一次服务是否发生、由谁完成、完成到什么程度，都被记录下来。" },
           { k: "投诉即时派回", d: "员工的不满当天反馈给对应区域的供应商，不再经过漫长转达。" },
           { k: "对着记录定责", d: "涉事区域当天的服务记录就在那里，是漏做还是标准没达到，几分钟说得清。" },
         ]} />
-        <p>这套数据对供应商是工具，不只是考核。每家能看到自己的完成率、投诉分布、薄弱区域，改进有了着力处，做得好的部分也有数据背书。</p>
-        <p>对甲方行政，价值收在一处。4 家供应商的交付表现第一次可以在同一套标准、同一份数据下衡量，月度服务评价从印象分变成数据结论。</p>
+        <CaseFig
+          src="/cases/scene-gigafactory.webp"
+          alt="新能源汽车工厂宽敞的员工休息就餐区，几位穿不同颜色制服的保洁员在各自区域拖地、擦桌、清理垃圾桶"
+          caption="场景还原：员工休息区由几家供应商分区负责，制服颜色不同，执行的是同一套标准，每一次服务都记在各自名下。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>这套数据对供应商是工具，不只是考核。每家能看到自己的完成率、投诉分布和薄弱区域：哪个时段漏做多、哪个区域投诉集中，排班和培训就往那里调。做得好的部分也有数据背书。</p>
+        <p>对甲方行政，4 家供应商的交付表现可以在同一套标准、同一份数据下衡量，月度服务评价从印象分变成数据结论。对一线保洁员，认真做的每一次都记在名下。</p>
       </CaseSection>
 
       <CaseFriction

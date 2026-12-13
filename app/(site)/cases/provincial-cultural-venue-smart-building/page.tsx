@@ -2,7 +2,7 @@
 // 智慧楼宇 AI 改造案例（2026-12-07）。数字来源：Building AI 伙伴彩页 + 用户 2026-12-07 确认（已签约、已上线，省级公共文化场馆）。
 // 已登记 docs/SEO-GEO-STRATEGY.md §4a。不写价格，不写「唯一」。
 import Link from "next/link";
-import CaseShell, { CaseFit, CaseFriction, CaseFig, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseFig, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseShift } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -32,6 +32,11 @@ export default function Page() {
 
       <CaseSection eyebrow="AI 做了什么" title="接进来、补盲点、管起来">
         <p>客户提的前提很明确：原系统不换，设备不动。FMClaw 按这个前提分三步做。</p>
+        <CaseShift
+          before={{ steps: ["12 套系统各看各的屏", "盲点靠人抄表", "告警靠电话找人"] }}
+          after={{ steps: ["只读接进一个平台", "传感器补盲", "超标派单到人", "数据恢复才关单"] }}
+          point="智慧楼宇系统建了用不起来，缺的往往是告警之后的去向。不换系统，也能让每一条告警有人接、有结果。"
+        />
         <CaseFlow steps={[
           { k: "接进来", d: "12 个已建系统由边缘服务器上的连接器逐个只读接入，不改原系统配置。" },
           { k: "补盲点", d: "原来靠人工巡检的部位加装 4G 传感器：消防水压、电气火灾、机房温湿度、水浸。" },

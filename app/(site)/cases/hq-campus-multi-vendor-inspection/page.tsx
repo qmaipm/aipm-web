@@ -4,7 +4,7 @@
 // 用户口径：多栋楼、数百个机房、3 到 4 家物业服务商；只写做法，不写结果数字；
 // 标准和记录留在甲方的平台上，不写「数据归属」。
 import Link from "next/link";
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseNote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseNote, CaseShift, CaseFig, CaseCompare } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -37,13 +37,35 @@ export default function Page() {
 
       <CaseSection eyebrow="AI 做了什么" title="先在一个项目跑通，再推到整个基地">
         <p>第一步放在基地里的一个项目上，100 多个机房先跑通到场核验和 AI 抄表，过程见 <Link href="/cases/fmclaw-equipment-inspection">这个项目的案例</Link>。跑通之后，同一套做法推到整个基地。</p>
+        <CaseShift
+          before={{ steps: ["各家一套巡检单", "只写正常异常", "换服务商记录断"] }}
+          after={{ steps: ["甲方一套标准库", "各家同一张单", "读数全量记录", "记录留在甲方"] }}
+          point="几家服务商能不能放在一起比，取决于标准和记录在谁手里。标准由甲方定、记录留在甲方，换谁都接得上。"
+        />
         <CaseFlow steps={[
           { k: "甲方定一套标准", d: "按设备类型建标准库，写清查哪些项、多久一次、读数正常范围。几家服务商用同一张巡检单。" },
           { k: "无感人单合一", d: "人在设备旁，这张巡检单才打得开。点位传感器和智能工牌无感完成，一线不用扫码打卡。" },
           { k: "每个读数都记下来", d: "仪表拍照，AI 识别读数，不再只填正常或异常。标准和记录留在甲方的平台上。" },
           { k: "AI 盯趋势", d: "单台设备读数持续爬升，提前派单检查。同类设备在几栋楼之间差得多，也会提醒出来。" },
         ]} />
+        <CaseFig
+          src="/cases/scene-hq-campus.webp"
+          alt="总部基地地下冷冻机房里，两位来自不同服务商、穿不同颜色工装的工程师站在蓝色冷水机组旁，一起看一台平板"
+          caption="场景还原：两家服务商的工程师对着同一张巡检单核对。设备类型一样，查的项和频次也一样，几栋楼的数据才放得到一起。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
         <p>新服务商进场，用的还是这套标准和这张巡检单。每台设备过去的读数、保养和维修记录都在，接着做就行。</p>
+        <CaseCompare
+          label="多服务商巡检"
+          rows={[
+            { k: "巡检标准", before: "各家一套", after: "甲方一套标准库" },
+            { k: "到岗与执行", before: "按月算不出数", after: "按楼、按服务商每月算出" },
+            { k: "抄表", before: "只写正常、异常", after: "每个读数都记下" },
+            { k: "换服务商", before: "记录断一次", after: "标准和记录留在甲方" },
+          ]}
+        />
       </CaseSection>
 
       <CaseFriction

@@ -67,10 +67,6 @@ export default function Page() {
         { title: "收费", body: "有偿维修办完，直接生成对应的收费单。", href: "/products/fmclaw/connectors/billing", linkText: "物业收费系统" },
         { title: "数据报表", body: "工单量、处理时长、超时率和满意度，自动进日报周报。", href: "/products/fmclaw/connectors/reports", linkText: "报表与数据大屏" },
       ]}
-      cases={[
-        { scene: "一家大型企业总部 · 报事报修", result: <>AI 读懂群消息，报事 <b>1 分钟内</b>自动派单</>, href: "/cases/property-group-chat-ai-service" },
-        { scene: "省级公共文化场馆 · 智能体楼宇", result: <>数据超标直接派单，<b>数据恢复正常才关单</b></>, href: "/cases/provincial-cultural-venue-smart-building" },
-      ]}
       reads={[{ href: "/insights/ai-work-order-system-for-property", title: "物业工单系统带 AI 的有哪些？建单、跟进、分析怎么更自动" }]}
       serviceDesc="物业工单系统：报修、设备告警、监控预警、巡查隐患和品质整改进同一个工单池；AI 自动建单、派单、催办、超时升级，复核之后再关单；工单看板与满意度自动统计。"
       faq={[

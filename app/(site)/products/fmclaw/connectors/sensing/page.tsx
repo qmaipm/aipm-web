@@ -70,10 +70,6 @@ export default function Page() {
         { title: "品质巡查", body: "该做没做的点位，自动安排主管去复核。", href: "/products/fmclaw/connectors/quality", linkText: "品质巡查与飞行检查" },
       ]}
       ui={{ src: "/images/agents/op-sensor.webp", alt: "点位日报真实界面：某栋 2 层走火通道的服务时长、到访人数、停留服务记录与每位员工的进入、离开时间", caption: "真实界面 · 点位日报：每个点位谁来过、什么时候进出、停留多久", w: 2000, h: 990 }}
-      cases={[
-        { scene: "上海一家三级综合国际医院", result: <>全院 4,198 个传感器，每月 215,821 次服务逐次核验，点位密到可以还原作业路线。</>, href: "/cases/intl-hospital-medical-grade-fm" },
-        { scene: "一家通信设备龙头", result: <>2000 多个卫生间全量追踪，达标率稳定在 95% 以上。</>, href: "/cases/restroom-quality" },
-      ]}
       reads={[
         { href: "/insights/personnel-tracking-system-for-property", title: "人员轨迹管理系统有哪些？物业为什么该看服务做没做" },
         { href: "/insights/is-employee-tracking-legal", title: "人员轨迹管理合法吗？智能工牌怎么用员工才不反感" },

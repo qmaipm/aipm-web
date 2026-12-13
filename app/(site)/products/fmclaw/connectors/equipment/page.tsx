@@ -93,11 +93,6 @@ export default function Page() {
         { title: "楼宇自控", body: "设备自己报上来的数据，和人工巡检记录放在一起看。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
         { title: "工单", body: "巡检发现的异常、趋势预警和到期的维修，进同一个工单池派单。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
       ]}
-      cases={[
-        { scene: "头部互联网企业总部基地 · 数百个机房", result: <>3 到 4 家物业服务商，按<b>甲方一套巡检标准</b>做</>, href: "/cases/hq-campus-multi-vendor-inspection" },
-        { scene: "同一基地的一个项目 · 100 多个机房", result: <>运行班组达标率从 <b>35% 到 98%</b>，AI 识别读数准确率 99% 以上</>, href: "/cases/fmclaw-equipment-inspection" },
-        { scene: "国内一条地铁线 · 全线机房", result: <>30 余个车站、<b>3400 多个机房</b>日修日检逐次核验</>, href: "/cases/metro-3400-rooms-daily-inspection" },
-      ]}
       reads={[
         { href: "/solutions/inspection", title: "物业设备巡检走过场，怎么解决" },
         { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？（行业研究）" },

@@ -69,9 +69,6 @@ export default function Page() {
         { title: "工时与人效", body: "考勤、在场、作业工时和人效直接进入月报。", href: "/products/fmclaw/connectors/workforce", linkText: "工时管理与考勤排班" },
       ]}
       ui={{ src: "/solutions/ask-data-report.webp", alt: "月报真实界面：9 月运营月会报告，服务计划签到率、保洁达标率、工单数、设备疑点，以及三条疑点说明", caption: "真实界面 · 自动生成的运营月报：指标加疑点，疑点直接给出建议", w: 868, h: 356 }}
-      cases={[
-        { scene: "一家百强物业集团", result: <>500 多个项目的运营报告每天自动送达，不用人做表。</>, href: "/cases/property-group-auto-operation-report" },
-      ]}
       reads={[
         { href: "/insights/how-to-write-property-monthly-report", title: "物业月报怎么写？月报该看哪些数据，怎么自动生成" },
         { href: "/insights/how-to-build-data-dashboard", title: "可视化大屏怎么做？物业数据大屏先定给谁看、看什么" },

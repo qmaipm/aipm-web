@@ -72,7 +72,7 @@ const trades = [
     img: "/ai-service/facility.jpg",
     name: "AI 设施设备服务",
     motto: "每一次巡检，都真实发生",
-    d: "人单合一、IoT 在场核验，巡检签到率 99%。",
+    d: "人单合一、IoT 在场核验，巡检到岗率 99%。",
   },
   {
     href: "/ai-service/security",
@@ -299,7 +299,7 @@ export default function Page() {
         </div>
         <SolMore>敢这么签，是因为每一次服务都有数据。<b>巡检有 IoT 在场核验，工单有全程记录，质量有 AI 评估：考核不需要争论。</b></SolMore>
         <dl className="spt-nums ais-ev">
-          <div><dt>99%</dt><dd>整体巡检签到率</dd></div>
+          <div><dt>99%</dt><dd>整体巡检到岗率</dd></div>
           <div><dt>52% → 98%</dt><dd>消防班组达标率</dd></div>
           <div><dt>80%+</dt><dd>园区物业投诉 下降</dd></div>
         </dl>

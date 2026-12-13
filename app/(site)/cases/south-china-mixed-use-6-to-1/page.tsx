@@ -1,6 +1,6 @@
 // app/(site)/cases/south-china-mixed-use-6-to-1/page.tsx
 import Link from "next/link";
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -14,7 +14,7 @@ export default function Page() {
         <CaseWins items={[
           "项目从月月亏损到扭亏为盈",
           "住户缴费率 99%，行业平均约 71%",
-          "114 个执行环节中约 76% 交给 FMClaw™",
+          "114 个管理环节约 76% 由 FMClaw™ 自动运转",
           "智能化采购在同一笔物业预算内完成",
         ]} />
       </CaseSection>
@@ -25,17 +25,30 @@ export default function Page() {
         <p>项目负责人做物业七年，他的难处不是人不够忙，而是忙完了仍然看不全。点位一千多个，人工抽检覆盖率不到一成。质检谁去、按什么标准，取决于当天派了谁。月底数据汇总，报表已经滞后一两个月。加人只会让账更亏，多上系统只会多几个要登录的地方。</p>
       </CaseSection>
 
-      <CaseSection eyebrow="AI 做了什么" title="114 个执行环节，约 76% 由 AI 自动跑完">
-        <p>启盟把这个项目的设施管理拆成 18 个管理维度、114 个执行环节，覆盖现场服务、财务与供应链、项目治理三块。其中约 76% 由 FMClaw 自动运转。</p>
+      <CaseSection eyebrow="AI 做了什么" title="114 个管理环节，约 76% 自动运转">
+        <p>启盟把这个项目的设施管理拆成 18 个管理维度、114 个管理环节，覆盖现场服务、财务与供应链、项目治理三块。其中约 76% 由 FMClaw 自动运转。</p>
+        <CaseShift
+          before={{ steps: ["6 层管理架构", "人工抽检不到一成", "月底报表滞后"] }}
+          after={{ steps: ["环节逐条拆开", "约 76% 自动运转", "1 人管应急与客户", "一年扭亏为盈"] }}
+          point="亏损项目先查管理损耗。把可以自动运转的环节交给系统，省下的钱足够在原预算内完成智能化。"
+        />
         <p>让它跑得起来的是三层能力。模型层接入十多个主流大模型，由智能路由按任务选用。数据层把收费、工单、能耗、门禁各系统的数据自动结构化，接入后约 72 小时可调用。工具层接进物业 ERP、财务人力、视频安防、楼宇自控等六大类三十多个工具。</p>
         <p>在这三层之上，四个 AI 智能体首尾相连地转起来。</p>
         <CaseFlow steps={[
           { k: "服务设计智能体｜定标准", d: "基于行业真实运营数据，建立服务标准、人员编制与预算基线。" },
-          { k: "运营管理智能体｜管执行", d: "对接 IoT 与工单，1000 多个点位实时可见，自动派单、排程与异常升级。" },
+          { k: "运营管理智能体｜管执行", d: "对接 IoT 与工单，1000 多个点位的执行情况每天可见，自动派单、排程与异常升级。" },
           { k: "质量评估智能体｜评质量", d: "计算机视觉自动采集工单影像，单项目每月评估超过 1000 张，评分标准对每个人一致。" },
           { k: "服务优化智能体｜做优化", d: "高频问题聚类后生成月度复盘，优化建议回灌给服务设计智能体。" },
         ]} />
-        <p>项目原有的 OA 与协同工具一个都没换。群里的报修由平台 Bot 汇聚，FMClaw 接过来把派单跑完。管理者在原对话框里艾特一句就能问业务，不必学新工具。</p>
+        <CaseFig
+          src="/cases/scene-mixed-use.webp"
+          alt="清晨的商业综合体中庭，一位穿深色西装的项目经理在服务台旁看平板，远处一台洗地机器人在作业"
+          caption="场景还原：开门前，项目上唯一的专职管理岗看一遍昨晚的派单和质检结果，洗地机器人已经在中庭作业。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>项目原有的 OA 与协同工具一个都没换。群里的报修由平台 Bot 汇聚，FMClaw 识别后成单派单。管理者在原对话框里艾特一句就能问业务，不必学新工具。</p>
       </CaseSection>
 
       <CaseFriction
@@ -60,7 +73,7 @@ export default function Page() {
             { k: "专职管理岗", before: "6 人 / 6 层架构", after: "1 人" },
           ]}
         />
-        <p>成本端，约 76% 的日常管理环节交给 AI 后，岗位是自然空出来的。省下的精力转去做 AI 做不了的事：应急判断、客户关系、下一步的方向。被省掉的是管理损耗，不是服务本身。</p>
+        <p>成本端，大半日常管理环节自动运转后，岗位是自然空出来的。省下的精力转去做 AI 做不了的事：应急判断、客户关系、下一步的方向。被省掉的是管理损耗，不是服务本身。</p>
         <p>智能化采购全部在同一笔物业服务预算内完成，钱来自管理损耗里省出来的部分。对业主方与投资方来说，存量项目的智能化升级可以不增预算启动。国有物业与园区的升级路径，见启盟的<Link href="/cobuild">政企共建实践</Link>。</p>
         <p>这套变化不是零成本。IoT 要部署，团队要适应新的工作方式，也需要时间建立对 AI 产出的信任：每天看到派单合理、质检客观，信任才攒得起来。</p>
         <CaseNote>

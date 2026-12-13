@@ -61,10 +61,6 @@ export default function Page() {
         { title: "楼宇自控", body: "视频和设备数据放在一起看，比如漏水，画面和水表能互相印证。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
         { title: "巡更巡逻", body: "画面看不到的地方，交给巡更路线补上。", href: "/products/fmclaw/connectors/patrol", linkText: "安保巡更系统" },
       ]}
-      cases={[
-        { scene: "华南智慧园区 · 监控预警", result: <>预警由 AI 先看，<b>识别完直接派单</b>，电动车冒烟很快有人到场</>, href: "/cases/campus-cctv-photo-ai-review" },
-        { scene: "省级公共文化场馆 · 智能体楼宇", result: <>视频告警先由 AI 复核再派人，<b>12 个已建系统</b>只读接入一个平台</>, href: "/cases/provincial-cultural-venue-smart-building" },
-      ]}
       reads={[{ href: "/solutions/smart-building", title: "智能体楼宇：已建的智慧楼宇交给智能体运营" }, { href: "/ai-service/security", title: "AI 安保服务：用计算升级人防" }]}
       serviceDesc="视频监控 AI 智能预警：接入已有摄像头和监控平台，AI 先帮人看预警，误报滤掉、真问题按轻重排好，确认的直接生成工单派人，处理完再核对。"
       faq={[

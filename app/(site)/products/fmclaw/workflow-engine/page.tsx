@@ -126,7 +126,7 @@ export default function WorkflowEnginePage() {
         <div style={{ marginTop: 40 }}>
           <SolCases items={[
             { scene: "一家全国百强物业集团", result: <><b>500 多个</b>项目的运营报告每天自动送达，人工投入为 <b>0</b>。</>, href: "/cases/property-group-auto-operation-report" },
-            { scene: "头部互联网大厂总部", result: <>运行班组巡检达标率 <b>35% → 98%</b>。</>, href: "/cases/fmclaw-equipment-inspection" },
+            { scene: "头部互联网企业总部", result: <>运行班组巡检达标率 <b>35% → 98%</b>。</>, href: "/cases/fmclaw-equipment-inspection" },
           ]} />
         </div>
       </SolSection>

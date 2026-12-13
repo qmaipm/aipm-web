@@ -13,6 +13,11 @@
  *   监管机关名称零出现(公安/司法/警方…—— 官网写这些经不起审计,
  *   一律降级成「外部核查」这类中性口径;用户口径 2026-07-27)
  *   CaseFriction 可选,但一旦出现就必须三段齐全且每段 ≤80 字
+ *
+ * 2026-12-13 增补（docs/CASES-1213-ACCEPTANCE.md）：
+ *   注册表每篇：title ≤34、summary 60–80、metrics 值必须含数字、group / lines / systems 齐全
+ *   正文 + 注册表合计：禁「接管 / 跑完 / 把活干完」、「实时」不写、「第一次」≤1、FAQ「不是…而是」≤1
+ *   正文必须有 ≥1 张 CaseFig；CaseShift 的站点与结论纳入文案检查
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +36,19 @@ const LIMITS = {
   fitItem: 3,      // CaseFit 每栏条数上限(超过就不是判断,是清单)
   frSeg: 80,       // CaseFriction 单段字数上限(写长就变公关稿)
   entryTag: 12,    // 痛点入口词字数上限(hero 入口行一行放得下多个,写长了会挤成两行)
+  title: 34,       // h1 字数上限(1440 下两行内)
+  summaryMin: 60,  // hero 导语下限
+  summaryMax: 80,  // hero 导语上限
+  firstTime: 1,    // 「第一次」每篇(正文 + 注册表)
+  shiftStop: 10,   // CaseShift 每站字数
 };
+
+/* 2026-12-13：无主语的「接管 / 跑完 / 把活干完」不写，改用具体动词（识别 / 抽取 / 核验 / 判定 / 派发 / 预警）。
+   「实时」不写：传感器与图片都是按频率上报，写「实时」经不起追问。 */
+const BANNED_VERBS = ["接管", "跑完", "把活干完", "自己干完"];
+const BANNED_REALTIME = ["实时"];
+/* hero 大数字原则上必须是数。例外只收两种已核准的写法：§4a 规定不写确数的「数百个」，和预警时效「当天」。 */
+const METRIC_TEXT_OK = ["数百个", "当天"];
 
 // SEO-GEO-STRATEGY.md §3 禁用词
 const BANNED = ["留痕", "管控", "门控", "控制层", "收口", "赋能", "抓手", "闭环", "拉通"];
@@ -92,6 +109,14 @@ function extract(src) {
     for (const m of block[1].matchAll(/(?:alt|caption)="([^"]{4,})"/g))
       push(block.index + m.index, "fig", m[1]);
 
+  // CaseShift:两条泳道的站点与「这个案例说明」都是对外文案。
+  for (const block of src.matchAll(/<CaseShift([\s\S]*?)\/>/g)) {
+    for (const m of block[1].matchAll(/steps:\s*\[([^\]]*)\]/g))
+      for (const x of m[1].matchAll(/"([^"]+)"/g)) push(block.index + m.index + x.index, "shift", x[1]);
+    const pt = block[1].match(/point="([^"]+)"/);
+    if (pt) push(block.index + pt.index, "shiftPoint", pt[1]);
+  }
+
   for (const m of src.matchAll(/<CaseNote[^>]*>([\s\S]*?)<\/CaseNote>/g)) push(m.index, "note", m[1]);
   for (const m of src.matchAll(/<CaseQuote[^>]*>([\s\S]*?)<\/CaseQuote>/g)) push(m.index, "quote", m[1]);
 
@@ -104,6 +129,8 @@ function extract(src) {
     fit: of("fit"),
     fr: of("fr"),
     fig: of("fig"),
+    shift: of("shift"),
+    shiftPoint: of("shiftPoint"),
     noteTexts: of("note"),
     quote: of("quote").join(""),
     reading: stream.map((s) => s.text).join(""),
@@ -113,6 +140,16 @@ function extract(src) {
 function sentences(text) {
   return text.split(/(?<=[。！？])/).map((s) => s.trim()).filter((s) => s.length > 1);
 }
+
+/** 取注册表里某一篇的源码片段（从它的 slug 到下一篇的 slug）。 */
+function entryOf(reg, slug) {
+  const body = reg.slice(reg.indexOf("export const ALL_CASES"));
+  const i = body.indexOf(`slug: "${slug}"`);
+  if (i < 0) return "";
+  const j = body.indexOf("\n    slug: \"", i + 10);
+  return body.slice(i, j < 0 ? undefined : j);
+}
+const strField = (e, k) => e.match(new RegExp(`\\b${k}:\\s*"([^"]*)"`))?.[1] ?? "";
 
 const slugArg = process.argv[2];
 const slugs = fs
@@ -158,25 +195,22 @@ const rows = [];
       regErrs.push(`TAG_ENTRY「${tag}」指向 ${slug}，但该案例的 useCases 里没有这个词`);
   }
 
-  /* 列表页 GROUPS 的 slugs 是写死的数组:新案例只注册进 cases.ts 是不够的,
-     不落进任何一个分组,它在 /cases 上就不存在 —— 唯一入口只剩站内链接和搜索结果。
-     这一条 2026-08-07 补:当天新增案例正是漏在这里,注册表齐全、页面能打开、列表页看不到。 */
+  /* 列表页分组从 Case.group 生成（2026-12-13）：每个案例目录都必须在注册表里，且 group / lines / systems 齐全。
+     注册表没有这篇，列表页、相关案例、系统页「在用的项目」都找不到它。 */
   {
-    const listSrc = fs.readFileSync(path.join(CASES_DIR, "page.tsx"), "utf8");
-    const grouped = new Set(
-      [...listSrc.matchAll(/slugs:\s*\[([^\]]*)\]/g)]
-        .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]))
-    );
     const allDirs = fs
       .readdirSync(CASES_DIR, { withFileTypes: true })
       .filter((d) => d.isDirectory() && fs.existsSync(path.join(CASES_DIR, d.name, "page.tsx")))
       .map((d) => d.name);
-    for (const s of allDirs)
-      if (!grouped.has(s))
-        regErrs.push(`案例 ${s} 没有出现在 /cases 任何分组的 slugs 里，列表页上找不到它`);
-    for (const s of grouped)
-      if (!allDirs.includes(s))
-        regErrs.push(`/cases 分组里的 ${s} 找不到对应案例目录`);
+    for (const s of allDirs) {
+      const e = entryOf(reg, s);
+      if (!e) { regErrs.push(`案例 ${s} 不在 cases.ts 注册表里，列表页上找不到它`); continue; }
+      if (!/group:\s*"(enterprise|operator|public|provider)"/.test(e)) regErrs.push(`${s} 缺 group（用户群）`);
+      if (!/lines:\s*\[\s*"/.test(e)) regErrs.push(`${s} 缺 lines（业务线）`);
+      if (!/systems:\s*\[\s*"/.test(e)) regErrs.push(`${s} 缺 systems（用到的系统）`);
+    }
+    for (const m of reg.matchAll(/^\s{4}slug:\s*"([^"]+)"/gm))
+      if (!allDirs.includes(m[1])) regErrs.push(`注册表里的 ${m[1]} 找不到对应案例目录`);
   }
 
   if (regErrs.length) {
@@ -188,10 +222,35 @@ const rows = [];
 
 for (const slug of slugs) {
   const src = fs.readFileSync(path.join(CASES_DIR, slug, "page.tsx"), "utf8");
-  const { paras, wins, struct, fit, fr, fig, noteTexts, quote, reading } = extract(src);
+  const { paras, wins, struct, fit, fr, fig, shift, shiftPoint, noteTexts, quote, reading } = extract(src);
   const body = paras.join("");
-  const all = [...paras, ...wins, ...struct, ...fit, ...fr, ...fig, ...noteTexts, quote].join("");
+  const all = [...paras, ...wins, ...struct, ...fit, ...fr, ...fig, ...shift, ...shiftPoint, noteTexts.join(""), quote].join("");
   const errs = [];
+
+  /* 注册表字段（2026-12-13）：标题、导语、大数字、FAQ 都住在 cases.ts，直接进搜索结果和 AI 引用。 */
+  const regSrc = fs.readFileSync(path.join(CASES_DIR, "cases.ts"), "utf8");
+  const entry = entryOf(regSrc, slug);
+  const title = strField(entry, "title");
+  const summary = strField(entry, "summary");
+  if (title.length > LIMITS.title) errs.push(`标题 ${title.length} 字 > ${LIMITS.title}`);
+  if (summary.length < LIMITS.summaryMin || summary.length > LIMITS.summaryMax)
+    errs.push(`summary ${summary.length} 字，应在 ${LIMITS.summaryMin}–${LIMITS.summaryMax}`);
+  const metricBlock = entry.match(/metrics:\s*\[([\s\S]*?)\],/)?.[1] ?? "";
+  for (const m of metricBlock.matchAll(/value:\s*"([^"]*)"/g))
+    if (!/\d/.test(m[1]) && !METRIC_TEXT_OK.includes(m[1])) errs.push(`metrics「${m[1]}」不含数字：hero 大数字必须是数`);
+  const faqText = [...(entry.match(/faq:\s*\[([\s\S]*)\]/)?.[1] ?? "").matchAll(/[qa]:\s*["`]([^"`]*)["`]/g)].map((m) => m[1]).join("");
+  const regText = [title, summary, strField(entry, "lead"), strField(entry, "seoTitle"), strField(entry, "metaDescription"), strField(entry, "cardMetric"), faqText].join("");
+  const both = all + regText;
+  for (const w of BANNED_VERBS) if (both.includes(w)) errs.push(`「${w}」不写，改用具体动词（识别 / 核验 / 派发 / 预警）`);
+  for (const w of BANNED_REALTIME) if (both.includes(w)) errs.push(`「${w}」不写：数据按频率上报，改「每天」「当天」「逐次」`);
+  const ft = (both.match(/第一次/g) || []).length;
+  if (ft > LIMITS.firstTime) errs.push(`「第一次」${ft} 处 > ${LIMITS.firstTime}`);
+  const faqContrast = (faqText.match(/不是[^。！？]{0,30}?而是/g) || []).length;
+  if (faqContrast > LIMITS.contrast) errs.push(`FAQ「不是…而是…」${faqContrast} > ${LIMITS.contrast}`);
+  // 每篇至少一张图：案例讲的是现场发生的事，纯文字读者只能听我们说。
+  if (!/<CaseFig[\s>]/.test(src)) errs.push("缺少 <CaseFig>：每篇正文至少一张场景还原或证据图");
+  const fatStops = shift.filter((t) => t.length > LIMITS.shiftStop);
+  if (fatStops.length) errs.push(`CaseShift 站点超 ${LIMITS.shiftStop} 字：${fatStops.join("、")}`);
 
   /* 过程中的摩擦:不强制每篇都有(没有真实素材就不许编),
      但写了就必须三段齐全——只写「起初以为」不写「后来怎么过的」,

@@ -68,9 +68,6 @@ export default function Page() {
         { title: "品质巡查", body: "做得好不好按同一把尺子打分，作为该不该付的第一个依据。", href: "/products/fmclaw/connectors/quality", linkText: "品质巡查与飞行检查" },
         { title: "自动对账方案", body: "质量、工作量、合同三项考评怎么拼成一张账单，见解决方案页。", href: "/solutions/vendor", linkText: "供应商管理与自动对账" },
       ]}
-      cases={[
-        { scene: "一家全球化共享办公企业", result: <>全国近 90 个社区、10 多家供应商：先把服务次数量化，供应商考核和账单随后长在同一份执行数据上。</>, href: "/cases/coworking-supplier-reconciliation" },
-      ]}
       reads={[
         { href: "/insights/best-way-to-reconcile-suppliers", title: "供应商对账最好的方法是什么？物业外包对账的六个步骤" },
       ]}

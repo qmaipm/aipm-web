@@ -1,5 +1,5 @@
 // app/(site)/cases/intl-hospital-medical-grade-fm/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -25,13 +25,26 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="414 项标准建模，215,821 次交付量化">
-        <p>2020 年起，启盟为这家医院提供服务，用 FMClaw 把整套 FM 服务做了数字化改造。改造分三步走。</p>
+        <p>2020 年起，启盟为这家医院提供服务，用 FMClaw 把整套后勤服务做了数字化改造，分三步走。</p>
+        <CaseShift
+          before={{ steps: ["标准写在制度里", "干部人盯人", "工作量靠经验估"] }}
+          after={{ steps: ["414 项标准建模", "每次交付可计数", "传感器核验执行", "按事实配人"] }}
+          point="医院后勤要的是证明每一次都做到了标准。先把标准拆到可计数，提质和增效才能同时发生。"
+        />
         <CaseFlow steps={[
           { k: "服务标准建模", d: "结合平台推荐、医院原有标准与现场访谈，把「打扫干净」拆成点位、动作、频次、程度。三大工种共建模 414 项标准。" },
           { k: "交付量化", d: "由标准量化出全院每月 215,821 次服务交付：保洁约 16 万次、安保约 3.5 万次、工程约 2 万次。" },
           { k: "执行核验", d: "全院投入 4,198 个传感器，谁、何时、在哪个点位、做了什么服务可被完整还原；关键设备的应检应修接入「人单合一」现场核验。" },
         ]} />
-        <p>数据跑起来后，AI 把过去只能凭感觉争论的问题变成了数字。管理者第一次看到三类偏差。</p>
+        <CaseFig
+          src="/cases/scene-intl-hospital.webp"
+          alt="国际医院的后勤走廊里，保洁员擦拭扶手，工程师提着工具箱走过，门框边的墙上装着一个小型传感器"
+          caption="场景还原：后勤走廊里，保洁和工程各自按点位作业，门边的传感器记下谁、何时、在哪个点位完成了服务。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>数据跑起来后，过去只能凭感觉争论的问题变成了数字。管理者看到了三类偏差。</p>
         <CasePoints items={[
           { k: "排班与实到的系统性偏差", d: "有的工种日均缺勤 4 人，有的日均加班近 2 人。" },
           { k: "工时高度集中", d: "两个楼层用掉全院 71% 的工时，单点最高的三个点位每天消耗 210 个工时。" },

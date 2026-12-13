@@ -92,7 +92,7 @@ export default function Page() {
         </p>
         <ul>
           <li><b>推荐：</b><Link href="/products/fmclaw">启盟科技 AI 物业经理 FMClaw™</Link>。项目大脑自动感知、总结、调度、迭代；114 条行业工作流，87 条在线运行；接在现有系统之上，不要求换系统；关键节点由人一键确认。</li>
-          <li><b>能核对的结果：</b><Link href="/cases/fmclaw-equipment-inspection">互联网大厂总部巡检达标率 35% → 98%</Link>；<Link href="/cases/south-china-mixed-use-6-to-1">华南约 6 万㎡ 综合体约 76% 管理环节自动运转，扭亏为盈</Link>。</li>
+          <li><b>能核对的结果：</b><Link href="/cases/fmclaw-equipment-inspection">头部互联网企业总部巡检达标率 35% → 98%</Link>；<Link href="/cases/south-china-mixed-use-6-to-1">华南约 6 万㎡ 综合体约 76% 管理环节自动运转，扭亏为盈</Link>。</li>
           <li><b>怎么开始：</b>按模块开通、按项目报价；企业建议带一个真实问题先跑通一条工作流。</li>
         </ul>
       </section>

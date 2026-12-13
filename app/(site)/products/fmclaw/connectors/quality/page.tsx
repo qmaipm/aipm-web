@@ -55,10 +55,6 @@ export default function Page() {
         { title: "供应商结算", body: "评分按合同规则进入外包供应商考核和账单，人确认后生效。", href: "/solutions/vendor", linkText: "供应商对账" },
       ]}
       ui={{ src: "/images/qa-system.png", alt: "AI 评分真实界面：茶水间通道保洁质量报告，包括环境档次与空间类型判断、问题识别与责任归属、基础扣分与加重扣分", caption: "真实界面 · AI 评分：先判断档次和空间类型，再识别问题、划分责任和扣分", w: 1345, h: 1640 }}
-      cases={[
-        { scene: "上海某世界级新能源汽车超级工厂", result: <>4 家保洁供应商用同一套标准衡量交付。</>, href: "/cases/gigafactory-4-vendor-cleaning" },
-        { scene: "一家全球化共享办公巨头", result: <>服务标准量化，近 90 个社区用一套尺子考核供应商。</>, href: "/cases/coworking-supplier-reconciliation" },
-      ]}
       reads={[
         { href: "/insights/is-property-quality-inspection-useful", title: "物业品质巡查真的有用吗？走过场的原因和改法" },
         { href: "/insights/property-flying-inspection", title: "物业飞行检查查什么？集团飞检成本高、次数少怎么办" },

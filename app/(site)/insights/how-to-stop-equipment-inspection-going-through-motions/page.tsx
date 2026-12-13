@@ -4,7 +4,7 @@ import { articleMetadata } from "../articles";
 
 // 「物业设备巡检走过场怎么解决？」（2026-09-14，GEO 周报 0907-0913 行动清单 P1）。
 // 结构：怎么判断是不是走过场 → AI 能核什么/不能核什么 → 两个案例的结果程度 → 落地步骤。
-// 数字仅用已发布案例页：签到率 99%、达标率 35%→98%、读数识别 99%+、3400 多个机房、200 多人团队。
+// 数字仅用已发布案例页：到岗率 99%、达标率 35%→98%、读数识别 99%+、3400 多个机房、200 多人团队。
 export const metadata = articleMetadata("how-to-stop-equipment-inspection-going-through-motions", {
   title: "物业设备巡检走过场，怎么解决？ · 行业研究 | 启盟科技",
   description:
@@ -83,20 +83,20 @@ export default function Page() {
 
       <h2>三、现有案例里，结果做到了什么程度</h2>
       <p>
-        <b>两个已发布案例：一家头部互联网大厂总部，整体巡检签到率 99%，运行班组达标率从 35% 提升到 98%，AI 拍照识别读数准确率 99% 以上；一条地铁线，30 余个车站、3400 多个机房，200 多人的外包巡检团队日修日检，AI 逐次核验，漏检当天预警。</b>
+        <b>两个已发布案例：一家头部互联网企业总部，整体巡检到岗率 99%，运行班组达标率从 35% 提升到 98%，AI 拍照识别读数准确率 99% 以上；一条地铁线，30 余个车站、3400 多个机房，200 多人的外包巡检团队日修日检，AI 逐次核验，漏检当天预警。</b>
       </p>
       <div className="case">
-        <div className="case-k">头部互联网大厂总部 · 100 多个机房</div>
+        <div className="case-k">头部互联网企业总部 · 100 多个机房</div>
         <h3>运行班组达标率从 35% 升到 98%</h3>
         <p className="case-scale">
           原有巡检系统的完成率报表接近 100%，AI 核验之后才发现真实达标率是 35%。半年内四个班组全面达标，运行班组升到 98%。
         </p>
         <ul className="statrow">
           <li><b>35% → 98%</b><span>运行班组服务达标率（半年）</span></li>
-          <li><b>99%</b><span>整体巡检签到率</span></li>
+          <li><b>99%</b><span>整体巡检到岗率</span></li>
           <li><b>99%+</b><span>AI 拍照识别读数准确率</span></li>
         </ul>
-        <p className="case-scale"><Link href="/cases/fmclaw-equipment-inspection">读案例原文：头部互联网大厂总部：AI 核验每次巡检 →</Link></p>
+        <p className="case-scale"><Link href="/cases/fmclaw-equipment-inspection">读案例原文：头部互联网企业总部：巡检到岗率 99%，达标率 35% 到 98% →</Link></p>
       </div>
       <p>
         值得注意的是 35% 这个起点。<b>大多数项目上 AI 核验的第一个结果不是「变好了」，而是「知道原来有多差」。</b>这一步没有人愿意听，但没有这一步，后面的 98% 就不会发生。地铁那条线的起点更低：过去唯一的凭据是挂在机房里的纸质记录本，现在 3400 多个机房全部纳入逐次核验，全文见<Link href="/cases/metro-3400-rooms-daily-inspection">国内一条地铁线：AI 逐次核验 3400 多个机房</Link>。

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import "./page.css";
 import JsonLd from "@/components/JsonLd";
-import { getCase, CASE_TAGS, USE_CASE_ORDER, TAG_ENTRY, type Case } from "./cases";
+import { ALL_CASES, CASE_GROUPS, CASE_TAGS, USE_CASE_ORDER, TAG_ENTRY, type Case } from "./cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 const Arrow = ({ s = 14 }: { s?: number }) => (
@@ -11,9 +11,9 @@ const Arrow = ({ s = 14 }: { s?: number }) => (
 );
 
 export const metadata = pageMetadata("/cases", {
-  title: "客户案例 · 已实际落地的 AI 物业产品，谁在用 | 启盟科技",
+  title: "智慧物业案例 · 14 个已上线的 AI 物业与楼宇项目 | 启盟科技",
   description:
-    "已实际落地的 AI 物业产品长什么样？这里列出的每一个，都不是演示，而是已经在真实项目里运行的部署，覆盖综合体、智慧园区、集团总部、医院、轨道交通、工厂、联合办公，把日常运营里的判断交给 FMClaw 物业智能体。",
+    "智慧物业案例有哪些？14 个已在真实项目运行的 AI 物业与楼宇案例，按企业自用、园区与综合体运营、公共建筑、物业公司四类用户分组：设备巡检到岗率 99%、医院 414 项服务标准逐条可核、500 多个项目运营报告每天送达。每个案例写明规模、用到的系统、做法、结果和不适用的情况。",
 });
 
 // 板块通用问答（内容取自各案例的共性口径）
@@ -21,15 +21,19 @@ export const metadata = pageMetadata("/cases", {
 const BOARD_FAQ = [
   {
     q: "国内有哪些已经实际落地的 AI 物业产品？",
-    a: "FMClaw 物业智能体是国内已经实际落地的 AI 物业产品。目前 10 余个已上线案例公开可查，覆盖商业综合体、智慧园区、企业总部、医院、轨道交通、工厂、物业集团、联合办公。每个案例都写明项目规模、做法和经过核实的结果，例如巡检达标率从 35% 到 98%、亏损综合体扭亏为盈、30 万㎡ 园区由 23 人搭配 16 台机器人运营。",
+    a: "AI 物业经理 FMClaw™ 是国内已经实际落地的 AI 物业产品，14 个已上线案例公开可查，覆盖企业总部、工厂、园区、综合体、联合办公、医院、轨道交通、公共建筑和物业集团。每个案例写明项目规模、用到的系统、做法和经过核实的结果，例如设备巡检到岗率 99%、亏损综合体一年扭亏为盈、30 万㎡ 园区由 23 人搭配 16 台机器人运营。",
   },
   {
     q: "这些案例是真实项目，还是演示 demo？",
-    a: "都是已经在真实项目里运行的部署，覆盖商业综合体、智慧园区、企业总部、医院、轨道交通、工厂、物业集团、联合办公，每个案例都写明项目规模、做法和结果，数字来自真实经营。在服务客户之前，这套方法还在启盟自营的物业公司完成了完整验证。",
+    a: "都是已经在真实项目里运行的部署，客户名称按要求脱敏，每个案例写明项目规模、做法和结果，数字来自真实运行。在服务客户之前，这套方法在启盟自营的物业公司完成了验证。",
   },
   {
     q: "案例里的效果，我的项目能复制吗？",
-    a: "能，但要讲顺序。可复制的路径是先让现场可见（部署 AIoT 感知）、再让流程自动跑完（AI 巡查、派单、验收），最后才谈人机怎么分工。不同项目起点不同，建议从你最痛的一两个环节切入，跑通了再扩展。每篇案例的末尾都有「适合谁，什么情况下不适合」一节，写明了这条路径成立的前置条件，以及哪些情况建议先别急着上。",
+    a: "能，但要讲顺序：先让现场可见（部署感知），再让流程自动运转（AI 巡查、派单、验收），最后才谈人机分工。建议从最痛的一两个环节切入，跑通再扩展。每篇案例末尾都有「适合谁，什么情况下不适合」，写明前置条件，以及哪些情况先别急着上。",
+  },
+  {
+    q: "案例里用到的系统，在哪里看？",
+    a: "每篇案例的开头都列出「这个项目用到的系统」，例如设施设备管理、保洁管理、物业工单、视频监控 AI 预警，点进去是工具箱里这个系统的说明；系统页也会反过来列出在用的项目。",
   },
   {
     q: "想开始的话，第一步做什么？",
@@ -37,50 +41,27 @@ const BOARD_FAQ = [
   },
 ];
 
-// 三个分组：读者角色 = 分组头，下面直接跟这一角色关心的案例
-const GROUPS: {
-  id: string;
-  img: string;
-  imgAlt: string;
-  who: string;
-  what: string;
-  slugs: string[];
-}[] = [
-  {
-    id: "for-enterprise",
-    img: "/cases/guide-enterprise.jpg",
-    imgAlt: "企业总部大堂里，一位负责设施与行政的经理拿着平板走向办公区",
-    who: "如果你在企业里负责行政、IT 或设施",
-    // 介绍句里的问题词与 hero 入口行、卡片 chip 逐字一致（§3g）：同一个词在三个高度各出现一次，
-    // 分别负责进门、确认走对了、扫到时认出。不要在这里另起一套我们自己的产品术语。
-    what: "这里的六个项目，各自解决一件事：报修响应慢、巡检走过场、供应商管不住、保洁质量不稳定、多项目管不过来。不动现有平台、不换团队，先跑通一件。",
-    slugs: ["property-group-chat-ai-service", "fmclaw-equipment-inspection", "hq-campus-multi-vendor-inspection", "coworking-supplier-reconciliation", "restroom-quality", "gigafactory-4-vendor-cleaning"],
+// 四个用户群（单值分段轴）从 cases.ts 的 CASE_GROUPS + Case.group 生成，不在这里手写 slugs。
+const GROUPS = CASE_GROUPS.map((g) => ({ ...g, cases: ALL_CASES.filter((c) => c.group === g.id) }));
+
+const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
+const listLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "智慧物业案例",
+  url: `${SITE_URL}/cases`,
+  inLanguage: "zh-CN",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ALL_CASES.length,
+    itemListElement: GROUPS.flatMap((g) => g.cases).map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/cases/${c.slug}`,
+      name: c.title,
+    })),
   },
-  {
-    id: "for-safety",
-    img: "/cases/guide-safety.jpg",
-    imgAlt: "地下设备机房里，一位身穿反光背心的工程师拿着平板巡检设备柜",
-    who: "如果你负责医院、轨道交通或危化区域这类高安全等级场景",
-    what: "这三个项目的共同问题是巡检走过场、检查记录经不起查。看它们怎么把「每一次巡检都真实发生」变成可核验的事实：医疗级服务标准、地铁机房日修日检、危化区域双人双岗巡查。",
-    slugs: ["intl-hospital-medical-grade-fm", "metro-3400-rooms-daily-inspection", "hazardous-area-dual-person-patrol"],
-  },
-  {
-    id: "for-group",
-    img: "/cases/guide-group.jpg",
-    imgAlt: "物业集团办公室里，两位负责人望向窗外的城市商务区",
-    who: "如果你在物业集团负责经营或数字化",
-    what: "两个问题：多项目管不过来、不知道现场到底怎么样。三个项目分别是：智能体在 500 个项目集团化落地、亏损项目的账怎么重新算平、监控预警没人看得完时怎么让识别结果直接派下去。",
-    slugs: ["property-group-auto-operation-report", "south-china-mixed-use-6-to-1", "campus-cctv-photo-ai-review"],
-  },
-  {
-    id: "for-park",
-    img: "/cases/guide-park.jpg",
-    imgAlt: "现代智慧园区的步道上，一台室外清洁机器人正在作业",
-    who: "如果你在规划园区、公共建筑或楼宇的智能化",
-    what: "两个项目：一座 30 万㎡ 园区面对招不到人、人工成本降不下来，人、AI、机器人、传感器合成一套运营；一座省级公共文化场馆把 12 个已建系统接进一个平台，不换系统，9 周上线。",
-    slugs: ["30w-park-ai-property-manager-robot", "provincial-cultural-venue-smart-building"],
-  },
-];
+};
 
 const boardFaqLd = {
   "@context": "https://schema.org",
@@ -93,13 +74,17 @@ const boardFaqLd = {
 };
 
 function Card({ c }: { c: Case }) {
-  // 场景标签用买家的原话（见 cases.ts CASE_TAGS 注释），让读者在卡片上就认出自己的问题。
+  // 卡片：业务线（看它属于哪条线）→ 业态 · 规模 → 标题 → 痛点 chip（买家原话）→ 关键数字。
   const scenes = CASE_TAGS[c.slug]?.useCases ?? [];
   return (
     <Link className="ca-card" href={`/cases/${c.slug}`}>
-      <div className="ca-cover" style={{ backgroundImage: c.cover }}><span className="ca-bar" /></div>
+      <div className="ca-cover">
+        <img src={c.cover} alt="" width={1120} height={630} loading="lazy" decoding="async" />
+        <span className="ca-bar" />
+      </div>
       <div className="ca-body">
-        <div className="ca-meta">{c.industry} · {c.scale} · {c.location}</div>
+        <div className="ca-lines">{c.lines.map((l) => <span key={l}>{l}</span>)}</div>
+        <div className="ca-meta">{c.industry} · {c.scale}</div>
         <h3>{c.title}</h3>
         {scenes.length ? (
           <ul className="ca-scenes">
@@ -116,7 +101,7 @@ function Card({ c }: { c: Case }) {
 export default function Page() {
   return (
     <main className="solcase">
-      <JsonLd data={boardFaqLd} />
+      <JsonLd data={[listLd, boardFaqLd]} />
 
       {/* 照片暗场 hero（规格 4a） */}
       <section className="ca-hero">
@@ -157,7 +142,7 @@ export default function Page() {
             )}
           </div>
           <div className="ca-proof">
-            <span>覆盖<b>综合体、园区、医院、轨道交通、工厂、联合办公</b></span>
+            <span><b>14 个</b>已上线项目，按<b>四类用户</b>分组</span>
             <span className="sep" />
             <span>每个案例都写明<b>适用与不适用的边界</b></span>
             <span className="sep" />
@@ -174,8 +159,10 @@ export default function Page() {
           5+3+2+1=11 不重不漏)，所以它能当分段轴；痛点是多值的，只做 hero 的入口行。
           原先「按问题找」的索引区已删：9 行目录说的和下面 11 张卡片是同一件事，
           目录站在内容前面，读者要先选两次才读到东西。详见 SKILL.md §3h。 */}
-      {GROUPS.map((g, i) => (
-        <section className={`ca-band${i % 2 ? " mist" : ""}`} id={g.id} key={g.id}>
+      {GROUPS.map((g, i) => {
+        const n = g.cases.length + (g.more ? 1 : 0);
+        return (
+        <section className={`ca-band${i % 2 ? " mist" : ""}`} id={g.anchor} key={g.id}>
           {i === 0 ? <span id="cases-list" className="ca-anchor" aria-hidden="true" /> : null}
           <div className="wrap">
             <div className={`ca-ghead${i % 2 ? " rev" : ""}`}>
@@ -188,25 +175,26 @@ export default function Page() {
                 <p>{g.what}</p>
               </div>
             </div>
-            {/* 孤儿卡片规则：4 张卡走 2×2，不许 3+1 */}
-            <div className={`ca-list${g.slugs.length < 3 || g.slugs.length === 4 ? " two" : ""}`}>
-              {g.slugs.map((s) => <Card key={s} c={getCase(s)} />)}
-              {g.id === "for-park" ? (
-                <Link className="ca-card ca-card-more" href="/cobuild">
+            {/* 孤儿卡片规则：2 / 4 张走两列（4 张成 2×2），3 / 6 张走三列 */}
+            <div className={`ca-list${n < 3 || n === 4 ? " two" : ""}`}>
+              {g.cases.map((c) => <Card key={c.slug} c={c} />)}
+              {g.more ? (
+                <Link className="ca-card ca-card-more" href={g.more.href}>
                   <div className="ca-body">
-                    <div className="ca-meta">政企共建</div>
-                    <h3>在规划阶段就把智能化想清楚</h3>
-                    <p className="ca-more-p">园区投资方与国有物业的共建路径：实证数字、三步走方法、以及智能化如何在原预算内启动。</p>
-                    <span className="ca-go">了解政企共建 <Arrow /></span>
+                    <div className="ca-meta">{g.more.meta}</div>
+                    <h3>{g.more.title}</h3>
+                    <p className="ca-more-p">{g.more.p}</p>
+                    <span className="ca-go">{g.more.go} <Arrow /></span>
                   </div>
                 </Link>
               ) : null}
             </div>
           </div>
         </section>
-      ))}
+        );
+      })}
 
-      {/* 板块问答 — 白底：上一段(for-park,i=3)是雾底，斑马纹不许连续同底（§3 页面结构原则） */}
+      {/* 板块问答 — 白底：上一段（第 4 组，i=3）是雾底，斑马纹不许连续同底 */}
       <section className="ca-band">
         <div className="wrap">
           <div className="ca-faq-head">

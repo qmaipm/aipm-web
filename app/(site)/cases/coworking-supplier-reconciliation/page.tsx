@@ -1,5 +1,5 @@
 // app/(site)/cases/coworking-supplier-reconciliation/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -25,15 +25,28 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="先把标准变成数据，管理才能不靠腿">
-        <p>做法和把标准写得更细正好相反。启盟不改标准，改的是标准的存在方式。</p>
+        <p>启盟不改标准，改的是标准的存在方式。顺序是三步：先把标准量化，再替代人盯人巡场，最后才是供应商考核。</p>
+        <CaseShift
+          before={{ steps: ["标准写在文件里", "管理者逐个巡场", "考核靠数人头"] }}
+          after={{ steps: ["标准拆成计划和次数", "执行每天进系统", "人只去有问题的地方", "按执行数据考核"] }}
+          point="服务标准能不能落地，取决于它能不能被核对。先把标准变成数据，成本和考核才有讨论的基础。"
+        />
         <CaseFlow steps={[
           { k: "服务标准量化", d: "在每个社区部署对应的 IoT 产品，把服务标准拆成系统里可核对的服务计划与服务次数：哪个点位、什么频次、做什么动作。" },
-          { k: "替代人盯人巡场", d: "各社区执行情况实时进入系统，管理者坐在办公室看全国数据，人只去数据显示有问题的地方。" },
+          { k: "替代人盯人巡场", d: "各社区执行情况每天进入系统，管理者坐在办公室看全国数据，人只去数据显示有问题的地方。" },
           { k: "供应商过程考核", d: "考核从数人头转向看真实的服务执行与质检数据：做没做、做了几次、做得怎么样。" },
           { k: "账单同源生成", d: "结算依据直接来自同一份服务执行数据，账单生成、审批与请款函回填 OA 交给系统。" },
         ]} />
         <p>标准不再依赖每个人的理解，所有社区执行的是同一套数字化标准。执行到什么程度，系统每天都在记录。</p>
-        <p>管理覆盖面从一天两三个社区变成了全部社区。编制收缩不再意味着管理失守。</p>
+        <CaseFig
+          src="/cases/scene-coworking.webp"
+          alt="清晨还没有会员到达的共享办公空间，保洁员在长条木桌前擦拭桌面，入口立柱上装着一个小型传感器"
+          caption="场景还原：开门前，保洁员按服务计划清洁共享工位，立柱上的传感器记下这一次服务，这条记录就是后面考核和账单的依据。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>管理覆盖面从一天两三个社区变成了全部社区，编制收缩没有让管理失守。</p>
       </CaseSection>
 
       <CaseFriction
@@ -48,7 +61,7 @@ export default function Page() {
       </CaseQuote>
 
       <CaseSection eyebrow="结果" title="标准可核验之后，成本才谈得上合理">
-        <p>最根本的变化是次序被摆正了：先看清标准执行得怎么样，再谈成本定得合不合理。服务计划与服务次数全部量化后，这家企业第一次能把服务标准和实际成本、实际质量放在同一张桌子上讨论。</p>
+        <p>变化在于次序被摆正了：先看清标准执行得怎么样，再谈成本定得合不合理。服务计划与服务次数量化后，这家企业能把服务标准和实际成本、实际质量放在同一张桌子上讨论。</p>
         <CaseCompare
           label="标准与成本"
           rows={[

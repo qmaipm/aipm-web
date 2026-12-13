@@ -63,7 +63,7 @@ const compare: { k: string; old: string; now: React.ReactNode }[] = [
   {
     k: "做不到怎么办",
     old: "口头承诺，出了事再追责",
-    now: <>预警处置率、消防巡检签到率与达标率写进合同，<b>按数据考核</b>,做不到按合同处理</>,
+    now: <>预警处置率、消防巡检到岗率与达标率写进合同，<b>按数据考核</b>,做不到按合同处理</>,
   },
 ];
 
@@ -78,7 +78,7 @@ const faq = [
   },
   {
     q: "消防设施巡检怎么保证真的巡了？",
-    a: "用和设施设备巡检同一套「人单合一」机制：巡检人员到达消火栓、水泵房等指定点位，IoT 在场核验通过后才能开始巡检；系统按点位自动调出巡检表，漏检自动预警。在一个头部互联网大厂总部的项目里，消防班组服务达标率从 52% 提升到 98%。消防是安全红线，这件事不能靠自觉。",
+    a: "用和设施设备巡检同一套「人单合一」机制：巡检人员到达消火栓、水泵房等指定点位，IoT 在场核验通过后才能开始巡检；系统按点位自动调出巡检表，漏检自动预警。在一个头部互联网企业总部的项目里，消防班组服务达标率从 52% 提升到 98%。消防是安全红线，这件事不能靠自觉。",
   },
   {
     q: "巡检狗能做什么？会取代保安吗？",
@@ -239,8 +239,8 @@ export default function Page() {
                 我们把<Link className="av-link" href="/ai-service/facility">设施设备的「人单合一」机制</Link>原样搬进消防巡检：到达消火栓、水泵房等指定点位，IoT 在场核验通过才能开始巡检；系统按点位调出巡检表；漏检自动预警。
               </p>
               <p><b>每一次消防巡检，都有据可查：安全红线上，不留一格空白。</b></p>
-              <span className="metric"><span className="v">52% → 98%</span><span className="l">消防班组服务达标率（头部互联网大厂总部）</span></span>
-              <span className="metric"><span className="v">99%</span><span className="l">整体巡检签到率</span></span>
+              <span className="metric"><span className="v">52% → 98%</span><span className="l">消防班组服务达标率（头部互联网企业总部）</span></span>
+              <span className="metric"><span className="v">99%</span><span className="l">整体巡检到岗率</span></span>
             </div>
           </div>
         </div>
@@ -318,11 +318,11 @@ export default function Page() {
           <div className="av-metrics reveal">
             <div className="av-metric"><div className="mv"><em>上千条</em> / 天</div><div className="ml">监控系统的日常预警量级，AI 预审后逐条有下文</div></div>
             <div className="av-metric"><div className="mv">52% → <em>98%</em></div><div className="ml">消防班组服务达标率</div></div>
-            <div className="av-metric"><div className="mv"><em>99%</em></div><div className="ml">整体巡检签到率</div></div>
+            <div className="av-metric"><div className="mv"><em>99%</em></div><div className="ml">整体巡检到岗率</div></div>
           </div>
           <div className="avc-cases">
             <Link className="avc-case reveal" href="/cases/fmclaw-equipment-inspection">
-              <span className="tag">头部互联网大厂总部 · 100+ 机房</span>
+              <span className="tag">头部互联网企业总部 · 100+ 机房</span>
               <h3>消防班组达标率，从 52% 到 98%</h3>
               <p>同一套人单合一机制：在场核验、电子巡检单、漏检预警，消防巡检不留空白。</p>
               <span className="go">看这个项目 <Arrow s={13} /></span>

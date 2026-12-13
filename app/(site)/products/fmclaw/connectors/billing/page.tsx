@@ -54,9 +54,6 @@ export default function Page() {
         { title: "楼宇自控与表计", body: "水电表读数直接出账，不用人工抄录。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
       ]}
       ui={{ src: "/images/agents/rv-vendor-bill.webp", alt: "供应商费用结算界面：账单金额、税费、编制人数与每日账单明细", caption: "真实界面 · 供应商结算：按编制工时、实际出勤逐日核算账单，含税金额自动算出（数据已脱敏）", w: 2000, h: 1322 }}
-      cases={[
-        { scene: "华南 6 万㎡ 商业综合体", result: <>约 76% 管理环节自动化后，住户缴费率 <b>99%</b>，项目扭亏为盈</>, href: "/cases/south-china-mixed-use-6-to-1" },
-      ]}
       reads={[{ href: "/insights/how-to-choose-property-billing-software", title: "物业收费软件怎么选？多项目收费和财务对不上怎么办" }, { href: "/insights/ai-solution-for-low-property-fee-collection", title: "物业费收缴率低，有什么 AI 解决方案？" }]}
       serviceDesc="物业收费系统：物业费、水电费、停车费、租金收缴；业务发生自动出账，欠费与应收应付自动分析，多项目统一口径。"
       faq={[
