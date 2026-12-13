@@ -326,7 +326,14 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "coworking-supplier-reconciliation": [{ href: "/ai-service/cleaning", label: "AI 清洁服务" }],
   "restroom-quality": [{ href: "/ai-service/cleaning", label: "AI 清洁服务" }],
-  "fmclaw-equipment-inspection": [{ href: "/ai-service/facility", label: "AI 设施设备服务" }],
+  "fmclaw-equipment-inspection": [
+    { href: "/ai-service/facility", label: "AI 设施设备服务" },
+    { href: "/products/fmclaw/connectors/equipment", label: "设施设备管理系统" },
+  ],
+  "hq-campus-multi-vendor-inspection": [
+    { href: "/products/fmclaw/connectors/equipment", label: "设施设备管理系统" },
+    { href: "/solutions/owners", label: "楼宇业主与园区方案" },
+  ],
   "intl-hospital-medical-grade-fm": [
     { href: "/ai-service/facility", label: "AI 设施设备服务" },
     { href: "/ai-service/cleaning", label: "AI 清洁服务" },
@@ -360,6 +367,7 @@ const AGENT_LINKS: Record<string, { href: string; label: string }[]> = {
   "coworking-supplier-reconciliation": [SD, RV],
   "restroom-quality": [OP, QA],
   "fmclaw-equipment-inspection": [QA, OP],
+  "hq-campus-multi-vendor-inspection": [SD, QA],
   "campus-cctv-photo-ai-review": [QA],
   "provincial-cultural-venue-smart-building": [OP],
 };

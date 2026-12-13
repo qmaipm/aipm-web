@@ -22,12 +22,15 @@ export type SysProps = {
   slug: SysSlug;
   hero: { title: string[]; lead: ReactNode; proof: string[] };
   define: ReactNode;
-  pains: { rows: ReactNode[][]; note?: ReactNode };
+  /** head 缺省为「问题 / 具体表现」两列；设备页用三列（问题 / 出现在 / 具体表现）。 */
+  pains: { rows: ReactNode[][]; note?: ReactNode; head?: string[] };
   base: string[];
   ai: { title: string; body: ReactNode }[];
   aiImg: { src: string; alt: string };
   /** AI 板块之后的补充内容（如停车日报样表、门禁适用场景） */
   extra?: { title: string; sub?: ReactNode; body: ReactNode };
+  /** 2026-12-13：需要两段补充内容时用 extras（底色自动交替）；与 extra 二选一。 */
+  extras?: { title: string; sub?: ReactNode; body: ReactNode }[];
   /** 2026-12-07：同一份数据，物业公司与业主两种用法（门禁、停车、楼宇自控）。 */
   uses?: { rows: { k: string; pm: ReactNode; owner: ReactNode }[]; more?: ReactNode };
   compare: { k: string; before: ReactNode; after: ReactNode }[];
@@ -58,6 +61,19 @@ export function SysPage(p: SysProps) {
   };
   const others = SYSTEMS.filter((s) => s.slug !== p.slug);
   const grp = groupOf(p.slug);
+  const extras = p.extras ?? (p.extra ? [p.extra] : []);
+  // 2026-12-13：中段按顺序交替底色（一套感知段为白底时从 mist 起），避免相邻两段同色。
+  const seq = [
+    ...extras.map((x) => `x:${x.title}`),
+    ...(p.uses ? ["uses"] : []),
+    "compare", "links",
+    ...(p.ui ? ["ui"] : []),
+    ...(p.cases && p.cases.length > 0 ? ["cases"] : []),
+    "sols",
+  ];
+  const tone: Record<string, "mist" | undefined> = {};
+  let mist = !usesSensing(p.slug); // AI 段是 mist；有一套感知段时它是白底
+  for (const k of seq) { mist = !mist; tone[k] = mist ? "mist" : undefined; }
 
   return (
     <SolPage>
@@ -77,7 +93,7 @@ export function SysPage(p: SysProps) {
       <SolDefine term={`${sys.full}是什么`}>{p.define}</SolDefine>
 
       <SolSection title="用传统系统，常遇到这些问题" tone="mist">
-        <SolTable head={["问题", "具体表现"]} rows={p.pains.rows} />
+        <SolTable head={p.pains.head ?? ["问题", "具体表现"]} rows={p.pains.rows} />
         {p.pains.note && <p className="spt-note">{p.pains.note}</p>}
       </SolSection>
 
@@ -100,26 +116,26 @@ export function SysPage(p: SysProps) {
         </SolSection>
       )}
 
-      {p.extra && (
-        <SolSection title={p.extra.title} sub={p.extra.sub}>
-          {p.extra.body}
+      {extras.map((x) => (
+        <SolSection key={x.title} title={x.title} sub={x.sub} tone={tone[`x:${x.title}`]}>
+          {x.body}
         </SolSection>
-      )}
+      ))}
 
       {p.uses && (
-        <SolSection id="uses" title="物业公司怎么用，业主怎么用" tone={p.extra ? "mist" : undefined}
+        <SolSection id="uses" title="物业公司怎么用，业主怎么用" tone={tone.uses}
           sub="同一份数据，两边看的重点不同。">
           <SolTable head={["看什么", "物业公司", "业主"]} rows={p.uses.rows.map((r) => [r.k, r.pm, r.owner])} />
           {p.uses.more && <SolMore>{p.uses.more}</SolMore>}
         </SolSection>
       )}
 
-      <SolSection title="和传统做法比" tone={p.extra ? "mist" : undefined}>
+      <SolSection title="和传统做法比" tone={tone.compare}>
         {/* 2026-12-12 二改：楼宇系统和物业系统分开比，设施设备运维组对照「传统楼宇系统」，其余对照「传统物业系统」。 */}
         <SolCompare labels={[p.compareLabel ?? (grp.id === "asset" ? "传统楼宇系统" : "传统物业系统"), "加了 AI 之后"]} rows={p.compare} />
       </SolSection>
 
-      <SolSection title="和其他系统连在一起" tone={p.extra ? undefined : "mist"}
+      <SolSection title="和其他系统连在一起" tone={tone.links}
         sub="几个系统用的是同一套数据，所以一件事能从头办到尾，不用人在系统之间来回抄。">
         <HubDiagram
           label={`${sys.full}和其他系统接在同一个行业数据本体上`}
@@ -132,19 +148,19 @@ export function SysPage(p: SysProps) {
       </SolSection>
 
       {p.ui && (
-        <SolSection title="真实界面">
+        <SolSection title="真实界面" tone={tone.ui}>
           <SolFigure src={p.ui.src} alt={p.ui.alt} caption={p.ui.caption} ui w={p.ui.w} h={p.ui.h} />
         </SolSection>
       )}
 
       {p.cases && p.cases.length > 0 && (
-        <SolSection title="在用的项目" tone="mist">
+        <SolSection title="在用的项目" tone={tone.cases}>
           <SolCases items={p.cases} />
         </SolSection>
       )}
 
       {/* 2026-12-08：系统是产品，解决方案是组合。数据来自 _systems.ts USED_IN， */}
-      <SolSection id="solutions" title="用在哪些解决方案" tone={p.cases && p.cases.length > 0 ? undefined : "mist"}
+      <SolSection id="solutions" title="用在哪些解决方案" tone={tone.sols}
         sub={<>{sys.name}可以单独开通，也是下面几个解决方案的一部分。</>}>
         <SolCols items={USED_IN[p.slug].map((u) => ({ meta: SOLS[u.sol].who, title: SOLS[u.sol].label, body: u.role, href: SOLS[u.sol].href }))} />
         <SolMore>全部方案见 <Link href="/solutions">智能体解决方案</Link>。</SolMore>

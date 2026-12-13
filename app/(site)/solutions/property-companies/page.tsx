@@ -33,7 +33,7 @@ const DEPT_IMG: Record<string, string> = { customer: "pc-customer", engineering:
 const L = ({ href, children }: { href: string; children: string }) => <Link href={href}>{children}</Link>;
 const ROWS = [
   ["客服部", "一句话报修，自动建单，超时升级", <><L href={`${C}/owner`}>业主与租户小程序</L> · <L href="/solutions/customer">报事报修与投诉</L></>],
-  ["工程部", "巡检逐次核验，读数自动识别", <><L href={`${C}/equipment`}>设施设备管理</L> · <L href={`${C}/building`}>楼宇自控与设备能耗</L> · <L href="/solutions/inspection">设备巡检</L></>],
+  ["工程部", "按甲方标准巡检，读数自动识别", <><L href={`${C}/equipment`}>设施设备管理</L> · <L href={`${C}/building`}>楼宇自控与设备能耗</L> · <L href="/solutions/inspection">设备巡检</L></>],
   ["秩序维护部", "漏巡自动列出，消防巡查自动成记录", <><L href={`${C}/patrol`}>安保巡更</L> · <L href={`${C}/fire-patrol`}>消防巡查</L> · <L href={`${C}/access`}>门禁与访客</L> · <L href={`${C}/parking`}>停车场</L></>],
   ["环境部", "保洁做没做、做了多久都有数", <><L href={`${C}/cleaning`}>保洁管理系统</L> · <L href={`${C}/sensing`}>服务感知</L> · <L href="/solutions/assessment">质量评估智能体群</L></>],
   ["品质部", "照片自动评分，问题划到责任方", <><L href={`${C}/quality`}>品质巡查与飞行检查</L> · <L href="/solutions/quality">服务品质管理</L></>],

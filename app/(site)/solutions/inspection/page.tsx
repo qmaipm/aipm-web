@@ -7,6 +7,7 @@ import { SolPage, SolHero, SolSection, SolCompare, SolSteps, SolVerdict, SolNums
 // 2026-12-13 四改：本页改为按问题写（「物业设备巡检走过场，怎么解决」），接 AI 搜索问答；
 // 找系统的词（设备巡检系统、物业设备管理系统、维保管理系统）交给 /products/fmclaw/connectors/equipment，两页互链。
 // 2026-12-13 五改：到场核验写「服务感知 · 无感人单合一」，不写扫码；二维码只做设备病历卡（见设备页）。
+// 2026-12-13 六改：对照表加「标准一不一样」「记录接不接得上」两行（多楼宇、多服务商场景），数字区加集团案例入口。
 export const metadata: Metadata = pageMetadata("/solutions/inspection", {
   title: "物业设备巡检走过场，怎么解决？人到现场才能填单、读数 AI 识别、异常提前预警 · 设备巡检方案 | 启盟科技",
   description:
@@ -38,6 +39,8 @@ export default function Page() {
           { k: "人到没到", before: "纸质表或扫二维码。码拍进手机，人不在现场也能扫。", after: "服务感知无感核验，人在现场巡检单才打得开。" },
           { k: "数据准不准", before: "数据质量没保障，价值丧失。", after: "巡检单电子化，AI 识别读数。" },
           { k: "能否预防", before: "做不了预防性维护。", after: "超阈值与趋势异常自动预警。" },
+          { k: "标准一不一样", before: "几家服务商各一套巡检单，几栋楼没法比。", after: "甲方一套标准库，各家同一张巡检单。" },
+          { k: "记录接不接得上", before: "系统在服务商手里，换一家就断。", after: "标准和记录留在甲方平台，换服务商接得上。" },
         ]} />
         <SolMore>想看系统本身：设备台账、巡检、保养和维修怎么管，设备二维码怎么当病历卡用，见 <Link href="/products/fmclaw/connectors/equipment">设施设备管理系统</Link>。已经装了楼宇自控、数据没人看？把现有系统的数据接进来，同比环比、异常直接报单，见 <Link href="/products/fmclaw/connectors/building">楼宇自控与设备能耗管理</Link>。</SolMore>
       </SolSection>
@@ -49,7 +52,7 @@ export default function Page() {
       </SolSection>
 
       <SolSection title="已经在运行的巡检线" tone="mist"
-        sub={<>以下数字来自已发布案例。完整过程见 <Link className="spt-inlink" href="/cases">客户案例</Link></>}>
+        sub={<>以下数字来自已发布案例。同一家企业后来把做法推到整个总部基地，几家服务商用一套标准，见 <Link className="spt-inlink" href="/cases/hq-campus-multi-vendor-inspection">总部基地案例</Link></>}>
         <SolNums
           items={[
             { v: "99%", l: "头部互联网大厂总部，整体巡检签到率" },
@@ -70,6 +73,7 @@ export default function Page() {
           { q: "设备智能巡检和电子巡更有什么不同？", a: "电子巡更只证明“人到过点”，容易作弊；智能巡检结合 IoT 与 AI，采集真实在岗、巡检到岗率与设备状态，做到“人单合一”，并能预警设备异常。" },
           { q: "AI 巡检能解决重点区域反复投诉吗？", a: "能定位问题。把重点区域（如卫生间、机房）的到岗与达标数据化后，可精准发现薄弱点并持续跟踪改善，而非反复做无效专项整改。" },
           { q: "巡检数据能用于供应商考核吗？", a: "可以。巡检到岗率、服务达标率等可直接作为 OBC 考核指标，把巡检从“成本”变成“管理依据”。" },
+          { q: "几家物业公司负责不同的楼，巡检标准不一样怎么办？", a: "由甲方建一套巡检标准库，按设备类型写清检查项、频次和读数正常范围，几家服务商用同一张巡检单。到岗率、执行率按楼、按服务商每月算出，标准和记录留在甲方平台，换服务商也接得上。" },
         ]}
       />
 
