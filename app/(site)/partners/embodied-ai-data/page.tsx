@@ -287,7 +287,7 @@ export default function Page() {
           <span className="ea-eyebrow">我们的供给</span>
           <h2 className="ea-h2">场景、人、任务语义、装备：四样都在一线</h2>
           <p className="ea-sub">
-            启盟科技做的是<Link href="/insights/what-is-physical-ai">物理 AI</Link>：用 <Link href="/products/iot">IoT 感知</Link>、<Link href="/products/fmclaw">FMClaw™ 平台</Link>与<Link href="/products/robots">机器人装备</Link>接管物业与设施管理的日常运营。这套一线网络，正好就是具身智能需要的数据基础设施。
+            启盟科技做的是<Link href="/insights/what-is-physical-ai">物理 AI</Link>：用 <Link href="/products/iot">IoT 感知</Link>、<Link href="/products/fmclaw">FMClaw™ 平台</Link>与<Link href="/products/robots">机器人装备</Link>接管楼宇与设施管理的日常运营。这套一线网络，正好就是具身智能需要的数据基础设施。
           </p>
           <Scene src="/scene/ea-headcam.webp" alt="佩戴头戴相机的保洁员在擦拭洗手台" />
           <div className="ea-supplies">

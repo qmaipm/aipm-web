@@ -76,7 +76,7 @@ export default function Page() {
             { t: "评结果", s: "照片由 AI 按同一标准评分", rec: ["问题识别", "责任划分", "整改工单"] },
             { t: "考核与结算", s: "日报、月报自动送达", rec: ["考核得分与明细", "整改完成情况", "结算依据"], human: "业主确认考核与结算" },
           ]}
-          caption={<>相关系统：<Link href={`${C}/space`}>空间与服务标准</Link> · <Link href={`${C}/sensing`}>服务感知</Link> · <Link href={`${C}/quality`}>品质巡查</Link> · <Link href={`${C}/reports`}>报表</Link></>}
+          caption={<>相关系统：<Link href={`${C}/space`}>服务标准与点位</Link> · <Link href={`${C}/sensing`}>服务感知</Link> · <Link href={`${C}/quality`}>品质巡查</Link> · <Link href={`${C}/reports`}>报表</Link></>}
         />
       </SolSection>
 

@@ -1,4 +1,5 @@
 // app/(site)/cases/fmclaw-equipment-inspection/page.tsx
+import Link from "next/link";
 import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -68,6 +69,7 @@ export default function Page() {
         <p>提升幅度最大的是运行班组，半年涨了 63 个百分点。本就表现不错的弱电班组也还有近 10 个百分点的空间被找出来。</p>
         <p>这些数字换成一句话：高压配电每天两次、消防水泵每天四次这样的安全要求，从写在制度里变成每天真实发生、漏了当天就被点出来。漏检漏修这个最大的隐患源头，被在场核验和智能预警两道闸堵住了。</p>
         <p>更重要的是往前看的能力。每一次巡检、每一次抄表都沉淀成设备级运行数据，设备健康趋势第一次可以被分析、被提前预警。管理者把精力从事后核查转向异常处置和预防性维护。</p>
+        <p>这个项目是该企业总部基地里先跑通的一个。之后同一套做法推到整个基地，几家物业服务商按一套标准做，见 <Link href="/cases/hq-campus-multi-vendor-inspection">总部基地的案例</Link>。</p>
         <CaseNote>
           口径说明：该项目每月执行巡检维保服务约 5,800 次；上述达标率为班组级服务达标率，统计周期为体系上线后半年。完整数据链同时用于审计与合规核查。
         </CaseNote>

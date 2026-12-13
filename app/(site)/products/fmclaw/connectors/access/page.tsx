@@ -67,9 +67,9 @@ export default function Page() {
         { k: "设备故障", before: "等业主刷不开门、投诉了才知道", after: "系统自动发现，直接派单" },
       ]}
       links={[
-        { title: "业主小程序", body: "访客邀请、开门都在业主的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "业主与租户小程序", body: "访客邀请、开门都在业主和租户的同一个入口里。", href: "/products/fmclaw/connectors/owner", linkText: "报事报修 · 业主小程序" },
         { title: "停车", body: "访客车和访客一起登记，道闸自动放行、按规则计费。", href: "/products/fmclaw/connectors/parking", linkText: "停车场管理系统" },
-        { title: "工单", body: "门禁点故障自动生成工单，派给工程人员，修好后自动核对设备状态。", href: "/products/fmclaw/connectors/owner", linkText: "看工单怎么跟进" },
+        { title: "工单", body: "门禁点故障自动生成工单，派给工程人员，修好后自动核对设备状态。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
       ]}
       reads={[{ href: "/insights/how-to-choose-visitor-management-system", title: "访客管理系统怎么选？小区、园区、写字楼各看什么" }, { href: "/insights/ai-property-management-system-features", title: "AI 物业管理系统有哪些功能？和智慧物业有什么区别" }]}
       serviceDesc="门禁与访客管理系统：适用于小区、园区、写字楼、道闸与会议室；一句话邀请访客、访客车同步放行；门禁点故障自动发现、自动派单；支持刷卡、NFC、二维码与人脸（经本人同意录入）。"
@@ -79,7 +79,7 @@ export default function Page() {
         { q: "门禁坏了，系统怎么知道？", a: "系统持续读取门禁读头和控制器的状态，离线、开关异常、长时间常开都会被发现，自动生成工单派给工程人员，修好后再核对一次状态。" },
         { q: "人脸识别会不会有隐私问题？", a: "人脸只在本人同意后录入，用于本项目的通行；业主也可以选择刷卡、NFC 或二维码。" },
         { q: "原来的门禁硬件要换吗？", a: "不一定。先看现有门禁和闸机能不能开放数据接口：能开放的原样接入，不能的再按项目评估是否更换。" },
-        { q: "门禁访客系统多少钱？", a: "软件按模块开通，个人版免费开始，项目团队版 19,800 元起；硬件和接入按项目报价，详见价格页。" },
+        { q: "门禁访客系统多少钱？", a: "按项目报价：软件按模块开通，不用一次买齐；硬件和接入一并报价。" },
       ]}
     />
   );

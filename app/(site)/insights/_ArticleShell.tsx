@@ -122,7 +122,6 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "ai-property-products-in-china": [
     { href: "/products/fmclaw", label: "AI 物业经理 FMClaw™" },
-    { href: "/pricing", label: "价格" },
     { href: "/cases", label: "客户案例" },
   ],
   "ai-property-products-in-production": [
@@ -131,7 +130,6 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "ai-property-management-platforms": [
     { href: "/products/fmclaw", label: "AI 物业经理 FMClaw™" },
-    { href: "/pricing", label: "价格" },
     { href: "/workshop/demo-day", label: "Demo Day" },
   ],
   "restroom-complaint-ai-solution": [
@@ -283,7 +281,7 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     title: "每个点位做什么、几次，做没做够自动核",
     description: "标准和频次落到每个服务点位，点位记录和计划逐点比对。",
     href: "/products/fmclaw/connectors/space",
-    label: "看空间与服务标准",
+    label: "看服务标准与点位",
   },
   "security-guard-shift-schedule": {
     title: "排班、考勤、巡逻用同一份数据",
@@ -366,10 +364,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "看 AI 物业管理系统",
   },
   "ai-work-order-system-for-property": {
-    title: "业主说一句话，工单自己建好、跟到办完",
-    description: "自动建单派单、超时催办升级、完成后回访，反复报修自动标出来。",
-    href: "/products/fmclaw/connectors/owner",
-    label: "看业主小程序与工单系统",
+    title: "所有要处理的事，进同一个工单池",
+    description: "报修、设备告警、监控预警、巡查隐患都自动建单，自动派单、催办、超时升级，复核之后再关单。",
+    href: "/products/fmclaw/connectors/workorder",
+    label: "看物业工单系统",
   },
   "how-to-choose-property-billing-software": {
     title: "修完直接出账，欠费和应收应付自动分析",
@@ -397,10 +395,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "看停车场管理系统",
   },
   "how-to-improve-property-satisfaction": {
-    title: "业主说一句话，工单自己建好、跟到办完",
-    description: "小程序和业主群都能报修，自动建单、催办、超时升级，满意度自动统计。",
+    title: "业主说一句话，报修就进了工单池",
+    description: "小程序和业主群都能报修，自动建单，进度随时问得到，办完自动回访。",
     href: "/products/fmclaw/connectors/owner",
-    label: "看业主小程序与工单",
+    label: "看报事报修 · 业主小程序",
   },
   "how-to-choose-visitor-management-system": {
     title: "访客一句话邀请，哪个门禁点坏了系统先知道",
@@ -457,10 +455,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "预约演示",
   },
   "how-to-stop-equipment-inspection-going-through-motions": {
-    title: "把你的一条巡检路线拿来核一遍",
-    description: "选一类故障最多的设备，先并行跑两周，看真实达标率是多少。不换系统。",
-    href: "/contact?intent=demo&from=insights/inspection",
-    label: "预约演示",
+    title: "台账、巡检、保养、维修，一台设备一份完整记录",
+    description: "人到设备旁才能填巡检单，读数拍照由 AI 识别，异常提前预警。先拿一类故障最多的设备跑两周。",
+    href: "/products/fmclaw/connectors/equipment",
+    label: "看设施设备管理系统",
   },
   "property-project-assessment-data": {
     title: "先把已知资料填进去",

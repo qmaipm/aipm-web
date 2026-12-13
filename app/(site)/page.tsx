@@ -52,13 +52,13 @@ export default function Home() {
           <div className="h-hero-cols">
             <div>
               <Link href="/solutions/smart-building" className="h-flash reveal"><em>智能体楼宇</em>已建的楼，交给智能体运营 <ArrowR s={13} /></Link>
-              <p className="h-kicker reveal">物业与设施管理的 AI 操作系统</p>
-              <h1 className="reveal">让 AI 真正在<br />物业与设施管理里<span className="nb">干活</span></h1>
+              <p className="h-kicker reveal">楼宇与设施管理的 AI 操作系统</p>
+              <h1 className="reveal">让 AI 真正在<br />楼宇与设施管理里<span className="nb">干活</span></h1>
               <p className="h-note reveal">
                 不是再加一个工具，而是把巡检、工单、客服、品质、结算等运营工作，一件件交给 AI。
               </p>
               <p className="h-note sub reveal">
-                FMClaw™ 连接模型、数据、系统、IoT 和机器人，已经在真实物业与设施管理项目中部署运行。
+                FMClaw™ 连接模型、数据、系统、IoT 和机器人，已经在真实楼宇与设施管理项目中部署运行。
               </p>
               <div className="cta-row reveal">
                 <Link href="/#product" className="btn btn-primary">看一条流程怎么自己跑完 <ArrowD /></Link>
@@ -221,34 +221,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ④ 一套 AI 能力 · 四种交付方式（2026-12-07 加入智能体楼宇，排第二：明年主方向） */}
+      {/* ④ 一套 AI 能力 · 四种交付方式（2026-12-07 加入智能体楼宇；2026-12-12 调到第一，与 /company「怎么合作」的顺序一致：智能体楼宇 → 平台交付 → 委托管理/AI 物业服务） */}
       <section className="h-band mist" id="delivery">
         <div className="wrap">
           <div className="h-sechead">
             <h2 className="h-h2 reveal"><span className="nb">同一套 AI 能力，</span><span className="nb">按你的目标交付</span></h2>
           </div>
           <div className="h-dlv">
-            <Link href="/products/fmclaw" className="h-dc reveal">
-              <div className="h-cardimg"><img src="/home/deliver-platform.webp" alt="傍晚的园区：清洁机器人与四足巡检机器人在无人广场上自主作业" loading="lazy" width={900} height={600} /></div>
-              <div className="dc-num">Ⅰ</div>
-              <h3><span className="nb">FMClaw™ 平台</span><span className="nb">与智能体交付</span></h3>
-              <p>客户保留自己的运营团队，启盟提供平台、FDE、数据治理和智能体生产落地。</p>
-              <div className="dc-fit"><span>适合</span>物业公司 · 集团客户 · 业主自用</div>
-              <span className="go">了解 FMClaw™ <ArrowR s={14} /></span>
-            </Link>
             <Link href="/solutions/smart-building" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-building.webp" alt="两位工程师在弱电机房里对照系统图纸" loading="lazy" width={900} height={600} /></div>
-              <div className="dc-num">Ⅱ</div>
+              <div className="dc-num">Ⅰ</div>
               <h3>智能体楼宇</h3>
               <p>已建的楼交给智能体运营，不换系统、不动设备。已建子系统接进来，靠人巡检的部位加装传感器补盲，智能体把告警、派单、复核跟到结果。</p>
               <div className="dc-fit"><span>适合</span>楼宇业主 · 集成商 · 弱电总包 · 设计院</div>
               <span className="go">了解智能体楼宇 <ArrowR s={14} /></span>
             </Link>
+            <Link href="/products/fmclaw" className="h-dc reveal">
+              <div className="h-cardimg"><img src="/home/deliver-platform.webp" alt="傍晚的园区：清洁机器人与四足巡检机器人在无人广场上自主作业" loading="lazy" width={900} height={600} /></div>
+              <div className="dc-num">Ⅱ</div>
+              <h3><span className="nb">FMClaw™ 平台</span><span className="nb">与智能体交付</span></h3>
+              <p>客户保留自己的运营团队，启盟提供平台、FDE、数据治理和智能体生产落地。</p>
+              <div className="dc-fit"><span>适合</span>物业公司 · 集团客户 · 业主自用</div>
+              <span className="go">了解 FMClaw™ <ArrowR s={14} /></span>
+            </Link>
             <Link href="/ai-service" className="h-dc reveal">
               <div className="h-cardimg"><img src="/home/deliver-managed.webp" alt="一位运营管理者通过多块屏幕同时管理多个物业项目" loading="lazy" width={900} height={600} /></div>
               <div className="dc-num">Ⅲ</div>
               <h3>爱物管 AI 物业服务</h3>
-              <p>由爱物管作为履约主体，直接交付可量化、可追溯的物业服务结果。</p>
+              <p>由爱物管作为履约主体，直接交付可量化、可追溯的物业服务结果。业主也可以整体委托管理，保留产权和收款账户。</p>
               <div className="dc-fit"><span>适合</span>园区 · 写字楼 · 商业综合体 · 政府办公</div>
               <span className="go">了解 AI 物业服务 <ArrowR s={14} /></span>
             </Link>
@@ -564,7 +564,7 @@ export default function Home() {
         items={[
           {
             q: "启盟科技和 FMClaw™ 是什么关系？",
-            a: "FMClaw™ 是启盟科技自研的 AI 物业管理系统，也是面向物业与设施管理的 AI 智能体平台。启盟科技是公司主体，旗下还有自营物业公司爱物管，平台先在自己的项目上完整验证，再对外交付。",
+            a: "FMClaw™ 是启盟科技自研的 AI 物业管理系统，也是面向物业与设施管理的 AI 智能体平台，同时是智能体楼宇（Building AI）的运营平台。启盟科技是公司主体，旗下还有自营物业公司爱物管，平台先在自己的项目上完整验证，再对外交付。",
           },
           {
             q: "物业公司引入 AI，从哪个业务开始最稳妙？",

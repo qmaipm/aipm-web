@@ -124,7 +124,7 @@ export default function Page() {
       {/* BOTTOM CTA */}
       <section className="endcta">
         <div className="wrap">
-          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">物业与设施管理的日常运营</span></h2>
+          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">楼宇与设施管理的日常运营</span></h2>
           <p className="reveal">从你的一个真实业务开始。</p>
           <div className="cta-row reveal">
             <Link href="/workshop" className="btn btn-primary">预约 FMClaw™ 加速营 <Arrow s={16} /></Link>

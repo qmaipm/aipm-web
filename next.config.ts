@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // /partners/channel → /partners/reseller → /partners/program 两代旧路径均直接指向最终 URL
   async redirects() {
     return [
+      // 2026-12-13 价格页下线：旧地址统一跳到联系页（预选「获取报价」），保住已收录与外链的访客
+      { source: "/pricing", destination: "/contact?intent=quote&from=pricing", permanent: true },
       // 2026-12-07：智能体园区伙伴 → 智慧楼宇 AI 伙伴（主词改为有真实搜索量的「智慧楼宇」），两代旧路径直指最终 URL
       { source: "/partners/building", destination: "/partners/smart-building", permanent: true },
       { source: "/partners/agent-park", destination: "/partners/smart-building", permanent: true },

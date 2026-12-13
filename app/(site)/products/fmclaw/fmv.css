@@ -186,3 +186,4 @@
 .fmv-buy__note{margin:20px 0 0;max-width:44em;font-size:14.5px;line-height:1.75;color:var(--s-mut)}
 .fmv-buy__note a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.fmv-buy{margin-top:52px;padding-top:32px}.fmv-buy>p{font-size:15.5px}}
+.fmv-lead a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}.fmv-lead a:hover{text-decoration-color:#fff}

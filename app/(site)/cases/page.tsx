@@ -53,8 +53,8 @@ const GROUPS: {
     who: "如果你在企业里负责行政、IT 或设施",
     // 介绍句里的问题词与 hero 入口行、卡片 chip 逐字一致（§3g）：同一个词在三个高度各出现一次，
     // 分别负责进门、确认走对了、扫到时认出。不要在这里另起一套我们自己的产品术语。
-    what: "这里的五个项目，各自解决一件事：报修响应慢、巡检走过场、供应商管不住、保洁质量不稳定、多项目管不过来。不动现有平台、不换团队，先跑通一件。",
-    slugs: ["property-group-chat-ai-service", "fmclaw-equipment-inspection", "coworking-supplier-reconciliation", "restroom-quality", "gigafactory-4-vendor-cleaning"],
+    what: "这里的六个项目，各自解决一件事：报修响应慢、巡检走过场、供应商管不住、保洁质量不稳定、多项目管不过来。不动现有平台、不换团队，先跑通一件。",
+    slugs: ["property-group-chat-ai-service", "fmclaw-equipment-inspection", "hq-campus-multi-vendor-inspection", "coworking-supplier-reconciliation", "restroom-quality", "gigafactory-4-vendor-cleaning"],
   },
   {
     id: "for-safety",

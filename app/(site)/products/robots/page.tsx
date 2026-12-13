@@ -125,7 +125,7 @@ export default function Page() {
       {/* ===== END CTA ===== */}
       <section className="endcta">
         <div className="wrap">
-          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">物业与设施管理的日常运营</span></h2>
+          <h2 className="reveal"><span className="nb">把 AI 接入</span><span className="nb">楼宇与设施管理的日常运营</span></h2>
           <p className="reveal">从你的一个真实业务开始。</p>
           <p className="reveal" style={{ fontSize: 14 }}>
             <Link href="/products/fmclaw/connectors" style={{ color: "#3fd9b8", fontWeight: 600 }}>查看工具箱 →</Link>

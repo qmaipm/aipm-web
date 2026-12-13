@@ -74,7 +74,7 @@ export default function Page() {
       links={[
         { title: "门禁与访客", body: "业主邀请访客时一起登记车牌，访客车到了自动放行、按规则计费。", href: "/products/fmclaw/connectors/access", linkText: "门禁与访客系统" },
         { title: "收费", body: "临停、月卡收入自动入账，和物业费在同一张账里。", href: "/products/fmclaw/connectors/billing", linkText: "物业收费系统" },
-        { title: "工单", body: "道闸故障、车牌识别异常自动生成工单，派给工程人员。", href: "/products/fmclaw/connectors/owner", linkText: "业主小程序与工单" },
+        { title: "工单", body: "道闸故障、车牌识别异常自动生成工单，派给工程人员。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
       ]}
       reads={[{ href: "/insights/parking-daily-report-template", title: "停车场日报怎么写？每天必看的五项数据（附模板）" }, { href: "/insights/parking-fee-evasion-prevention", title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理" }]}
       serviceDesc="停车场管理系统：车牌识别、道闸、临停计费、月卡、访客车；AI 每天自动生成停车日报发给项目经理，含收费、进出流量、在场车辆、长时间停放与违规抬杆。"
@@ -84,7 +84,7 @@ export default function Page() {
         { q: "停车场日报一般写什么？", a: "常见的是五项：收费情况、车辆进出流量、在场车辆统计、长时间停放车辆、违规抬杆。前两项看经营，后三项看要处理的事。这里的日报每天由 AI 自动生成，早上发给项目经理。" },
         { q: "能防止停车场逃费、漏收吗？", a: "能发现。每一次抬杆都和缴费、放行记录比对，对不上的按时间和出入口列在日报里，便于当天核查。是否追缴、怎么处理，由项目上决定。" },
         { q: "原来的道闸和停车系统要换吗？", a: "不用。现有的道闸、相机和停车系统原样接入，读取数据生成日报；需要换硬件的情况，按项目评估。" },
-        { q: "停车场管理系统多少钱？", a: "按模块开通。个人版免费开始，项目团队版 19,800 元起；硬件和数据接入按项目报价，详见价格页。" },
+        { q: "停车场管理系统多少钱？", a: "按项目报价：软件按模块开通，不用一次买齐；硬件和数据接入一并报价。" },
       ]}
     />
   );

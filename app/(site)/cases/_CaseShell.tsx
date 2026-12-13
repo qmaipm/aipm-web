@@ -317,7 +317,8 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   // 2026-12-07 GEO：补回工单页（原来只有工单页 → 本案例单向），名称对齐工具箱现行命名
   "property-group-chat-ai-service": [
     { href: "/ai-service/customer-service", label: "AI 客服管家" },
-    { href: "/products/fmclaw/connectors/owner", label: "业主小程序与工单系统" },
+    { href: "/products/fmclaw/connectors/workorder", label: "物业工单系统" },
+    { href: "/products/fmclaw/connectors/owner", label: "报事报修 · 业主小程序" },
   ],
   "property-group-auto-operation-report": [
     { href: "/products/fmclaw/ontology", label: "FM 数据本体" },
@@ -325,7 +326,14 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "coworking-supplier-reconciliation": [{ href: "/ai-service/cleaning", label: "AI 清洁服务" }],
   "restroom-quality": [{ href: "/ai-service/cleaning", label: "AI 清洁服务" }],
-  "fmclaw-equipment-inspection": [{ href: "/ai-service/facility", label: "AI 设施设备服务" }],
+  "fmclaw-equipment-inspection": [
+    { href: "/ai-service/facility", label: "AI 设施设备服务" },
+    { href: "/products/fmclaw/connectors/equipment", label: "设施设备管理系统" },
+  ],
+  "hq-campus-multi-vendor-inspection": [
+    { href: "/products/fmclaw/connectors/equipment", label: "设施设备管理系统" },
+    { href: "/solutions/owners", label: "楼宇业主与园区方案" },
+  ],
   "intl-hospital-medical-grade-fm": [
     { href: "/ai-service/facility", label: "AI 设施设备服务" },
     { href: "/ai-service/cleaning", label: "AI 清洁服务" },
@@ -359,6 +367,7 @@ const AGENT_LINKS: Record<string, { href: string; label: string }[]> = {
   "coworking-supplier-reconciliation": [SD, RV],
   "restroom-quality": [OP, QA],
   "fmclaw-equipment-inspection": [QA, OP],
+  "hq-campus-multi-vendor-inspection": [SD, QA],
   "campus-cctv-photo-ai-review": [QA],
   "provincial-cultural-venue-smart-building": [OP],
 };
