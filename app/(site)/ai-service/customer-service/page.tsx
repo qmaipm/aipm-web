@@ -314,7 +314,7 @@ export default function Page() {
             <Link className="cs-src__card reveal" href="/ai-service/facility">
               <span className="lb">数据来源 · 设施设备</span>
               <h3>每一次巡检的在场核验凭据</h3>
-              <p>巡没巡、检没检、有没有漏，签到率 99% 的账本随你查。</p>
+              <p>巡没巡、检没检、有没有漏，到岗率 99% 的账本随你查。</p>
               <span className="go">AI 设施设备服务 <Arrow s={13} /></span>
             </Link>
             <Link className="cs-src__card reveal" href="/ai-service/security">

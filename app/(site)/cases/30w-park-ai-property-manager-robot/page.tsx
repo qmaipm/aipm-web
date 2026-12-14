@@ -1,6 +1,6 @@
 // app/(site)/cases/30w-park-ai-property-manager-robot/page.tsx
 import Link from "next/link";
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -27,14 +27,27 @@ export default function Page() {
 
       <CaseSection eyebrow="AI 做了什么" title="先有调度大脑，四个要素才融得起来">
         <p>这个园区把顺序摆对了：先有 FMClaw 这个调度大脑，再谈上机器人。</p>
+        <CaseShift
+          before={{ steps: ["机器人各扫各的", "边角没人补", "机器越多越乱"] }}
+          after={{ steps: ["点位排进一张表", "机器人管重复作业", "人补边角和突发", "投诉降 80% 以上"] }}
+          point="机器人买得到，调度买不到。先把人和机器在时间、空间、工序上排明白，机器人才派得上用场。"
+        />
         <CaseFlow steps={[
           { k: "统一机器人接口", d: "把清洁、巡检等机器人接进同一个系统统一调度，动态规划路径、排任务优先级、响应突发任务。" },
           { k: "人机同表对齐", d: "机器人接下夜间、清晨这些非高峰时段的高频重复清洁，人去补边角、处理突发污染、做深度保洁。" },
           { k: "AIoT 替代人眼巡场", d: "园区全域铺低成本传感网络做全天候巡场，纸质签到升级成自动的在岗与工时采集。" },
-          { k: "AI 诊断并派单", d: "海量数据经智能诊断转成清晰的行动建议，管理者勾选批准后，工单下发、通知、督办由 AI 接管。" },
+          { k: "AI 诊断并派单", d: "海量数据经智能诊断转成清晰的行动建议，管理者勾选批准后，工单下发、通知、督办由系统完成。" },
         ]} />
+        <CaseFig
+          src="/cases/scene-tech-park.webp"
+          alt="清晨的科技园广场上，两台室外清洁机器人在步道上作业，一位保洁员在长椅和花池边角手工清扫"
+          caption="场景还原：清晨，两台机器人负责大面积步道，保洁员补机器人到不了的长椅和花池边角。人和机器排在同一张任务表上。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
         <p>最终跑顺的现场配置是 23 名一线人员搭配 16 台清洁机器人。</p>
-        <p>启盟做的不是一套软件拿来试。它自 2017 年起聚焦非住宅设施管理，2019 年起自己下场运营物业公司。自己装传感器、跑工单、面对住户投诉，在真实现场里把 AI 磨出来。</p>
+        <p>启盟自 2017 年起聚焦非住宅设施管理，2019 年起自己运营物业公司。自己装传感器、跑工单、面对住户投诉，在真实现场里把 AI 磨出来。</p>
       </CaseSection>
 
       <CaseFriction

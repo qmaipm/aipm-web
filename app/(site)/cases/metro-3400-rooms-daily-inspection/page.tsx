@@ -1,5 +1,5 @@
 // app/(site)/cases/metro-3400-rooms-daily-inspection/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -31,14 +31,27 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="每个机房每一天，都有确凿记录">
-        <p>FMClaw 接手后先把「人有没有真到机房」这一关把住。启盟把这套做法叫「人单合一」。</p>
+        <p>FMClaw 先把「人有没有真到机房」这一关把住，做法是人单合一。</p>
+        <CaseShift
+          before={{ steps: ["机房挂纸质本", "到场签字填写", "抽查撞上才知道"] }}
+          after={{ steps: ["人到机房", "巡检单才打开", "系统全量核对", "漏检当天预警"] }}
+          point="外包巡检管得住，靠的是三方看同一份事实。逐次核验代替抽查，漏检不必等出事才发现。"
+        />
         <CaseFlow steps={[
           { k: "到场才解锁填单", d: "巡检人员真实到达指定机房才能解锁该机房的填单权限，同时记录停留时长。整个过程无感完成。" },
-          { k: "电子巡检单引导执行", d: "按每个机房的检查内容逐项引导，记录实时回传。" },
+          { k: "电子巡检单引导执行", d: "按每个机房的检查内容逐项引导，记录当场回传。" },
           { k: "系统全量核对", d: "全线机房的日修日检要求，FMClaw 每天自己核对，哪个机房没到、哪个频次没达标，当天在报表里点出来。" },
           { k: "管理者只处理异常", d: "不再事后翻簿子、跑现场抽查。抽查只能覆盖极小一部分，系统核的是全量。" },
         ]} />
-        <p>这一关把住之后，代签与补填从机制上失去了空间。它保护的恰恰是认真干活的人，干了就是干了，说得清、赖不掉。</p>
+        <CaseFig
+          src="/cases/scene-metro.webp"
+          alt="地铁站地下设备房里，成排的灰色电气柜，一位穿橙色反光背心的巡检员站在柜前看手机，门边装着一个小型传感器"
+          caption="场景还原：巡检员到了设备房，巡检单才打得开，停留时长同时记下。全线每个机房每天的到位情况，第二天一早汇总到报表。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>这一关把住之后，代签与补填没有了余地。它保护的是认真干活的人，干了就是干了，说得清。</p>
         <p>三方的关系随之改变。地铁方可以确认日修日检每天真实发生。服务商拿到了向甲方证明交付的数据，也第一次看清自己队伍的执行情况。巡检员的考核不再取决于运气。同一份数据，三方各取所需。</p>
       </CaseSection>
 
@@ -64,7 +77,7 @@ export default function Page() {
             { k: "代签补填", before: "无法核实", after: "机制上没有空间" },
           ]}
         />
-        <p>每个机房每天的到位情况全量可查。对轨道交通这样把安全放在第一位的行业，最大的隐患源头被从机制上堵住了。</p>
+        <p>每个机房每天的到位情况全量可查。对把安全放在首位的轨道交通，漏检漏修这个隐患有了每天的核对。</p>
         <p>这套做法不只属于地铁。高铁站、机场与地铁的共性是机房与设备点位多、安全等级高、巡检高度依赖外包团队、后果承担不起。</p>
       </CaseSection>
       <CaseFit slug="metro-3400-rooms-daily-inspection"

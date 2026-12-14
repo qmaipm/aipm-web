@@ -4,7 +4,8 @@ import "./article.css";
 import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import { FMCLAW_URL } from "@/lib/nav";
-import { getCase, getRelated } from "./cases";
+import { getCase, getRelated, groupOfCase } from "./cases";
+import { SYSTEMS, sysHref } from "../products/fmclaw/connectors/_systems";
 
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 
@@ -225,6 +226,44 @@ export function CaseFig({
   );
 }
 
+/* 痛点 → 做法的两条泳道（2026-12-13）。用 CSS 画，不用图片：
+   上面一条是「原来」，灰色虚线，最后一站是断点（事情在这里停住）；
+   下面一条是「现在」，实线，一个光点沿线走到最后一站。point 一句话说这个案例在说明什么。
+   每条 3–4 站，每站 ≤10 字；窄屏改竖排。prefers-reduced-motion 下光点静止。 */
+export function CaseShift({
+  before,
+  after,
+  point,
+  label = "这个案例改了什么",
+}: {
+  before: { k?: string; steps: string[] };
+  after: { k?: string; steps: string[] };
+  point: string;
+  label?: string;
+}) {
+  const lane = (cls: string, k: string, steps: string[]) => (
+    <div className={`cs-lane ${cls}`}>
+      <div className="cs-k">{k}</div>
+      <ol className="cs-track" style={{ ["--n" as string]: steps.length }}>
+        {steps.map((t, i) => (
+          <li className="cs-stop" key={t + i}>
+            <i aria-hidden="true" />
+            <span>{t}</span>
+          </li>
+        ))}
+        {cls === "now" ? <b className="cs-dot" aria-hidden="true" /> : null}
+      </ol>
+    </div>
+  );
+  return (
+    <figure className="cs-fig" aria-label={label}>
+      {lane("was", before.k ?? "原来", before.steps)}
+      {lane("now", after.k ?? "现在", after.steps)}
+      <figcaption className="cs-point"><em>这个案例说明</em>{point}</figcaption>
+    </figure>
+  );
+}
+
 /* 侧注：政策依据、合规声明、口径说明——从叙事里拿出来单独放，不再当插入语 */
 export function CaseNote({ children }: { children: React.ReactNode }) {
   return <div className="cf-note">{children}</div>;
@@ -374,16 +413,22 @@ const AGENT_LINKS: Record<string, { href: string; label: string }[]> = {
 
 export default function CaseShell({ slug, children }: { slug: string; children: React.ReactNode }) {
   const c = getCase(slug);
+  const g = groupOfCase(c);
   const related = getRelated(slug, 3);
   const trades = TRADE_LINKS[slug] || [];
   const agents = AGENT_LINKS[slug] || [];
   const pageUrl = `${SITE_URL}/cases/${c.slug}`;
+  // 这个项目用到的系统：名称取自工具箱登记表，逐个链到系统页（系统页反向自动列出本案例）。
+  const systems = c.systems
+    .map((id) => SYSTEMS.find((x) => x.slug === id))
+    .filter((x): x is (typeof SYSTEMS)[number] => Boolean(x));
 
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: c.seoTitle,
     description: c.metaDescription,
+    image: `${SITE_URL}${c.cover}`,
     inLanguage: "zh-CN",
     author: { "@type": "Organization", name: "启盟科技" },
     publisher: {
@@ -392,9 +437,21 @@ export default function CaseShell({ slug, children }: { slug: string; children: 
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-stalliance-clean.png` },
     },
     mainEntityOfPage: pageUrl,
-    articleSection: c.industry,
+    articleSection: g.crumb,
+    about: [c.industry, ...c.lines, ...systems.map((x) => x.full)],
+    mentions: systems.map((x) => ({ "@type": "SoftwareApplication", name: x.full, url: `${SITE_URL}${sysHref(x.slug)}` })),
     datePublished: c.datePublished,
     dateModified: c.dateModified,
+  };
+  const crumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "启盟科技", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "客户案例", item: `${SITE_URL}/cases` },
+      { "@type": "ListItem", position: 3, name: g.crumb, item: `${SITE_URL}/cases#${g.anchor}` },
+      { "@type": "ListItem", position: 4, name: c.title, item: pageUrl },
+    ],
   };
   const faqLd = c.faq?.length
     ? {
@@ -410,30 +467,36 @@ export default function CaseShell({ slug, children }: { slug: string; children: 
 
   return (
     <main className="casefx">
-      <JsonLd data={faqLd ? [articleLd, faqLd] : articleLd} />
+      <JsonLd data={faqLd ? [articleLd, crumbLd, faqLd] : [articleLd, crumbLd]} />
 
-      {/* HERO */}
+      {/* HERO：左文右图。封面是场景示意，不是证据，所以图注写明。 */}
       <section className="cf-hero">
         <div className="wrap cf-hero-top">
-          <span className="cf-crumb">
-            <Link href="/cases">客户案例</Link><i>/</i>{c.theme}
-          </span>
-          {/* 档案栏：行业 / 规模 / 地区 各自成 chip，读者可以按维度对号入座，
-              而不是读一行灰色小字注释。 */}
-          <dl className="cf-facts">
-            {[
-              { k: "行业", v: c.industry },
-              { k: "规模", v: c.scale },
-              { k: "地区", v: c.location },
-            ].map((f) => (
-              <div className="cf-fact" key={f.k}>
-                <dt>{f.k}</dt>
-                <dd>{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <h1 className="cf-h1">{c.title}</h1>
-          <p className="cf-lead">{c.summary ?? c.lead}</p>
+          <div className="cf-hero-grid">
+            <div className="cf-hero-text">
+              <span className="cf-crumb">
+                <Link href="/cases">客户案例</Link><i>/</i><Link href={`/cases#${g.anchor}`}>{g.crumb}</Link>
+              </span>
+              <dl className="cf-facts">
+                {[
+                  { k: "业态", v: c.industry },
+                  { k: "规模", v: c.scale },
+                  { k: "地区", v: c.location },
+                ].map((f) => (
+                  <div className="cf-fact" key={f.k}>
+                    <dt>{f.k}</dt>
+                    <dd>{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h1 className="cf-h1">{c.title}</h1>
+              <p className="cf-lead">{c.summary}</p>
+            </div>
+            <figure className="cf-hero-media">
+              <img src={c.cover} alt="" width={1120} height={630} fetchPriority="high" decoding="async" />
+              <figcaption>场景示意</figcaption>
+            </figure>
+          </div>
           <div className="cf-metrics">
             {c.metrics.map((m) => (
               <div className="cf-metric" key={m.label}>
@@ -441,16 +504,19 @@ export default function CaseShell({ slug, children }: { slug: string; children: 
               </div>
             ))}
           </div>
-          {/* 页面上不放发布/更新日期（2026-08-07 用户裁定）：案例讲的是持续运行的项目，
-              日期只会让读者去算「这案例是不是过时了」，不提供任何决策信息。
-              datePublished/dateModified 仍保留在 cases.ts 与 Article JSON-LD 里：
-              搜索引擎与 AI 引擎需要时效信号，那是数据，不是版面。 */}
-          <dl className="cf-facts cf-facts-2">
-            <div className="cf-fact">
-              <dt>采用产品</dt>
-              <dd>{c.product}</dd>
-            </div>
-          </dl>
+          {/* 页面上不放发布/更新日期（2026-08-07 用户裁定），日期只留在 JSON-LD。
+              「采用产品」改为「用到的系统」（2026-12-13）：系统名称链到工具箱，读者能直接看这个系统做什么。 */}
+          <div className="cf-sys">
+            <span className="cf-sys-k">这个项目用到的系统</span>
+            <ul>
+              {systems.map((x) => (
+                <li key={x.slug}><Link href={sysHref(x.slug)}>{x.name}</Link></li>
+              ))}
+            </ul>
+            <span className="cf-sys-line">
+              {c.lines.join(" · ")}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -465,7 +531,8 @@ export default function CaseShell({ slug, children }: { slug: string; children: 
           <div className="cf-related">
             {related.map((r) => (
               <Link className="cf-rcard" href={`/cases/${r.slug}`} key={r.slug}>
-                <div className="rmeta">{r.industry} · {r.scale} · {r.location}</div>
+                <img className="cf-rimg" src={r.cover} alt="" width={1120} height={630} loading="lazy" decoding="async" />
+                <div className="rmeta">{r.industry} · {r.location}</div>
                 <h3>{r.title}</h3>
                 <p>{r.lead}</p>
               </Link>

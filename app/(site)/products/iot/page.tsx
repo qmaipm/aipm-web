@@ -181,7 +181,7 @@ export default function Page() {
             <figcaption className="iot-ba-cap">照片是 BA 的物理现场，旁边是它的三层结构，设备感知不推倒重来，从管理层把数据读出来即可。</figcaption>
           </figure>
           <p className="iot-value">设备的异常，在停机或故障之前，就被看见。</p>
-          <p className="iot-case-note">设备感知加上在场核验，在<Link href="/cases/fmclaw-equipment-inspection">头部互联网大厂总部的巡检案例</Link>里，把 100 多个机房的巡检达标率从 35% 做到 98%。</p>
+          <p className="iot-case-note">设备感知加上在场核验，在<Link href="/cases/fmclaw-equipment-inspection">头部互联网企业总部的巡检案例</Link>里，把 100 多个机房的巡检达标率从 35% 做到 98%。</p>
         </div>
       </section>
 

@@ -66,9 +66,6 @@ export default function Page() {
         { title: "工单", body: "隐患自动生成工单，派给工程或保洁，整改完成后写回巡查记录。", href: "/products/fmclaw/connectors/workorder", linkText: "工单系统" },
         { title: "楼宇与消防设备", body: "消防泵、报警主机等设备数据接入后，异常和巡查记录放在一起看。", href: "/products/fmclaw/connectors/building", linkText: "楼宇自控与设备能耗" },
       ]}
-      cases={[
-        { scene: "德国工业巨头上海合资工厂", result: <>危化材料区域双人双岗定时巡查，另有消防巡查要求；每次巡查人员、时间、区域、停留时长自动成档，每月外部核查直接拿得出。</>, href: "/cases/hazardous-area-dual-person-patrol" },
-      ]}
       reads={[
         { href: "/insights/fire-patrol-frequency-and-records", title: "消防巡查多久一次？巡查记录表怎么填、保存多久" },
         { href: "/insights/guard-patrol-missed-checkpoints", title: "保安巡更漏巡怎么办？怎么发现、怎么查、怎么避免" },

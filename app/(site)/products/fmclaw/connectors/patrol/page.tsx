@@ -66,9 +66,6 @@ export default function Page() {
         { title: "工时", body: "保安的在场工时、巡逻工时自动算进工时报表。", href: "/products/fmclaw/connectors/workforce", linkText: "工时管理与考勤排班" },
       ]}
       ui={{ src: "/images/agents/op-sensor.webp", alt: "点位日报真实界面：可切换保洁、保安、工程，查看某个点位的服务时长、到访人数与每次进入、离开时间", caption: "真实界面 · 点位日报（可切换保洁、保安、工程）：每次进入、离开、停留多久", w: 2000, h: 990 }}
-      cases={[
-        { scene: "德国工业巨头上海合资工厂", result: <>危化材料区域双人双岗定时巡查，每次两人是否都到位逐次核验，记录每月经得起外部核查。</>, href: "/cases/hazardous-area-dual-person-patrol" },
-      ]}
       reads={[
         { href: "/insights/how-to-choose-guard-tour-system", title: "巡更系统哪个好？巡更棒、手机扫码、智能工牌怎么选" },
         { href: "/insights/guard-patrol-missed-checkpoints", title: "保安巡更漏巡怎么办？怎么发现、怎么查、怎么避免" },

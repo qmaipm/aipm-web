@@ -64,11 +64,6 @@ export default function Page() {
         { title: "合同结算", body: "外包保洁按合同和作业记录核量，出账单草稿。", href: "/products/fmclaw/connectors/contracts", linkText: "合同与供应商结算" },
       ]}
       ui={{ src: "/images/agents/qa-clean-batch.webp", alt: "清洁质检界面：办公区现场照片质检，7 张照片逐张给出评分", caption: "真实界面 · 批量照片质检：现场照片逐张评分，可生成质检报告（数据已脱敏）", w: 2000, h: 987 }}
-      cases={[
-        { scene: "通信设备龙头 · 2000 多个卫生间", result: <>达标率稳定 <b>95% 以上</b>，卫生间投诉下降约 <b>30%</b></>, href: "/cases/restroom-quality" },
-        { scene: "世界级新能源汽车超级工厂 · 保洁", result: <><b>4 家供应商</b>在同一标准下衡量交付</>, href: "/cases/gigafactory-4-vendor-cleaning" },
-        { scene: "全球化共享办公 · 服务标准", result: <><b>近 90 个社区</b>共用一套量化服务标准</>, href: "/cases/coworking-supplier-reconciliation" },
-      ]}
       reads={[
         { href: "/insights/cleaning-sop-and-frequency", title: "保洁 SOP 怎么写？清洁频次怎么定才合理" },
         { href: "/insights/restroom-complaint-ai-solution", title: "商场园区卫生间投诉多，有什么智能化方案" },

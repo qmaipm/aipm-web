@@ -110,7 +110,7 @@ export default function Page() {
 
       <SolSection title="在用的项目">
         <SolCases items={[
-          { scene: "头部互联网大厂总部 · 工程部", result: <>设备巡检逐次核验，运行班组达标率 <b>35% → 98%</b></>, href: "/cases/fmclaw-equipment-inspection" },
+          { scene: "头部互联网企业总部 · 工程部", result: <>设备巡检逐次核验，运行班组达标率 <b>35% → 98%</b></>, href: "/cases/fmclaw-equipment-inspection" },
           { scene: "上海一家三级综合国际医院 · 客服与工程", result: <>六周内工单及时接单率 <b>24% → 95%</b></>, href: "/cases/intl-hospital-medical-grade-fm" },
           { scene: "一家百强物业集团 · 信息化部", result: <><b>500 多个项目</b>的运营报告每天自动送达</>, href: "/cases/property-group-auto-operation-report" },
         ]} />

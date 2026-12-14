@@ -40,7 +40,7 @@ const TYPES = [
     res: <>共享办公 <strong>近 90 个社区</strong>用同一套标准考核</>,
   },
   {
-    href: "/cases/provincial-cultural-venue-smart-building", img: "/cases/cover-cultural-venue.jpg", alt: "公共文化场馆中庭，高处是玻璃穹顶，两侧是书架",
+    href: "/cases/provincial-cultural-venue-smart-building", img: "/cases/cover-cultural-venue.webp", alt: "公共文化场馆中庭，高处是玻璃穹顶，两侧是书架",
     t: "公共场馆 · 医院 · 高校", who: "后勤保障、信息中心", start: "从已建楼宇系统接入和人工巡检部位补盲开始。",
     res: <>省级公共文化场馆 <strong>12 个</strong>已建系统、<strong>9 周</strong>上线</>,
   },
@@ -248,7 +248,7 @@ export default function Page() {
 
       <SolSection id="case" title="在用的项目" tone="mist">
         <article className="ow-feature">
-          <figure className="ow-feature__img"><img src="/cases/cover-cultural-venue.jpg" alt="省级公共文化场馆的中庭与书架" loading="lazy" width={1264} height={711} /></figure>
+          <figure className="ow-feature__img"><img src="/cases/cover-cultural-venue.webp" alt="省级公共文化场馆的中庭与书架" loading="lazy" width={1264} height={711} /></figure>
           <div className="ow-feature__b">
             <span className="k">公共场馆 · 信息化部与后勤保障</span>
             <h3>省级公共文化场馆：不换系统，出了问题自动派人</h3>

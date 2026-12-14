@@ -20,10 +20,10 @@ const tagsBlock = src.slice(
 );
 
 const perCase = {};
-const re = /"([a-z0-9-]+)":\s*\{\s*industryTag:\s*"([^"]+)",\s*useCases:\s*\[([^\]]+)\]/g;
+const re = /"([a-z0-9-]+)":\s*\{\s*useCases:\s*\[([^\]]+)\]/g;
 let m;
 while ((m = re.exec(tagsBlock))) {
-  perCase[m[1]] = (m[3].match(/"([^"]+)"/g) || []).map((x) => x.replace(/"/g, ""));
+  perCase[m[1]] = (m[2].match(/"([^"]+)"/g) || []).map((x) => x.replace(/"/g, ""));
 }
 
 const orderMatch = src.match(/USE_CASE_ORDER = \[([\s\S]*?)\] as const/);

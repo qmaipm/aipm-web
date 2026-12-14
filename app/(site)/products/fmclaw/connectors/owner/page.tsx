@@ -55,9 +55,6 @@ export default function Page() {
         { title: "收费", body: "有偿维修办完，直接生成对应的收费单推给业主。", href: "/products/fmclaw/connectors/billing", linkText: "物业收费系统" },
         { title: "门禁与访客", body: "业主在同一个入口邀请访客，访客凭码通行。", href: "/products/fmclaw/connectors/access", linkText: "门禁与访客系统" },
       ]}
-      cases={[
-        { scene: "一家大型企业总部 · 报事报修", result: <>AI 读懂群消息，报事 <b>1 分钟内</b>自动派单</>, href: "/cases/property-group-chat-ai-service" },
-      ]}
       reads={[{ href: "/insights/how-to-improve-property-satisfaction", title: "物业满意度怎么提升？业主在意的是更快、更方便、更懂他" }]}
       serviceDesc="报事报修 · 业主小程序：业主和租户一句话或语音报修，AI 自动建单进入工单系统，人确认后派出；进度随时可问，办完自动回访，满意度自动统计。"
       faq={[

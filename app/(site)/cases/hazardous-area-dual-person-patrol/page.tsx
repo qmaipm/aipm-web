@@ -1,5 +1,5 @@
 // app/(site)/cases/hazardous-area-dual-person-patrol/page.tsx
-import CaseShell, { CaseFit, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseWins, CaseSection, CaseFlow, CaseCompare, CaseNote, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -28,13 +28,26 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="缺岗漏巡当天点出，核查换成数据链">
-        <p>FMClaw™ 接入后，双人双岗从制度变成每班次核验的事实。启盟的「人单合一」现场核验分别确认两名巡查人员是否都真实到达、各自停留多久。整个核验无感完成，巡查员不需要额外操作。</p>
+        <p>FMClaw™ 接入后，双人双岗从制度变成每班次核验的事实。人单合一的到场核验分别确认两名巡查人员是否都到达、各自停留多久，巡查员不需要额外操作。</p>
+        <CaseShift
+          before={{ steps: ["双人双岗写在制度里", "签到本签字", "核查时心里没底"] }}
+          after={{ steps: ["两人分别核验到场", "缺岗当天预警", "数据链逐条可查"] }}
+          point="巡查记录要经得起第三方，凭据就得是可追溯的数据。签名证明不了人到过，逐人核验可以。"
+        />
         <CaseFlow steps={[
           { k: "把要求交给系统", d: "哪些区域、每天几次、每次两人，规则一次配置到位。" },
           { k: "逐人核验到场", d: "两名人员分别确认是否到达与停留时长，只到一人或都没到即判缺岗。" },
           { k: "AI 当天判断异常", d: "缺岗、漏巡、到得不准时、频次不达标，当天进预警。" },
           { k: "管理者只看异常", d: "不必翻记录对签名，看到的是需要处理的那几条。" },
         ]} />
+        <CaseFig
+          src="/cases/scene-hazmat.webp"
+          alt="工厂危化材料区域的围栏外，两名戴白色安全帽的巡查员并肩沿黄线巡查，一人手持平板，围栏内是放在防漏托盘上的钢桶"
+          caption="场景还原：两名巡查员一起到达危化区域，系统分别记下两人的到场和停留时长。只到一个人，当天就判定缺岗。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
         <p>外包队伍的管理随之改变。甲方对着数据验收，服务商对着数据管人。哪一班、哪个区域、谁没到位，双方看到的是同一份记录。</p>
         <p>对核查环节，改变是根本性的。月度外部核查时，工厂拿出的是每一次巡查的人员、时间、区域、停留时长构成的数据链，可逐条追溯。消防巡查记录也在同一套体系里管理。</p>
       </CaseSection>
@@ -54,7 +67,7 @@ export default function Page() {
             { k: "外包队伍管理", before: "各说各的", after: "甲乙双方看同一份记录" },
           ]}
         />
-        <p>安全等级最高的区域，配上了同等级的管理方式。</p>
+        <p>结果落在三处：每一班次两人是否齐岗当天可知；缺岗、漏巡不再等月底发现；月度外部核查拿出的是可逐条追溯的数据链。安全等级高的区域，配上了同等级的管理方式。</p>
       </CaseSection>
       <CaseFit slug="hazardous-area-dual-person-patrol"
         fit={[

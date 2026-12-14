@@ -81,9 +81,6 @@ export default function Page() {
         { title: "编制与预算", body: "按点位、频次和人效测算项目人员编制和预算。", href: "/solutions/service-design", linkText: "服务设计" },
       ]}
       ui={{ src: "/images/agents/rv-payroll.webp", alt: "薪资与 KPI 核算真实界面：薪酬汇总按审批级次逐级确认，明细列出应发、扣款与加班费", caption: "真实界面 · 薪资核算：按审批级次逐级确认，明细列出应发、扣款与加班费", w: 2000, h: 987 }}
-      cases={[
-        { scene: "上海一家三级综合国际医院", result: <>同等巡检到位率下，服务团队从 174 人调整到 147 人。</>, href: "/cases/intl-hospital-medical-grade-fm" },
-      ]}
       reads={[
         { href: "/insights/attendance-hours-vs-effective-hours", title: "考勤工时和有效工时有什么区别？物业工时利用率怎么算" },
         { href: "/insights/security-guard-shift-schedule", title: "保安排班表怎么排？两班倒、三班倒和 24 小时岗的排法" },

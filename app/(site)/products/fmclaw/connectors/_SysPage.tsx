@@ -12,6 +12,7 @@ import {
 } from "../../../solutions/_tpl/Sol";
 import { HubDiagram, EvidenceChain } from "../../../solutions/_tpl/Diagrams";
 import { HUB, GROUPS, SYSTEMS, SOLS, USED_IN, sysHref, groupOf, groupHref, usesSensing, type SysSlug } from "./_systems";
+import { casesUsing } from "../../../cases/cases";
 import "./sys.css";
 
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
@@ -38,6 +39,8 @@ export type SysProps = {
   compareLabel?: string;
   links: { title: string; body: ReactNode; href?: string; linkText?: string }[];
   ui?: { src: string; alt: string; caption: string; w: number; h: number };
+  /** 2026-12-13：「在用的项目」由 cases.ts 的 systems 字段自动生成（casesUsing）。
+   *  这里只放不是案例页的补充证据（如方案页里的测算），会排在案例后面。 */
   cases?: { scene: string; result: ReactNode; href: string }[];
   faq: QA[];
   /** 延伸阅读：对应的研究文章 */
@@ -60,6 +63,10 @@ export function SysPage(p: SysProps) {
     ],
   };
   const others = SYSTEMS.filter((s) => s.slug !== p.slug);
+  const usedBy = [
+    ...casesUsing(p.slug).map((c) => ({ scene: c.who, result: <>{c.cardMetric}</>, href: `/cases/${c.slug}` })),
+    ...(p.cases ?? []).filter((x) => !x.href.startsWith("/cases/")),
+  ];
   const grp = groupOf(p.slug);
   const extras = p.extras ?? (p.extra ? [p.extra] : []);
   // 2026-12-13：中段按顺序交替底色（一套感知段为白底时从 mist 起），避免相邻两段同色。
@@ -68,7 +75,7 @@ export function SysPage(p: SysProps) {
     ...(p.uses ? ["uses"] : []),
     "compare", "links",
     ...(p.ui ? ["ui"] : []),
-    ...(p.cases && p.cases.length > 0 ? ["cases"] : []),
+    ...(usedBy.length > 0 ? ["cases"] : []),
     "sols",
   ];
   const tone: Record<string, "mist" | undefined> = {};
@@ -153,9 +160,9 @@ export function SysPage(p: SysProps) {
         </SolSection>
       )}
 
-      {p.cases && p.cases.length > 0 && (
+      {usedBy.length > 0 && (
         <SolSection title="在用的项目" tone={tone.cases}>
-          <SolCases items={p.cases} />
+          <SolCases items={usedBy} />
         </SolSection>
       )}
 

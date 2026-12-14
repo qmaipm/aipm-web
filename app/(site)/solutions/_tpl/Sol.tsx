@@ -361,9 +361,7 @@ export function SolGroupNav({ current }: { current: string }) {
 function caseCover(href: string): string | undefined {
   const m = href.match(/^\/cases\/([^/#?]+)/);
   if (!m) return undefined;
-  const c = ALL_CASES.find((x) => x.slug === m[1]);
-  const u = c?.cover.match(/url\('([^']+)'\)/);
-  return u?.[1];
+  return ALL_CASES.find((x) => x.slug === m[1])?.cover;
 }
 
 export function SolCases({ items }: { items: { scene: string; result: ReactNode; href: string; img?: string }[] }) {

@@ -139,7 +139,7 @@ const BUY = [
     "员工或业主都在群里报修",
     "从群消息报修开始：群里的报修自动生成工单，人确认后派出，进度发回群里。",
     "钉钉、飞书、企业微信或微信群允许接入机器人，群消息可被读取；谁负责哪类事、多久响应已经定好。",
-    <Link key="c2" href="/cases/property-group-chat-ai-service">企业总部：几十个员工群报事一条不漏</Link>,
+    <Link key="c2" href="/cases/property-group-chat-ai-service">企业总部：员工群报事 1 分钟内派单</Link>,
   ],
   [
     "还没有基础系统",
@@ -151,9 +151,9 @@ const BUY = [
 
 /* ⑤ 三个案例，各一个大数字（均为已发布案例口径） */
 const CASES = [
-  { v: "35% → 98%", l: "运行班组巡检达标率", who: "头部互联网大厂总部 · 设施设备巡检", href: "/cases/fmclaw-equipment-inspection", img: "/cases/cover-inspection.png" },
-  { v: "500+", l: "个项目每天自动收到运营报告，每份约 3 分钟", who: "百强物业集团 · 运营报告", href: "/cases/property-group-auto-operation-report", img: "/cases/cover-auto-report.png" },
-  { v: "76%", l: "管理环节自动运转，项目扭亏为盈", who: "华南 6 万㎡ 商业综合体 · 全项目运营", href: "/cases/south-china-mixed-use-6-to-1", img: "/cases/cover-mixed-use.png" },
+  { v: "35% → 98%", l: "运行班组巡检达标率", who: "头部互联网企业总部 · 设施设备巡检", href: "/cases/fmclaw-equipment-inspection", img: "/cases/cover-equipment.webp" },
+  { v: "500+", l: "个项目的运营报告每天早 8 点送达，人工投入 0", who: "百强物业集团 · 运营报告", href: "/cases/property-group-auto-operation-report", img: "/cases/cover-auto-report.webp" },
+  { v: "76%", l: "管理环节自动运转，项目扭亏为盈", who: "华南 6 万㎡ 商业综合体 · 全项目运营", href: "/cases/south-china-mixed-use-6-to-1", img: "/cases/cover-mixed-use.webp" },
 ];
 
 const FAQ = [
@@ -191,7 +191,7 @@ const FAQ = [
   },
   {
     q: "有哪些已经落地的案例？",
-    a: "FMClaw 自 2017 年起在真实项目中运行，目前 100 多家企业在用，系统覆盖面积 3000 万㎡（含客户项目）。已发布案例包括：头部互联网大厂总部巡检达标率从 35% 到 98%；一家百强物业集团 500 多个项目每天自动收到运营报告；华南 6 万㎡ 商业综合体约 76% 管理环节自动运转后扭亏为盈。全部案例见官网「客户案例」。",
+    a: "FMClaw 自 2017 年起在真实项目中运行，目前 100 多家企业在用，系统覆盖面积 3000 万㎡（含客户项目）。已发布案例包括：头部互联网企业总部巡检达标率从 35% 到 98%；一家百强物业集团 500 多个项目每天自动收到运营报告；华南 6 万㎡ 商业综合体约 76% 管理环节自动运转后扭亏为盈。全部案例见官网「客户案例」。",
   },
   {
     q: "AI 物业经理怎么收费？",

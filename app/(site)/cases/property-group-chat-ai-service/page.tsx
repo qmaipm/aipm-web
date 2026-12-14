@@ -1,5 +1,5 @@
 // app/(site)/cases/property-group-chat-ai-service/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote, CaseShift, CaseFig } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -9,10 +9,10 @@ export const metadata = pageMetadata("/cases/property-group-chat-ai-service", { 
 export default function Page() {
   return (
     <CaseShell slug="property-group-chat-ai-service">
-      <CaseSection eyebrow="成果概览" title="几十个员工群，一条报事报修都不漏">
+      <CaseSection eyebrow="成果概览" title="几十个员工群，报事报修有人接">
         <CaseWins items={[
-          "员工群 7×24 全程覆盖，报事自动抓取",
-          "FMClaw™ 自动成单派单，全程不到 1 分钟",
+          "平台 Bot 7×24 守群，报事自动抓取",
+          "FMClaw™ 识别后成单派单，不到 1 分钟",
           "图片类报事由 AI 语义识别，不必逐张判读",
           "带情绪的投诉自动感知并优先提示",
         ]} />
@@ -29,14 +29,27 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="平台 Bot 守群，FMClaw 读懂、成单、派单">
-        <p>启盟没有让员工换个地方报修，而是让企业现有的协同平台和 FMClaw 各做擅长的事，拼成一条完整工作流。员工照常在熟悉的群里说话，不用学新工具。</p>
+        <p>员工不用换地方报修。企业现有的协同平台负责守群，FMClaw 负责识别、成单和派单，员工照常在熟悉的群里说话。</p>
+        <CaseShift
+          before={{ steps: ["员工在群里报修", "接单的人盯屏", "刷屏时看漏"] }}
+          after={{ steps: ["员工在群里报修", "Bot 抓取消息", "AI 识别成单", "自动派给工程师"] }}
+          point="报修响应慢，常常是因为消息没被看到。让 Bot 守群、AI 成单，接单的人只处理需要沟通的事。"
+        />
         <CaseFlow steps={[
           { k: "平台 Bot 守群抓取", d: "Bot 天然就在群里，7×24 守着，识别出哪条消息是报修报事并抓成记录，不会因为忙别的事而看漏。" },
           { k: "AI 读懂内容", d: "FMClaw 自动判断报事发生在哪里、谁报的、什么时间、什么类型，形成结构化台账；图片由 AI 语义识别读懂里面发生了什么。" },
           { k: "AI 感知情绪", d: "发现带着强烈不满、可能升级的投诉，自动标记并提示优先处理，不被淹没在刷屏里。" },
-          { k: "自动成单派单", d: "依据派单规则派给对应工程师，同时通知报事员工，全程不到 1 分钟，权限沿用平台现成的组织架构。" },
+          { k: "自动成单派单", d: "依据派单规则派给对应工程师，同时通知报事员工，权限沿用平台现成的组织架构。" },
         ]} />
-        <p>人不必再盯着屏幕手工转单，被留在真正需要判断和沟通的地方。</p>
+        <CaseFig
+          src="/cases/scene-chat-dispatch.webp"
+          alt="企业总部茶水间里，一位员工蹲在水槽柜前用手机拍地上的积水，玻璃墙外一位工程师提着工具箱走来"
+          caption="场景还原：员工拍下茶水间的积水发到群里，AI 识别地点和事项后派单，工程师已经在路上。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+        <p>人不必再盯着屏幕手工转单，精力放回需要判断和沟通的地方。</p>
         <p>结构化台账还会沉淀成一份运营视图。行政和 IT 负责人不必翻看每一条群消息，打开就能看到今天哪个区域发生了什么事、有没有需要关注的升级投诉。</p>
       </CaseSection>
 
@@ -51,8 +64,8 @@ export default function Page() {
         “我们最担心的，不是回复得好不好，是压根没看到。消息太多，人总有顾不上的时候，可报事的同事不会体谅这个，漏一条，可能就是一次不满。”
       </CaseQuote>
 
-      <CaseSection eyebrow="结果" title="从「总有漏的」到「一条不漏」">
-        <p>接入后，几十个员工群实现 7×24 全覆盖，报事报修自动抓取、识别、成单、派单，一条不漏。接单的同事从怕漏消息的紧张里解放出来，把精力放回真正需要人的沟通和协调上。</p>
+      <CaseSection eyebrow="结果" title="从刷屏看漏，到 1 分钟内派单">
+        <p>接入后，几十个员工群 7×24 有 Bot 守着，报事报修自动抓取、识别、成单、派单，从群消息到派单不到 1 分钟。接单的同事不用再怕漏看消息，精力放回沟通和协调上。</p>
         <CaseCompare
           label="一条报事的命运"
           rows={[
@@ -62,7 +75,7 @@ export default function Page() {
             { k: "带情绪的投诉", before: "淹没在群里", after: "优先提示" },
           ]}
         />
-        <p>三处变化里最要紧的是第一条。有 Bot 兜底，「在群里说一声就有人管」第一次真正成立，很多本可能升级的矛盾在早期就被接住。</p>
+        <p>几处变化里要紧的是第一条。有 Bot 兜底，「在群里说一声就有人管」成立了，很多本可能升级的矛盾在早期就被接住。</p>
       </CaseSection>
       <CaseFit slug="property-group-chat-ai-service"
         fit={[

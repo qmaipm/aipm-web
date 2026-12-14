@@ -1,5 +1,5 @@
 // app/(site)/cases/restroom-quality/page.tsx
-import CaseShell, { CaseFit, CaseFriction, CaseFig, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote } from "../_CaseShell";
+import CaseShell, { CaseFit, CaseFriction, CaseFig, CaseWins, CaseSection, CaseFlow, CasePoints, CaseCompare, CaseQuote, CaseShift } from "../_CaseShell";
 import { getCase } from "../cases";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -23,18 +23,32 @@ export default function Page() {
         <p>管理者却很难说清每一个卫生间当天服务了几次、做没做到位。一条投诉进来，往往判断不了原因，是保洁没做、巡查没到，还是纸巾、洗手液这类耗材没补。</p>
         <CasePoints items={[
           { k: "抽检覆盖不了", d: "为压住投诉只能加大抽检频率，人越派越多，被覆盖到的服务仍只是很小一部分。" },
-          { k: "追溯以小时计", d: "现场服务和巡查缺少实时记录，想查清一条投诉往往得人工调取监控。" },
+          { k: "追溯以小时计", d: "现场服务和巡查没有逐次记录，想查清一条投诉往往得人工调取监控。" },
         ]} />
         <p>两千多个点位每天都在高频服务，靠人逐一盯是物理上做不到的事。这是人盯人这种传统管理手段本身的天花板。</p>
       </CaseSection>
 
       <CaseSection eyebrow="AI 做了什么" title="抽检变全量追踪，追溯压到分钟级">
-        <p>启盟的思路是把保洁服务与巡检的一条条流程都交给 FMClaw。由它接数据、追踪执行、定位问题，让人从盯服务的琐事里退出来。</p>
+        <p>启盟的思路是把保洁服务与巡查的执行交给 FMClaw 追踪：接数据、核对执行、定位问题，人从盯服务的琐事里退出来。</p>
+        <CaseShift
+          before={{ steps: ["加大抽检频率", "投诉来了翻监控", "说不清谁的责任"] }}
+          after={{ steps: ["每次服务有记录", "按 SOP 全量核对", "投诉分钟级定位", "各园区同尺比较"] }}
+          point="卫生间投诉压不下去，往往是因为抽检覆盖不了。每一次服务都有记录，改进才有依据。"
+        />
+        <CaseFig
+          src="/cases/scene-restroom.webp"
+          alt="研发园区里一间明亮的卫生间，保洁员在长条石材洗手台前擦拭台面，入口高处墙上装着一个小型传感器"
+          caption="场景还原：保洁员按 SOP 清洁洗手台，入口处的传感器记下这一次服务，不用纸质签到表。"
+          maxWidth={640}
+          w={1120}
+          h={632}
+        />
+
         <CaseFlow steps={[
-          { k: "按 SOP 实时跟进", d: "每个卫生间该做几次清洁、几次巡查、何时补给耗材，AI 实时跟进实际执行，不再依赖事后填报。" },
+          { k: "按 SOP 逐次跟进", d: "每个卫生间该做几次清洁、几次巡查、何时补给耗材，AI 逐次核对实际执行，不再依赖事后填报。" },
           { k: "全量追踪取代抽检", d: "基于服务记录、工单完成情况与影像，对每个点位按统一标准跟进，质量判断不再纯靠人主观打分。" },
           { k: "分钟级定位责任环节", d: "一条投诉进来，AI 直接定位到对应时间、地点和责任环节，是服务没做、巡查没到，还是 SOP 没达标。" },
-          { k: "数据统一呈现", d: "全部点位的品质自动汇总、实时呈现在同一套标准下，每个园区都能看到自己和别的园区做得怎么样。" },
+          { k: "数据统一呈现", d: "全部点位的品质每天自动汇总在同一套标准下，每个园区都能看到自己和别的园区做得怎么样。" },
         ]} />
         <CaseFig
           src="/cases/fmclaw-approval-console.png"
@@ -42,7 +56,7 @@ export default function Page() {
           caption="质检审批中的一条真实工单。AI 读完 8 条待审后驳回了 1 条。复检照片里地面仍有积水，与「已整改完成」不符，其余 7 条标准一致，批量通过。"
         />
         <p>它首先解决的是「有没有做」这件最基本的事。每一次服务可见，每一次服务可证。</p>
-        <p>抽检被全量追踪取代之后，管理巡检人力投入下降约 60%。管理者不必再靠多跑几趟来防投诉，改进第一次有了明确依据。</p>
+        <p>抽检被全量追踪取代之后，管理巡检人力投入下降约 60%。管理者不必再靠多跑几趟来防投诉，改进有了明确依据。</p>
       </CaseSection>
 
       <CaseFriction
@@ -68,7 +82,7 @@ export default function Page() {
             { k: "管理巡检人力投入", before: "基线", after: "下降约 60%" },
           ]}
         />
-        <p>员工满意度随之明显回升，管理团队也从救火式的高频抽检中脱身。全部点位的服务状况第一次实时可对比，而这份掌控力不建立在多派人去看之上。</p>
+        <p>员工满意度随之回升，管理团队也从救火式的高频抽检中脱身。全部点位的服务状况每天可对比，而且不靠多派人去看。</p>
         <p>同类问题的通用解法（三个断点、四段接法、什么项目适合先做），见 <a href="/insights/restroom-complaint-ai-solution">《商场园区卫生间投诉多，有什么智能化方案？》</a>。</p>
       </CaseSection>
       <CaseFit slug="restroom-quality"
