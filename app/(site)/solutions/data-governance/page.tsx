@@ -93,7 +93,7 @@ export default function DataGovernancePage() {
           labels={["接入前", "现在"]}
           rows={[
             { k: "指标口径", before: "各项目各一套", after: "同一个指标，全集团只有一种算法" },
-            { k: "报告", before: "人工逐系统导数汇总", after: "每天自动送达，每份 3 分钟成稿" },
+            { k: "报告", before: "人工逐系统导数汇总", after: "每天早 8 点自动送达" },
             { k: "问数", before: "不在需求里", after: "领导最常用的能力，和报告同一个数" },
           ]}
         />
