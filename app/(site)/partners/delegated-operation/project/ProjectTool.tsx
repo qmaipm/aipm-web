@@ -1,170 +1,166 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CHOICES, EMPTY_ASSESSMENT, POLICY, PARTNER_PATH, PROPERTY_TYPES, CONTACT_STAGES, ROLES, scoreProject, estimateReturns, validateAssessment, money, percent, type Assessment, type Role } from "@/lib/delegated-policy";
+import { POLICY, PARTNER_PATH } from "@/lib/delegated-policy";
+import type { MapConfig } from "@/lib/amap-service";
+import {
+  CITY_TIERS, DRAFT_KEYS, EMPTY_DRAFT, EMPTY_LOCATION, V32_LABELS, cityTierOf, isComplete, optionsOf, validPhone,
+  type ProjectLocation, type V32Draft, type V32Input,
+} from "@/lib/project-rating";
+import type { Grade } from "@/lib/delegated-policy";
+import LocationPicker from "./LocationPicker";
+import RatingOutcome from "./RatingOutcome";
 
-import { PROJECT_CHOICES, COOPERATION_DIRECTIONS, PROJECT_SECTIONS, assessmentInputValue, assessmentDisplayValue } from "@/lib/delegated-presentation";
+const SECTIONS: { title: string; hint?: string; fields: { key: keyof V32Input; compact?: boolean }[] }[] = [
+  { title: "区位与战略属性", fields: [{ key: "location" }, { key: "strategic" }] },
+  { title: "面积与人员", hint: "按项目当前真实、可核验的情况选择。人数计入自有人员和长期固定外包岗位，不含临时施工和非项目常驻人员。", fields: [{ key: "areaBand", compact: true }, { key: "headcountBand", compact: true }] },
+  { title: "保障与入住率", fields: [{ key: "guarantee" }] },
+];
+const EMPTY_CONTACT = { name: "", phone: "", company: "", note: "", website: "" };
 
-const initialContact = { name:"", phone:"", company:"", project:"", city:"", propertyType:"", owner:"", relationship:"", need:"", contactStage:"", source:"", website:"" };
-type Contact = typeof initialContact;
-const events = new Set(["assessment_start","assessment_complete","report_start","report_submit"]);
-export default function ProjectTool({enabled,analyticsEnabled=false}:{enabled:boolean;analyticsEnabled?:boolean}) {
- function track(event: string) {
- if (analyticsEnabled && events.has(event)) {
-  window._hmt = window._hmt || [];
-  window._hmt.push(["_trackEvent", "delegated_partner", event, `policy_v${POLICY.version}`]);
- }
-}
- const [step,setStep]=useState(0);
- const [assessment,setAssessment]=useState<Assessment>({...EMPTY_ASSESSMENT});
- const [role,setRole]=useState<Role>("refer");
- const [strategic,setStrategic]=useState(false);
- const [fixed,setFixed]=useState(""); const [efficiency,setEfficiency]=useState(""); const [months,setMonths]=useState("36");
- const [contact,setContact]=useState<Contact>(initialContact);
- const [consent,setConsent]=useState(false); const [review,setReview]=useState(false);
- const [busy,setBusy]=useState(false); const [error,setError]=useState("");
- const [receipt,setReceipt]=useState<{receipt:string;notification:string}|null>(null);
- const request=useRef<{snapshot:string;id:string}|null>(null);
- const panel=useRef<HTMLDivElement>(null); const started=useRef(false);
- // 测算通知（2026-10-29）：访客不点报备，也把填写内容和测算结果发给受理人。同一份内容只发一次。
- const [sid]=useState(()=>Array.from({length:8},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join(""));
- const sentSnap=useRef("");
- const latest=useRef<()=>void>(()=>{});
- function notify(trigger:"view"|"report_start"|"contact"|"leave"){
-  if(Object.values(assessment).every(v=>v===null))return;
-  const payload={assessment,role,strategic,fixed:fixed===""?null:Number(fixed),efficiency:efficiency===""?null:Number(efficiency),months:Number(months)};
-  const snap=JSON.stringify(payload);
-  if(snap===sentSnap.current)return;
-  sentSnap.current=snap;
-  const device=typeof window!=="undefined"&&window.matchMedia("(max-width: 768px)").matches?"mobile":"desktop";
-  fetch("/api/delegated-assessment",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,sid,trigger,device})}).catch(()=>{});
- }
- latest.current=()=>{ if(!receipt) notify("leave"); };
- useEffect(()=>{
-  const onHide=()=>{ if(document.visibilityState==="hidden") latest.current(); };
-  const onLeave=()=>latest.current();
-  document.addEventListener("visibilitychange",onHide);
-  window.addEventListener("pagehide",onLeave);
-  return ()=>{document.removeEventListener("visibilitychange",onHide);window.removeEventListener("pagehide",onLeave);};
- },[]);
- const contactHref=`/contact?type=delegated-owner&from=project-tool-${sid}`;
- const scoreError=validateAssessment(assessment);
- const result=scoreProject(scoreError?EMPTY_ASSESSMENT:assessment);
- const direction=result.grade?COOPERATION_DIRECTIONS[result.grade]:null;
- const sections=PROJECT_SECTIONS.map(section=>({...section,complete:section.keys.every(key=>assessment[key]!==null)}));
- let estimate:ReturnType<typeof estimateReturns>|null=null;
- let estimateError="";
- if(result.grade && fixed!=="" && efficiency!=="") {
-  try { estimate=estimateReturns(result.grade,role,strategic,Number(fixed)*10000,Number(efficiency)*10000,Number(months)); }
-  catch(e){estimateError=(e as Error).message;}
- }
- const policyEstimate=result.grade?estimateReturns(result.grade,role,strategic,0,0,12):null;
- function go(next:number){
-  if(busy||receipt)return;
-  if(scoreError){setError(scoreError);return;}
-  setError("");setStep(next);setReview(false);
-  if(next===1&&result.grade)track("assessment_complete");
-  if(next===1)notify("view");
-  if(next===2){track("report_start");notify("report_start");}
-  window.setTimeout(()=>{panel.current?.focus();panel.current?.scrollIntoView({block:"start",behavior:"auto"});},0);
- }
- function update(key:keyof Assessment,value:string){
-  if(!started.current){started.current=true;track("assessment_start");}
-  setAssessment(a=>({...a,[key]:assessmentInputValue(key,value)}));setError("");
- }
- const numeric=(key:keyof Assessment,label:string,hint:string,max:number,stepValue="any")=><div className="dp-field" key={key}><label htmlFor={`dp-${key}`}>{label}</label><input id={`dp-${key}`} type="number" inputMode="decimal" min={key==="area"?0.01:0} max={max} step={stepValue} value={assessmentDisplayValue(key,assessment[key])} onChange={e=>update(key,e.target.value)} aria-describedby={`hint-${key}`} placeholder="暂不清楚可留空"/><small id={`hint-${key}`}>{hint}</small></div>;
- const choice=(key:keyof typeof CHOICES)=>{
-  const copy=PROJECT_CHOICES[key];
-  const labels:Readonly<Record<number,string>>=copy.labels;
-  return <div className="dp-field" key={key}>
-   <label htmlFor={`dp-${key}`}>{copy.question}</label>
-   <select id={`dp-${key}`} value={assessment[key]??""} onChange={e=>update(key,e.target.value)} aria-describedby={`hint-${key}`}>
-    <option value="">不清楚</option>
-    {CHOICES[key].map(([value])=><option key={value} value={value}>{labels[value]}</option>)}
-   </select>
-   <small id={`hint-${key}`}>{copy.hint}</small>
-  </div>;
- };
- const text=(key:keyof Contact,label:string,max:number,required=true,textarea=false)=><div className="dp-field" key={key}><label htmlFor={`dp-contact-${key}`}>{label}{required?" *":"（选填）"}</label>{textarea?<textarea id={`dp-contact-${key}`} maxLength={max} required={required} value={contact[key]} onChange={e=>setContact(c=>({...c,[key]:e.target.value}))}/>:<input id={`dp-contact-${key}`} type={key==="phone"?"tel":"text"} autoComplete={key==="name"?"name":key==="phone"?"tel":key==="company"?"organization":"off"} required={required} maxLength={max} value={contact[key]} onChange={e=>setContact(c=>({...c,[key]:e.target.value}))}/>}</div>;
- const selectText=(key:"propertyType"|"contactStage",label:string,options:readonly string[])=><div className="dp-field"><label htmlFor={`dp-contact-${key}`}>{label} *</label><select id={`dp-contact-${key}`} required value={contact[key]} onChange={e=>setContact(c=>({...c,[key]:e.target.value}))}><option value="">请选择</option>{options.map(v=><option key={v}>{v}</option>)}</select></div>;
- const roleInput=<div className="dp-field"><label htmlFor="dp-role">预计参与角色</label><select id="dp-role" value={role} onChange={e=>setRole(e.target.value as Role)}>{Object.entries(ROLES).map(([k,r])=><option key={k} value={k}>{r.label}</option>)}</select><small>{ROLES[role].work}。最终角色需书面确认。</small></div>;
- function preview(e:FormEvent<HTMLFormElement>){e.preventDefault();if(scoreError){setError(scoreError);return;}setReview(true);setError("");window.setTimeout(()=>panel.current?.focus(),0);}
- async function submit(){
-  if(!enabled||busy)return;
-  if(!consent){setError("请先确认信息授权与资料使用说明。");return;}
-  const data={...contact,assessment,role,strategic,consent};const snapshot=JSON.stringify(data);
-  if(!request.current||request.current.snapshot!==snapshot)request.current={snapshot,id:crypto.randomUUID()};
-  setBusy(true);setError("");
-  try{
-   const response=await fetch("/api/delegated-project",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,requestId:request.current.id})});
-   const body=await response.json();
-   if(!response.ok||!body.ok) {if(response.status===409)request.current=null;throw new Error(body.error||"未能提交，请稍后重试。");}
-   setReceipt({receipt:body.receipt,notification:body.notification});track("report_submit");
-   setContact(initialContact);setAssessment({...EMPTY_ASSESSMENT});setFixed("");setEfficiency("");
-  }catch(e){setError(e instanceof Error?e.message:"网络连接中断。请重试，系统会避免重复保存同一次提交。");}
-  finally{setBusy(false);}
- }
- return <section className="dp-tool" id="project-tool"><div className="wrap">
-  <noscript><p className="dp-message">查看合作方向与在线报备需要启用 JavaScript。也可致电 020-8985 3580 联系受理人，或下载白皮书查看规则。</p></noscript>
-  <ol className="dp-stepnav" aria-label="项目评估步骤">{["01 项目情况","02 合作方向","03 提交报备"].map((t,i)=><li key={t}><button type="button" disabled={busy||!!receipt} aria-current={step===i?"step":undefined} onClick={()=>go(i)}>{t}</button></li>)}</ol>
-  <div className="dp-tool-grid">
-   <div className="dp-form-panel" ref={panel} tabIndex={-1}>
-    {error&&<p className="dp-message" role="alert">{error}</p>}
-    {receipt?<div className="dp-review" role="status"><span className="dp-eyebrow">资料已保存 / 待人工核验</span><h2>已收到你的项目资料</h2><p>请保留受理编号，便于后续联系。</p><p className="dp-receipt">{receipt.receipt}</p><p>回执不代表项目报备已通过，也不启动保护期。受理人核验资料、查重后，将通过你提供的联系方式反馈。</p>{receipt.notification==="pending"&&<p className="dp-message">资料已保存，通知受理人的邮件暂未送达。无需重复报备，也可致电并提供受理编号。</p>}<p><a href="tel:02089853580">020-8985 3580</a></p><Link href={PARTNER_PATH}>返回发展伙伴计划</Link></div>:<>
-    {step===0&&<><h2 className="dp-step-title">填写你已经了解的项目情况</h2><p className="dp-small">按实际情况填写，不清楚就跳过。填写的项目情况和测算结果会发送给启盟受理人，用于了解项目；不需要留联系方式。</p>
-     <fieldset><legend>01 位置与配套</legend>{choice("location")}{choice("transport")}{choice("amenities")}{choice("strategy")}</fieldset>
-     <fieldset><legend>02 面积与现有收入</legend>{numeric("area","实际管理面积（㎡）","只填实际管理范围。统一委托、可共同运营的项目可合并。",1e9)}{numeric("revenue","现有物业年收入（万元／年）","如年收入 300 万，填 300。只计当前可确认收入，不含预测增收或启盟酬金。",1e8)}</fieldset>
-     <fieldset><legend>03 入住率与收入保障</legend>{numeric("occupancy","实际入住率（%）","如已入住约八成，填 80。",100)}{choice("guarantee")}</fieldset>
-     <fieldset><legend>04 固定服务人员</legend>{numeric("staff","目前有多少固定服务人员（人）","含自有人员和长期固定外包人员，不含临时施工人员。",1e6,"1")}</fieldset>
-     {scoreError&&<p className="dp-message" role="alert">{scoreError}</p>}
-     <div className="dp-actions"><button className="btn btn-primary" type="button" onClick={()=>go(1)}>查看合作方向</button><button className="btn btn-ghost" type="button" onClick={()=>go(2)}>先报备，后补资料</button></div>
-    </>}
-    {step===1&&<><span className="dp-eyebrow">合作方向参考</span><h2 className="dp-step-title">{direction?direction.label:"一起了解合作方向"}</h2><p className="dp-direction-copy">{direction?direction.description:"资料尚未填全，可以先补充，也可以直接报备。"}</p><p className="dp-small">根据当前填写信息形成，不评价物业品质，也不代表合作准入或收益承诺。</p><div className="dp-actions dp-owner-action"><Link className="btn btn-primary" href={contactHref} onClick={()=>notify("contact")}>沟通合作需求</Link></div><details className="dp-disclosure dp-earnings"><summary>伙伴收益情景（选看）</summary><p className="dp-small">推荐项目的伙伴可展开查看报酬情景。业主无需填写。</p>{roleInput}<label className="dp-checkbox"><input type="checkbox" checked={strategic} onChange={e=>setStrategic(e.target.checked)}/><span>拟申请 S 战略标签<small style={{display:"block"}}>需提供正式证明材料并经专项确认。勾选只用于比较情景，不代表标签已获批。</small></span></label>
-     {!result.grade?<p className="dp-message">资料尚未填全，暂不能形成合作方向或收益情景。可返回补充，也可直接报备。</p>:result.grade==="reserve"?<p className="dp-message">当前信息尚不适用标准奖励与分润测算。可先沟通合作需求，具体条件与报酬另行书面确认。</p>:<>
-      <h3>{ROLES[role].label} · 政策参考</h3>
-      <dl className="dp-money-list"><div><dt>不含 S 标签的开业奖励</dt><dd>{money(estimateReturns(result.grade,role,false,0,0,12).opening)}</dd></div>{strategic&&<div><dt>S 标签获批情景的开业奖励</dt><dd>{money(policyEstimate!.opening)}</dd></div>}<div><dt>固定酬金分润比例</dt><dd>{percent(policyEstimate!.fixedRate)}</dd></div><div><dt>提效酬金分润比例</dt><dd>{percent(policyEstimate!.efficiencyRate)}</dd></div></dl>
-      <p className="dp-small">标准政策不是应付金额。开业奖励需满足合同生效、正式进场、运营启动及首笔固定管理酬金回款条件。</p>
-      <h3>有酬金假设时，再算金额</h3>
-      <div className="dp-field"><label htmlFor="dp-fixed">预计固定管理酬金（万元／年）</label><input id="dp-fixed" type="number" inputMode="decimal" min="0" max="100000000" step="any" value={fixed} onChange={e=>setFixed(e.target.value)} placeholder="未知时不必填写"/></div>
-      <div className="dp-field"><label htmlFor="dp-efficiency">提效管理酬金情景（万元／年）</label><input id="dp-efficiency" type="number" inputMode="decimal" min="0" max="100000000" step="any" value={efficiency} onChange={e=>setEfficiency(e.target.value)} placeholder="可填 0 查看无提效酬金情景"/><small>这里只做情景演算。实际计提需成果达到约定条件，并经客户确认。不填写项目总体降本金额。</small></div>
-      <div className="dp-field"><label htmlFor="dp-months">情景期限（月）</label><input id="dp-months" type="number" min="1" max={POLICY.maxMonths} step="1" value={months} onChange={e=>setMonths(e.target.value)}/><small>自正式运营起最长连续 36 个月；应使用实际有效合同期限。</small></div>
-      {estimateError&&<p className="dp-message" role="alert">{estimateError}</p>}
-      {estimate&&<div className="dp-message" aria-live="polite"><b>假设酬金每年相同、满足全部形成条件并全额回款</b><dl className="dp-money-list"><div><dt>一次开业奖励{strategic?"（S 获批情景）":""}</dt><dd>{money(estimate.opening)}</dd></div><div><dt>{months} 个月固定酬金分润</dt><dd>{money(estimate.fixed)}</dd></div><div><dt>{months} 个月提效酬金分润</dt><dd>{money(estimate.efficiency)}</dd></div><div><dt>情景合计，非收益承诺</dt><dd>{money(estimate.total)}</dd></div></dl><p className="dp-small">实际回款不足时同比例支付，合同与费用调整按正式文件执行。此测算不生成合同，不决定项目最终权益。酬金假设不随报备提交。</p></div>}
-     </>}
-     </details>
-     <div className="dp-actions"><button type="button" className="btn btn-ghost" onClick={()=>go(2)}>带着项目继续报备</button><button type="button" className="btn btn-ghost" onClick={()=>go(0)}>返回修改项目资料</button></div>
-    </>}
-    {step===2&&<><h2 className="dp-step-title">{review?"核对资料，再确认提交":"留下真实机会和你的联系方式"}</h2>
-     {!enabled&&<p className="dp-message" role="status">在线报备暂未开放，当前可以了解合作方向并准备资料。请联系 <a href="tel:02089853580">020-8985 3580</a> 或 <a href="mailto:liuziwen@aipm.cn">liuziwen@aipm.cn</a>；电话或邮件沟通后仍需受理人书面确认归属。</p>}
-     {review?<div className="dp-review"><dl>{[["你的姓名",contact.name],["联系电话",contact.phone],["公司或机构",contact.company||"个人伙伴"],["项目",`${contact.city} · ${contact.project}`],["业主或主体",contact.owner],["业态",contact.propertyType],["决策人联系",contact.contactStage],["关系与推进",contact.relationship],["主要需求",contact.need],["合作方向",direction?`${direction.label}，待核实`:"资料待补充"],["预计角色",ROLES[role].label],["S 标签",strategic?"拟申请，待专项确认":"未申请"]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p className="dp-small">提交只生成受理回执。查重、身份与资料核验通过后，由启盟书面确认项目归属及保护期。</p><div className="dp-actions"><button type="button" className="btn btn-primary" disabled={!enabled||busy} onClick={submit}>{busy?"正在保存项目…":"确认并提交项目报备"}</button><button type="button" className="btn btn-ghost" disabled={busy} onClick={()=>setReview(false)}>返回修改</button></div></div>:<form onSubmit={preview}>
-      <div className="dp-fields">{text("name","你的姓名",80)}{text("phone","联系电话",32)}</div>{text("company","公司或机构",160,false)}
-      <div className="dp-fields">{text("city","项目所在城市",80)}{text("project","项目名称或可识别线索",200)}</div>{selectText("propertyType","项目业态",PROPERTY_TYPES)}{text("owner","业主或项目主体",200)}
-      <p className="dp-small">可适当脱敏；识别信息不足时需补充资料，才能完成查重及归属确认。</p>
-      {numeric("area","大致管理面积（㎡，可待补充）","与前面的项目情况共享，无需重复填写。",1e9)}
-      {selectText("contactStage","与实际决策人的沟通进展",CONTACT_STAGES)}{text("relationship","已联系人员的职务、关系及推进情况",1200,true,true)}{text("need","当前需求、合同调整时机及需要的支持",2000,true,true)}{roleInput}
-      <div className="dp-field"><label htmlFor="dp-source">从哪里了解这项合作（选填）</label><select id="dp-source" value={contact.source} onChange={e=>setContact(c=>({...c,source:e.target.value}))}><option value="">请选择</option>{["搜索引擎","AI 推荐","同行或朋友介绍","公众号或文章","展会或活动","已在推进合作","其他"].map(t=><option key={t}>{t}</option>)}</select></div>
-      <div className="dp-honeypot" aria-hidden="true"><label htmlFor="dp-website">网站</label><input id="dp-website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={e=>setContact(c=>({...c,website:e.target.value}))}/></div>
-      <p className="dp-small">资料仅用于项目评估、查重及合作联系，保存在非公开受理台账。请只提交有权提供的必要信息，不上传完整合同或无关个人资料。<a href="#data-notice">阅读完整资料使用说明与更正、删除方式</a>。</p>
-      <label className="dp-checkbox"><input required type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>我已阅读资料使用说明，确认有权提供上述信息，并同意启盟为本次评估、报备及合作联系我。提交不代表项目已通过或取得保护。</span></label>
-      {scoreError&&<p role="alert" className="dp-message">{scoreError}</p>}
-      <div className="dp-actions"><button className="btn btn-primary" type="submit">核对报备资料</button><button className="btn btn-ghost" type="button" onClick={()=>go(0)}>返回项目情况</button></div>
-     </form>}
-    </>}
-    </>}
-   </div>
-   {!receipt&&<aside className="dp-result" aria-label="合作方向与资料状态">
-    <span className="dp-eyebrow">{step===0?"填写进度":"合作方向参考"}</span>
-    <div role="status" aria-live="polite" aria-atomic="true">
-     <h2 className="dp-direction-title">{step===0?(direction?"资料已就绪":"从已知情况开始"):direction?.label??"一起了解项目"}</h2>
-     <p>{step===0?(direction?"可以查看合作方向，也可以继续修改资料。":"不清楚的内容可以跳过，之后再一起补充。"):direction?.description??"资料还不足以形成合作方向。可以先报备，再由双方补充核实。"}</p>
+export default function ProjectTool({ map, analyticsEnabled = false }: { map: MapConfig; analyticsEnabled?: boolean }) {
+  const [project, setProject] = useState("");
+  const [location, setLocation] = useState<ProjectLocation>(EMPTY_LOCATION);
+  const [rating, setRating] = useState<V32Draft>(EMPTY_DRAFT);
+  const [contact, setContact] = useState(EMPTY_CONTACT);
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<{ at: string; text: string } | null>(null);
+  const [done, setDone] = useState<{ sid: string; grade: Grade } | null>(null);
+  const started = useRef(false);
+  const sentSnap = useRef("");
+  // 编号：同一次填写的提交和“中途离开”通知用同一个，便于受理人对应
+  const [sid] = useState(() => Array.from({ length: 8 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join(""));
+
+  const tier = cityTierOf(location.province, location.city);
+  const city = location.city.trim();
+  const locationReady = !!(location.province.trim() && city && location.address.trim());
+
+  function track(event: string) {
+    if (!analyticsEnabled) return;
+    window._hmt = window._hmt || [];
+    window._hmt.push(["_trackEvent", "delegated_partner", event, `rating_v3.2`]);
+  }
+  const device = () => (window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop");
+
+  // 没提交就离开：只发所在城市和已选的评级项，不发项目名称、详细地址和联系方式（页面上已说明）。同一份内容只发一次
+  const onLeave = useRef<() => void>(() => {});
+  onLeave.current = () => {
+    if (done || busy || DRAFT_KEYS.every((k) => rating[k] === null)) return;
+    const body = JSON.stringify({ trigger: "leave", sid, device: device(), rating, location: { province: location.province, city: location.city } });
+    if (body === sentSnap.current) return;
+    sentSnap.current = body;
+    fetch("/api/delegated-assessment", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body }).catch(() => {});
+  };
+  useEffect(() => {
+    const hide = () => { if (document.visibilityState === "hidden") onLeave.current(); };
+    const leave = () => onLeave.current();
+    document.addEventListener("visibilitychange", hide);
+    window.addEventListener("pagehide", leave);
+    return () => { document.removeEventListener("visibilitychange", hide); window.removeEventListener("pagehide", leave); };
+  }, []);
+
+  /** 第一处没填好的地方：所在分组的 id 和提示；null 表示可以提交 */
+  function problem(): [string, string] | null {
+    const info = [!project.trim() && "项目名称", !location.province.trim() && "省", !city && "市", !location.address.trim() && "详细地址"].filter(Boolean);
+    if (info.length) return ["dp-sec-info", `请补全：${info.join("、")}。`];
+    const unrated = DRAFT_KEYS.filter((k) => rating[k] === null).map((k) => V32_LABELS[k]);
+    if (unrated.length) return ["dp-sec-rating", `还有 ${unrated.length} 项没选：${unrated.join("、")}。`];
+    if (!contact.name.trim()) return ["dp-sec-contact", "请填写联系人。"];
+    if (!validPhone(contact.phone.trim())) return ["dp-sec-contact", "请填写有效的联系电话。"];
+    if (!consent) return ["dp-sec-contact", "请先确认资料使用说明。"];
+    return null;
+  }
+  // 结果面板在 setDone 之后才渲染出来，等它出现再滚到顶部
+  useEffect(() => { if (done) jump("dp-panel"); }, [done]);
+  function jump(id: string) {
+    window.setTimeout(() => { const el = document.getElementById(id); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: "start" }); }, 0);
+  }
+  function changeLocation(next: ProjectLocation) {
+    // 人数选项按城市系数换算，换了档位同一个选项代表的人数就变了，要重新选
+    if (cityTierOf(next.province, next.city) !== tier) setRating((r) => ({ ...r, headcountBand: null }));
+    setLocation(next); setError(null);
+  }
+  function choose(key: keyof V32Input, value: string | number) {
+    if (!started.current) { started.current = true; track("assessment_start"); }
+    setRating((r) => ({ ...r, [key]: value })); setError(null);
+  }
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    const p = problem();
+    if (p) { setError({ at: p[0], text: p[1] }); jump(p[0]); return; }
+    if (!isComplete(rating)) return;
+    track("assessment_complete"); track("report_start");
+    setBusy(true); setError(null);
+    try {
+      const res = await fetch("/api/delegated-assessment", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ trigger: "submit", sid, device: device(), project, location, rating, contact, consent }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "提交没有成功，请稍后重试。");
+      track("report_submit");
+      setDone({ sid, grade: data.grade });
+    } catch (err) {
+      setError({ at: "dp-submit", text: err instanceof TypeError ? "网络连接中断，请重试。" : (err as Error).message });
+    } finally { setBusy(false); }
+  }
+
+  const text = (key: "name" | "phone" | "company", label: string, max: number, autoComplete: string) => (
+    <div className="dp-field"><label htmlFor={`dp-contact-${key}`}>{label}</label>
+      <input id={`dp-contact-${key}`} type={key === "phone" ? "tel" : "text"} autoComplete={autoComplete} maxLength={max} value={contact[key]} onChange={(e) => { setContact((c) => ({ ...c, [key]: e.target.value })); setError(null); }} /></div>
+  );
+  const progress: [string, boolean][] = [
+    ["项目名称", !!project.trim()], ["项目位置", locationReady],
+    ...DRAFT_KEYS.map((k): [string, boolean] => [V32_LABELS[k], rating[k] !== null]),
+    ["联系人与电话", !!contact.name.trim() && validPhone(contact.phone.trim())],
+  ];
+
+  const alert = (at: string) => error?.at === at && <p className="dp-message" role="alert">{error.text}</p>;
+
+  return <section className="dp-tool" id="project-tool"><div className="wrap">
+    <noscript><p className="dp-message">在线评级需要启用 JavaScript。也可致电 020-8985 3580 联系受理人。</p></noscript>
+    <div className={done ? undefined : "dp-tool-grid"}>
+      {done ? <div className="dp-form-panel" id="dp-panel" tabIndex={-1}><RatingOutcome sid={done.sid} grade={done.grade} /></div> : <form className="dp-filing" onSubmit={submit} noValidate>
+        <section className="dp-form-panel" id="dp-sec-info" tabIndex={-1} aria-labelledby="dp-h-info">
+          <h2 className="dp-step-title" id="dp-h-info">项目信息</h2>
+          {alert("dp-sec-info")}
+          <div className="dp-field"><label htmlFor="dp-project">项目名称 *</label><input id="dp-project" maxLength={100} autoComplete="off" value={project} placeholder="如 某某科技园 A 区" onChange={(e) => { setProject(e.target.value); setError(null); }} /></div>
+          <h3 className="dp-loc-title">项目位置</h3>
+          <LocationPicker value={location} onChange={changeLocation} config={map} />
+        </section>
+        <section className="dp-form-panel" id="dp-sec-rating" tabIndex={-1} aria-labelledby="dp-h-rating">
+          <h2 className="dp-step-title" id="dp-h-rating">评级输入</h2>
+          {alert("dp-sec-rating")}
+          <p className="dp-small">都是单选，每项都要选。</p>
+          {city && <p className="dp-small">{`所在城市：${city}（${CITY_TIERS[tier].label}，系数 ${CITY_TIERS[tier].coefficient}），在岗人数的选项已按系数换算`}</p>}
+          {SECTIONS.map((s) => <div className="dp-rate-section" key={s.title}>
+            <h3>{s.title}</h3>{s.hint && <p className="dp-small">{s.hint}</p>}
+            {s.fields.map(({ key, compact }) => <fieldset key={key}><legend>{V32_LABELS[key]} *</legend>
+              <div className={`dp-radios${compact ? " compact" : ""}`}>{optionsOf(key, tier).map((o) => <label key={o.value}><input type="radio" name={`dp-${key}`} checked={rating[key] === o.value} onChange={() => choose(key, o.value)} /><span>{o.label}</span></label>)}</div>
+            </fieldset>)}
+          </div>)}
+        </section>
+        <section className="dp-form-panel" id="dp-sec-contact" tabIndex={-1} aria-labelledby="dp-h-contact">
+          <h2 className="dp-step-title" id="dp-h-contact">联系方式</h2>
+          {alert("dp-sec-contact")}
+          <div className="dp-fields">{text("name", "联系人 *", 80, "name")}{text("phone", "联系电话 *", 32, "tel")}</div>
+          {text("company", "公司或机构（选填）", 160, "organization")}
+          <div className="dp-field"><label htmlFor="dp-contact-note">补充说明（选填）</label><textarea id="dp-contact-note" maxLength={1000} value={contact.note} placeholder="如业主目前的想法、现有合同何时到期、你与项目的关系" onChange={(e) => setContact((c) => ({ ...c, note: e.target.value }))} /></div>
+          <div className="dp-honeypot" aria-hidden="true"><label htmlFor="dp-website">网站</label><input id="dp-website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact((c) => ({ ...c, website: e.target.value }))} /></div>
+          <label className="dp-checkbox"><input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setError(null); }} /><span>我已阅读<a href="#data-notice">资料使用说明</a>，确认有权提供上述信息，并同意启盟就本次评级与合作联系我。</span></label>
+          {alert("dp-submit")}
+          <div className="dp-actions"><button className="btn btn-primary" type="submit" disabled={busy}>{busy ? "正在提交…" : "提交项目评级"}</button></div>
+        </section>
+      </form>}
+      {!done && <aside className="dp-result" aria-label="填写进度">
+        <span className="dp-eyebrow">填写进度</span>
+        <dl className="dp-progress-list">{progress.map(([label, ok]) => <div key={label}><dt>{label}</dt><dd>{ok ? "已填写" : "待填写"}</dd></div>)}</dl>
+        <p>提交后显示合作方向，受理人会按你留的方式联系。</p>
+        <p><a href="#scoring-rules">了解评级口径</a></p>
+        <p><Link href={`${PARTNER_PATH}#policy`}>查看 V{POLICY.version} 奖励与分润政策</Link></p>
+      </aside>}
     </div>
-    <dl className="dp-progress-list">{sections.map(section=><div key={section.label}><dt>{section.label}</dt><dd>{section.complete?"已填写":"待补充"}</dd></div>)}</dl>
-    {step===0&&direction&&<button className="btn btn-primary" type="button" onClick={()=>go(1)}>查看合作方向</button>}
-    {step!==0&&<p><Link className="dp-result-link" href={contactHref} onClick={()=>notify("contact")}>沟通合作需求 →</Link></p>}
-    {step!==0&&<p>根据当前填写信息形成，不评价物业品质，也不代表合作准入或收益承诺。</p>}
-    {strategic&&<p>S 标签：拟申请，待专项认定。</p>}
-    <p><a href="#scoring-rules">了解资料口径</a></p>
-   </aside>}
-  </div>
- </div></section>;
+  </div></section>;
 }

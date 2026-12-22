@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
+import { RATING_VERSION } from "@/lib/project-rating";
 import { POLICY, PROJECT_PATH, PARTNER_PATH, EMPTY_ASSESSMENT, GRADES, scoreProject } from "@/lib/delegated-policy";
 
 export const metadata = articleMetadata("property-project-assessment-data", {
@@ -24,6 +25,8 @@ export default function Page() {
   return (
     <ArticleShell slug="property-project-assessment-data" variant="delegated">
       <p className="lede">推荐一个项目，首先要判断是否值得约一次正式沟通，而不是立即承诺能省多少钱。初评的作用是把已知事实与待核实问题分开，让业主、推荐人和运营方知道下一步需要什么。</p>
+
+      <p><b>2026 年 12 月更新：</b>在线<Link href={PROJECT_PATH}>项目评级</Link>已改用 V{RATING_VERSION} 规则，只需选择区位、战略属性、面积、在岗人数、保障与入住率，不再填写物业收入、交通和配套。本文的分值和算例依据白皮书 V{POLICY.version}，资料准备的方法仍然适用。</p>
 
       <h2>五项资料，要用同一个项目范围</h2>
       <p><b>面积、收入、入住率和人员应尽可能对应同一管理范围，并注明统计期间。</b>如果面积填整个园区、收入只填一栋楼、人员却来自物业公司的多个项目，分数再精确也不能代表这个项目。</p>
@@ -56,7 +59,7 @@ export default function Page() {
           <tr><th scope="row">全部空置面积具备书面可执行保障</th><td data-label="预评分">{guaranteed.total} 分 · {GRADES[guaranteed.grade!].label}</td><td data-label="实际入住率">{sample.occupancy}%</td></tr>
         </tbody>
       </table>
-      <p>变化来自保障条件及其评分修正，不是更换经营事实。材料不支持后一种条件时，就不能按后一种填写。本文算例和<Link href={PROJECT_PATH}>项目工具</Link>使用同一套 V{POLICY.version} 公式。</p>
+      <p>变化来自保障条件及其评分修正，不是更换经营事实。材料不支持后一种条件时，就不能按后一种填写。本文算例使用白皮书 V{POLICY.version} 的公式，与现行 V{RATING_VERSION} 在线评级的得分不能直接比较。</p>
 
       <h2>预评级之后，仍有三件事要核验</h2>
       <ol>
