@@ -21,6 +21,24 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    slug: "building-ai-double-honors-2026",
+    category: "荣誉",
+    title: '启盟科技接连获两项荣誉，以智能体楼宇推动AI参与建筑运营',
+    desc: "启盟科技获2026年广州科技创新创业大赛行业赛三等奖，并获评“2026中国物业服务优秀运营企业——物业智能体平台引领者”；一座省级公共文化场馆的智能体楼宇实践，从进场到整馆上线用了9周。",
+    date: "2026-12-17",
+    cover: "/news/building-ai-double-honors-2026-cover.jpg",
+    place: "广州",
+  },
+  {
+    slug: "property-agent-platform-leader-2026",
+    category: "荣誉",
+    title: '实力领跑！启盟科技荣膺2026中国"物业智能体平台引领者"',
+    desc: "12月11日，在北京中指信息技术研究院主办的2026中国房地产大数据年会上，启盟科技凭借自研的FMClaw物业智能体平台，荣膺“2026中国物业服务优秀运营企业——物业智能体平台引领者”专项荣誉。",
+    date: "2026-12-17",
+    cover: "/news/property-agent-platform-leader-2026-cover.jpg",
+    place: "北京",
+  },
+  {
     slug: "taiwan-delegation-exchange",
     category: "交流合作",
     title: "台湾企业参访团对话启盟科技：聚焦AI物业管理，共探物业智能体在台落地合作",
@@ -82,9 +100,9 @@ export function getNews(slug: string): NewsItem {
   return n;
 }
 
-// 最新在前（登记表本身按倒序维护，这里再排一次以防手误）
+// 最新在前（登记表本身按倒序维护，这里再排一次以防手误）；同一天的按登记表里的先后
 export function newsByDate(): NewsItem[] {
-  return [...NEWS].sort((a, b) => (a.date < b.date ? 1 : -1));
+  return [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // 除当前外的最近 n 条，供正文页"更多动态"

@@ -13,6 +13,16 @@ const Arrow = ({ s = 16 }: { s?: number }) => (
 
 // 新闻 → 产品/方案页回链（把新闻页获得的引用权重导回产品页，与 _ArticleShell 的 TRADE_LINKS 同思路）
 const PRODUCT_LINKS: Record<string, { href: string; label: string; note: string }[]> = {
+  "building-ai-double-honors-2026": [
+    { href: "/solutions/smart-building", label: "智能体楼宇（Building AI）", note: "文中楼宇方案的完整说明" },
+    { href: "/products/fmclaw", label: "FMClaw 物业智能体", note: "获奖的智能体平台详情" },
+    { href: "/cases", label: "客户案例", note: "已实际落地项目的公开数据" },
+  ],
+  "property-agent-platform-leader-2026": [
+    { href: "/products/fmclaw", label: "AI 物业经理 FMClaw", note: "获奖的物业智能体平台详情" },
+    { href: "/products/fmclaw/ontology", label: "项目大脑", note: "把项目事实统一成 AI 能读懂的数据" },
+    { href: "/cases", label: "客户案例", note: "已实际落地项目的公开数据" },
+  ],
   "taiwan-delegation-exchange": [
     { href: "/products/fmclaw", label: "FMClaw 物业智能体", note: "座谈里讨论的 AI 物业管理平台本体" },
     { href: "/cases", label: "客户案例", note: "国内已实际落地项目的公开数据" },

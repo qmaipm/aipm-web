@@ -45,7 +45,7 @@ export default function Page() {
         <nav className="dp-crumb" aria-label="面包屑"><Link href="/partners">生态伙伴</Link><span>/</span><span>物业委托管理发展伙伴</span></nav>
         <h1>你带来物业项目<br /><span className="grad">我们负责把它做成</span></h1>
         <p className="dp-lead">你给酒店找过物业、给业主推荐过管理公司，或者长期服务园区与商业地产业主。同一批业主手上的写字楼和园区，现在也可以像酒店一样交给管理公司。启盟提供 AI 运营体系与项目团队，<b>你从项目引荐开始，按实际贡献分享项目落地与持续运营收益。</b></p>
-        <div className="dp-actions"><a href="#cooperation" className="btn btn-primary">看看如何合作 <Arrow /></a><Link href={PROJECT_PATH} className="btn btn-ghost">评估并报备项目 <Arrow /></Link></div>
+        <div className="dp-actions"><a href="#cooperation" className="btn btn-primary">看看如何合作 <Arrow /></a><Link href={PROJECT_PATH} className="btn btn-ghost">提交项目评级 <Arrow /></Link></div>
         <div className="dp-proof"><span><b>0 元</b>加入</span><span>有效报备初始保护 <b>{POLICY.protectionDays} 天</b></span><span>持续分润 <b className="grad">最长 3 年</b></span></div>
         <p className="dp-hero-note">公开招募版 V{POLICY.version} · {POLICY.published} · 具体权益以正式协议和项目合作确认书为准</p>
       </div>
@@ -60,7 +60,7 @@ export default function Page() {
     <section className="dp-band mist"><div className="wrap">
       <span className="dp-eyebrow">02 / 项目条件</span><h2>找有真实经营基础的物业项目</h2>
       <Scene src="/scene/do-owner.webp" alt="业主与物业经理在写字楼前庭边走边谈" />
-      <div className="dp-split"><div><p>产业园区、写字楼、商业综合体、工厂、企业总部及物流园区。人员规模较大的项目，是 AI 与机器人优化服务预算的重点评估对象。</p><ul className="dp-checks"><li>能接触实际决策人，产权及委托关系清晰</li><li>现有合同可依法调整或即将到期</li><li>愿意提供经营资料，接受数字化管理与考核</li><li>具备经营可行性及成本、效率或品质改善空间</li></ul></div><aside className="dp-note-panel"><h3>面积是维度，不是唯一门槛</h3><p>原则上优先评估 3 万㎡以上项目。面积不足但区位、收入、收入保障或人员规模较好的项目，仍可报备；符合条件的同区域项目可打包评估。</p><p>仅有客户名单、主体争议、合同无法调整或只采购单一设备的项目，不作为标准委托管理项目推进。</p><Link href={PROJECT_PATH}>按五项标准预评项目 <Arrow /></Link></aside></div>
+      <div className="dp-split"><div><p>产业园区、写字楼、商业综合体、工厂、企业总部及物流园区。人员规模较大的项目，是 AI 与机器人优化服务预算的重点评估对象。</p><ul className="dp-checks"><li>能接触实际决策人，产权及委托关系清晰</li><li>现有合同可依法调整或即将到期</li><li>愿意提供经营资料，接受数字化管理与考核</li><li>具备经营可行性及成本、效率或品质改善空间</li></ul></div><aside className="dp-note-panel"><h3>面积是维度，不是唯一门槛</h3><p>原则上优先评估 3 万㎡以上项目。面积不足但区位、收入、收入保障或人员规模较好的项目，仍可报备；符合条件的同区域项目可打包评估。</p><p>仅有客户名单、主体争议、合同无法调整或只采购单一设备的项目，不作为标准委托管理项目推进。</p><Link href={PROJECT_PATH}>按五项标准给项目评级 <Arrow /></Link></aside></div>
     </div></section>
     <section className="dp-band"><div className="wrap">
       <span className="dp-eyebrow">03 / 项目分工</span><h2>做到哪一步，按对应角色确认收益</h2>
@@ -75,7 +75,7 @@ export default function Page() {
       <div className="dp-table-scroll" tabIndex={0} role="region" aria-label="伙伴奖励及分润标准"><table className="dp-table"><caption>项目等级 × 标准政策 × 项目角色系数</caption><thead><tr><th>项目等级</th><th>评分</th><th>开业奖励</th><th>固定酬金分润</th><th>提效酬金分润</th></tr></thead><tbody>{Object.entries(GRADES).map(([key,g]) => <tr key={key}><th scope="row">{g.label}<small>{g.positioning}</small></th><td>{key === "A" ? "80 分及以上" : key === "B" ? "70—79 分" : key === "C" ? "60—69 分" : "60 分以下"}</td><td>{money(g.opening)}</td><td>{percent(g.fixed)}</td><td>{percent(g.efficiency)}</td></tr>)}</tbody></table></div>
       <div className="dp-policy-note"><strong>S 标签额外奖励 {money(POLICY.strategicBonus)}</strong><p>经认定的 A-S、B-S、C-S 项目，在对应等级开业奖励上加奖，再乘角色系数。S 标签不自动改变基础等级，材料及战略价值需专项确认。</p></div>
       <div className="dp-split dp-rules"><div><h3>怎么算，何时付</h3><p>固定酬金按有效合同金额计提；浮动提效酬金达到约定条件，并经客户确认后计提。对应款项部分到账，按回款比例支付。</p><p>不按物业总收入、业主收益、项目总体降本或增收金额计算。采购款、税费及代收代付款不纳入。</p></div><div><h3>期限与结算</h3><p>自正式运营起，持续分润最长连续 {POLICY.maxMonths} 个月。合同不足三年的按有效合同期限执行，未签续约不提前计入。</p><p>按季度核算，季后原则上 10 个工作日内对账，收到合法凭证后原则上 15 个工作日内支付。特殊事项以项目文件为准。</p></div></div>
-      <div className="dp-actions"><Link className="btn btn-primary" href={PROJECT_PATH}>试算我的项目 <Arrow /></Link><a href={POLICY.whitepaper} className="btn btn-ghost" download>下载完整白皮书 V{POLICY.version} <Arrow /></a></div>
+      <div className="dp-actions"><Link className="btn btn-primary" href={PROJECT_PATH}>给我的项目评级 <Arrow /></Link><a href={POLICY.whitepaper} className="btn btn-ghost" download>下载完整白皮书 V{POLICY.version} <Arrow /></a></div>
     </div></section>
     <section className="dp-band"><div className="wrap">
       <span className="dp-eyebrow">05 / 报备与保护</span><h2>先确认项目，再共同推进</h2>
@@ -94,8 +94,8 @@ export default function Page() {
     </div></section>
     <SeoFaq heading="合作前，先把这些问题说明白" items={faqs} />
     <section className="dp-band mist" id="contact"><div className="wrap">
-      <span className="dp-eyebrow">07 / 从一个项目开始</span><h2>你认识的业主，正在考虑运营升级吗</h2><p className="dp-read">可以先预评，也可以直接报备。暂时没有具体项目，希望了解合作方式，也欢迎联系发展伙伴受理人。</p>
-      <div className="dp-actions"><Link href={PROJECT_PATH} className="btn btn-primary">评估并报备项目 <Arrow /></Link><a className="btn btn-ghost" href="mailto:liuziwen@aipm.cn">联系发展伙伴受理人 <Arrow /></a></div>
+      <span className="dp-eyebrow">07 / 从一个项目开始</span><h2>你认识的业主，正在考虑运营升级吗</h2><p className="dp-read">可以在线提交项目评级，留下联系方式，受理人会与你联系。暂时没有具体项目，希望了解合作方式，也欢迎联系发展伙伴受理人。</p>
+      <div className="dp-actions"><Link href={PROJECT_PATH} className="btn btn-primary">提交项目评级 <Arrow /></Link><a className="btn btn-ghost" href="mailto:liuziwen@aipm.cn">联系发展伙伴受理人 <Arrow /></a></div>
       <p className="dp-inline"><a href="tel:02089853580">020-8985 3580</a><a href="mailto:liuziwen@aipm.cn">liuziwen@aipm.cn</a></p>
       <p className="dp-small">申请需通过身份、利益冲突及合规审核。不得擅自报价、承诺业主保底或私下收费。客户相关工作人员、采购评审人员等涉及利益冲突的情形需审查，披露身份不等于允许领取佣金。</p>
     </div></section>

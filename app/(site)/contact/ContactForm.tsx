@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Arrow = ({ s = 15 }: { s?: number }) => (
   <svg className="ar" width={s} height={s} viewBox="0 0 16 16">
@@ -15,6 +15,13 @@ type Status = "idle" | "sending" | "ok" | "error";
 // 改词要两边一起改，否则对不上账。
 const CHANNEL_OPTIONS = ["AI 推荐（豆包 / 文心 / 通义等）", "搜索引擎", "朋友或同行推荐", "展会 / 活动", "媒体 / 文章", "其他"];
 const INTENT_OPTIONS = ["预约演示 Demo", "了解客户案例", "获取报价", "一般咨询"];
+
+// 感兴趣的内容（2026-12-21）：可多选，选了什么原样写进通知邮件。名称与 lib/nav.ts 菜单一致。
+const INTEREST_GROUPS: { title: string; items: string[] }[] = [
+  { title: "产品", items: ["AI 物业经理 · FMClaw™", "楼宇与物业系统", "IoT 物理世界感知", "机器人与智能装备"] },
+  { title: "解决方案", items: ["降本增效与人员成本", "服务品质管理", "管理流程自动化", "供应商与分包管理", "智能体楼宇", "数据治理与智能问数"] },
+  { title: "服务", items: ["AI 物业服务（清洁 / 设施 / 安保 / 客服）", "物业委托管理", "FMClaw™ 加速营"] },
+];
 
 // CTA 链接用短码传意图(/contact?intent=demo)，映射到中文选项预填
 const INTENT_MAP: Record<string, string> = {
@@ -32,11 +39,20 @@ export default function ContactForm() {
   const [message, setMessage] = useState("");
   const [channel, setChannel] = useState("");
   const [intent, setIntent] = useState("");
+  const [interests, setInterests] = useState<string[]>([]);
 
   const [source, setSource] = useState("");
 
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
+  const doneRef = useRef<HTMLDivElement>(null);
+  // 表单较长，提交时停在底部；换成“已收到”后要滚回来，否则看不到结果
+  useEffect(() => {
+    if (status !== "ok" || !doneRef.current) return;
+    const el = doneRef.current;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
+  }, [status]);
 
   // 读取 URL 参数预填：
   // /contact?type=partner|partner-guide&source=partner-program（伙伴计划，既有）
@@ -99,6 +115,13 @@ export default function ContactForm() {
           fields: [
             { label: "咨询类型", value: type },
             ...(intent ? [{ label: "需求类型", value: intent }] : []),
+            // 按「产品 / 解决方案 / 服务」分行写进邮件；没选也写明，免得受理人以为漏了
+            ...(interests.length
+              ? INTEREST_GROUPS.flatMap((g) => {
+                  const picked = g.items.filter((i) => interests.includes(i));
+                  return picked.length ? [{ label: `感兴趣的${g.title}`, value: picked.join("、") }] : [];
+                })
+              : [{ label: "感兴趣的内容", value: "未选择" }]),
             { label: "公司 / 单位", value: company },
             { label: "姓名", value: name },
             { label: "手机号", value: phone },
@@ -123,7 +146,7 @@ export default function ContactForm() {
 
   if (status === "ok") {
     return (
-      <div className="form cx-form form-done" role="status" aria-live="polite">
+      <div ref={doneRef} tabIndex={-1} className="form cx-form form-done" role="status" aria-live="polite">
         <div className="form-done-mark" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
         </div>
@@ -166,6 +189,26 @@ export default function ContactForm() {
             {CHANNEL_OPTIONS.map((o) => <option key={o}>{o}</option>)}
           </select></div>
       </div>
+      <fieldset className="cf-pick">
+        <legend>你对哪些产品、方案或服务感兴趣？<span>可多选</span></legend>
+        {INTEREST_GROUPS.map((g) => (
+          <div className="cf-pick-row" role="group" aria-label={g.title} key={g.title}>
+            <b>{g.title}</b>
+            <div>
+              {g.items.map((i) => (
+                <label key={i}>
+                  <input
+                    type="checkbox"
+                    checked={interests.includes(i)}
+                    onChange={(e) => setInterests((s) => (e.target.checked ? [...s, i] : s.filter((x) => x !== i)))}
+                  />
+                  <span>{i}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </fieldset>
       <div className="field"><label>留言</label><textarea placeholder="简单说说你的需求或问题。" value={message} onChange={(e) => setMessage(e.target.value)}></textarea></div>
       {source && <p className="cf-note">来源页面：{source}</p>}
       {err && <p className="form-err" role="alert">{err}</p>}

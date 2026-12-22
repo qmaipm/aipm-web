@@ -1,24 +1,24 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import nodemailer from "nodemailer";
-import { CHOICES, GRADES, ROLES, POLICY, scoreProject, estimateReturns, validateAssessment, money, percent, EMPTY_ASSESSMENT, type Assessment, type Role } from "@/lib/delegated-policy";
-import { PROJECT_CHOICES, COOPERATION_DIRECTIONS } from "@/lib/delegated-presentation";
+import { GRADES } from "@/lib/delegated-policy";
+import { COOPERATION_DIRECTIONS } from "@/lib/delegated-presentation";
+import {
+  CITY_TIERS, DRAFT_KEYS, RATING_VERSION, V32_LABELS, answerText, cityTierOf, computeV32, isComplete, parseDraft, validPhone,
+  type ProjectLocation,
+} from "@/lib/project-rating";
 
-// 委托管理项目测算通知（2026-10-29）：访客在测算页填写后，即使不点报备，也把填写内容和测算结果发邮件给受理人。
-// 不收集联系方式；评级与得分由服务端重新计算，不信任客户端结果。收件人与 /api/contact 相同（MAIL_TO / MAIL_CC）。
+// 委托管理项目评级通知。规则为 V3.2（与生态伙伴系统 qm-sale 一致），得分和等级由服务端计算，不信任客户端结果。
+//   submit：访客填完项目信息、评级和联系方式后提交，邮件带全部内容；发不出去要告诉访客（2026-12-21）。
+//   leave ：没提交就离开，只带所在城市和已选的评级项，没有联系方式（2026-10-29 的测算通知沿用下来）。
+// 收件人与 /api/contact 相同（MAIL_TO / MAIL_CC）。
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 const answer = (data: object, status = 200) => NextResponse.json(data, { status, headers });
+const bad = (error: string, status = 400) => answer({ ok: false, error }, status);
 
-const TRIGGERS: Record<string, string> = {
-  view: "点了「查看合作方向」",
-  report_start: "进入「提交报备」步骤",
-  contact: "点了「沟通合作需求」",
-  leave: "离开或切走页面（未提交报备）",
-};
-
-// 单实例兜底限流：每个来源 10 分钟最多 12 封。
+// 单实例兜底限流：每个来源 10 分钟最多 12 封，提交和离开通知分开计。
 const buckets = new Map<string, { count: number; until: number }>();
 function limited(key: string) {
   const now = Date.now();
@@ -31,7 +31,6 @@ function limited(key: string) {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const num = (n: number) => n.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
@@ -39,98 +38,106 @@ export async function POST(req: Request) {
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
   const proto = req.headers.get("x-forwarded-proto") || new URL(req.url).protocol.replace(":", "");
   const allowed = [new URL(req.url).origin, process.env.SITE_URL, host ? `${proto}://${host}` : null].filter(Boolean);
-  if (!origin || !allowed.includes(origin)) return answer({ ok: false }, 403);
-  if (!req.headers.get("content-type")?.startsWith("application/json")) return answer({ ok: false }, 415);
+  if (!origin || !allowed.includes(origin)) return bad("请求来源不正确。", 403);
+  if (!req.headers.get("content-type")?.startsWith("application/json")) return bad("提交格式不正确。", 415);
   let raw = "";
   try {
     raw = await req.text();
-    if (raw.length > 8192) return answer({ ok: false }, 413);
-  } catch { return answer({ ok: false }, 400); }
+    if (raw.length > 16384) return bad("提交内容过长。", 413);
+  } catch { return bad("提交格式不正确。"); }
   let v: Record<string, unknown>;
-  try { v = JSON.parse(raw); } catch { return answer({ ok: false }, 400); }
-  if (!v || typeof v !== "object" || Array.isArray(v)) return answer({ ok: false }, 400);
+  try { v = JSON.parse(raw); } catch { return bad("提交格式不正确。"); }
+  if (!v || typeof v !== "object" || Array.isArray(v)) return bad("提交格式不正确。");
 
   const sid = typeof v.sid === "string" && /^[A-Z0-9]{8}$/.test(v.sid) ? v.sid : null;
-  const trigger = typeof v.trigger === "string" && TRIGGERS[v.trigger] ? v.trigger : null;
-  if (!sid || !trigger) return answer({ ok: false }, 400);
-  if (validateAssessment(v.assessment)) return answer({ ok: false }, 400);
-  const src = v.assessment as Assessment;
-  const a = Object.fromEntries(Object.keys(EMPTY_ASSESSMENT).map((k) => [k, src[k as keyof Assessment]])) as Assessment;
-  const filled = Object.values(a).filter((x) => x !== null).length;
-  if (filled === 0) return answer({ ok: false }, 400);
-  const role: Role = typeof v.role === "string" && Object.hasOwn(ROLES, v.role) ? (v.role as Role) : "refer";
-  const strategic = v.strategic === true;
-  const optNum = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= max ? x : null);
-  const fixedWan = optNum(v.fixed, 1e8);
-  const effWan = optNum(v.efficiency, 1e8);
-  const months = typeof v.months === "number" && Number.isInteger(v.months) && v.months >= 1 && v.months <= POLICY.maxMonths ? v.months : null;
+  const submit = v.trigger === "submit";
+  if (!sid || (!submit && v.trigger !== "leave")) return bad("请刷新页面后重新提交。");
+
+  const obj = (x: unknown) => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
+  // 单行文字：去掉控制字符和换行，截到上限；note 允许换行
+  const str = (x: unknown, max: number, multiline = false) =>
+    (typeof x === "string" ? x : "").replace(multiline ? /[\u0000-\u0009\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+  const coord = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) && Math.abs(x) <= max ? x : null);
+
+  const rating = parseDraft(v.rating);
+  if (!rating) return bad("请从给出的评级选项中选择。");
+  const l = obj(v.location);
+  const location: ProjectLocation = {
+    province: str(l.province, 40), city: str(l.city, 40), district: str(l.district, 40), address: str(l.address, 200),
+    adcode: typeof l.adcode === "string" && /^\d{6}$/.test(l.adcode) ? l.adcode : "", lng: coord(l.lng, 180), lat: coord(l.lat, 90),
+  };
+  const c = obj(v.contact);
+  const contact = { name: str(c.name, 80), phone: str(c.phone, 32), company: str(c.company, 160), note: str(c.note, 1000, true) };
+  const project = str(v.project, 100);
   const device = v.device === "mobile" ? "手机" : v.device === "desktop" ? "电脑" : "未知";
 
+  if (submit) {
+    if (c.website) return bad("提交未通过验证。");
+    if (!project || !location.province || !location.city || !location.address) return bad("请补全项目名称和位置。");
+    if (!isComplete(rating)) return bad("还有评级项没有选择。");
+    if (!contact.name || !validPhone(contact.phone)) return bad("请填写联系人和有效的联系电话。");
+    if (v.consent !== true) return bad("请先确认资料使用说明。");
+  } else if (DRAFT_KEYS.every((k) => rating[k] === null)) return bad("没有可发送的内容。");
+
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
-  if (limited(createHash("sha256").update(ip).digest("hex"))) return answer({ ok: true, mail: "throttled" }, 202);
-
-  const result = scoreProject(a);
-  const direction = result.grade ? COOPERATION_DIRECTIONS[result.grade].label : null;
-  const gradeLabel = result.grade ? GRADES[result.grade].label : "资料未填全，无法定级";
-
-  const choice = (key: keyof typeof CHOICES) => {
-    const n = a[key];
-    if (n === null) return "不清楚";
-    const labels: Readonly<Record<number, string>> = PROJECT_CHOICES[key].labels;
-    return `${labels[n] ?? n}（${n} 分）`;
-  };
-  const rows: [string, string][] = [
-    ["项目在哪类区域", choice("location")],
-    ["交通", choice("transport")],
-    ["周边配套", choice("amenities")],
-    ["重点或示范价值", choice("strategy")],
-    ["实际管理面积", a.area === null ? "未填" : `${num(a.area)} ㎡`],
-    ["现有物业年收入", a.revenue === null ? "未填" : `${num(a.revenue / 10000)} 万元／年`],
-    ["实际入住率", a.occupancy === null ? "未填" : `${num(a.occupancy)}%`],
-    ["空置收入保障", choice("guarantee")],
-    ["固定服务人员", a.staff === null ? "未填" : `${num(a.staff)} 人`],
-    ["人员密度", result.density === null ? "—" : `${num(result.density)} 人／万㎡`],
-  ];
-  const scoreRows: [string, string][] = result.dimensions.map((d) => [d.label, d.score === null ? `— / ${d.max}` : `${d.score} / ${d.max}`]);
-  scoreRows.push(["总分", result.total === null ? "—（资料未填全）" : `${result.total} / 100`]);
-  scoreRows.push(["初评等级", gradeLabel]);
-  scoreRows.push(["页面显示的合作方向", direction ?? "资料未填全，未显示合作方向"]);
-
-  const extra: [string, string][] = [["预计伙伴角色", ROLES[role].label], ["S 战略标签", strategic ? "勾选了拟申请" : "未勾选"]];
-  if (result.grade && result.grade !== "reserve" && fixedWan !== null && effWan !== null && months !== null) {
-    try {
-      const e = estimateReturns(result.grade, role, strategic, fixedWan * 10000, effWan * 10000, months);
-      extra.push(["收益情景假设", `固定酬金 ${num(fixedWan)} 万元／年，提效酬金 ${num(effWan)} 万元／年，${months} 个月`]);
-      extra.push(["页面算出的情景金额", `开业奖励 ${money(e.opening)}；固定分润 ${money(e.fixed)}（${percent(e.fixedRate)}）；提效分润 ${money(e.efficiency)}（${percent(e.efficiencyRate)}）；合计 ${money(e.total)}`]);
-    } catch { /* 情景参数无效时不写 */ }
+  if (limited(`${submit ? "submit" : "leave"}:${createHash("sha256").update(ip).digest("hex")}`)) {
+    return submit ? bad("提交较频繁，请十分钟后重试，或致电 020-8985 3580。", 429) : answer({ ok: true, mail: "throttled" }, 202);
   }
 
-  const when = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
-  const meta: [string, string][] = [
-    ["测算编号", sid],
-    ["时间", when],
-    ["触发", TRIGGERS[trigger]],
-    ["已填写", `${filled} / 9 项`],
-    ["设备", device],
-  ];
-  const block = (title: string, list: [string, string][]) =>
-    `<h3 style="margin:18px 0 6px;font-size:15px">${esc(title)}</h3><table style="border-collapse:collapse;font-size:14px">${list
-      .map(([k, val]) => `<tr><td style="padding:4px 14px 4px 0;color:#555;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:4px 0">${esc(val)}</td></tr>`)
-      .join("")}</table>`;
-  const html = `<div style="font-size:14px;line-height:1.7;color:#17160F">
-<p style="margin:0 0 8px"><strong>官网「物业委托管理项目评估」有访客做了测算</strong></p>
-<p style="margin:0;color:#555">访客未留联系方式。如果随后收到「沟通合作需求」或报备，来源页面里带同一个测算编号 ${esc(sid)}，可据此对应。</p>
-${block("概况", meta)}${block("填写内容", rows)}${block("测算结果（白皮书 V" + POLICY.version + "）", scoreRows)}${block("其他选择", extra)}
-</div>`;
-  const text = [["概况", meta], ["填写内容", rows], ["测算结果", scoreRows], ["其他选择", extra]]
-    .map(([t, list]) => `【${t}】\n` + (list as [string, string][]).map(([k, val]) => `${k}：${val}`).join("\n"))
-    .join("\n\n");
-  const subject = `官网项目测算-${result.grade ? gradeLabel + (result.total !== null ? ` ${result.total}分` : "") : "资料未填全"}-${a.area !== null ? num(a.area) + "㎡" : "面积未填"}-${sid}`;
+  const tier = cityTierOf(location.province, location.city);
+  const result = isComplete(rating) ? computeV32(rating, tier) : null;
+  const gradeLabel = result ? GRADES[result.grade].label : "未选全，无法定级";
 
+  type Rows = [string, string][];
+  const contactRows: Rows = [["联系人", contact.name], ["联系电话", contact.phone], ["公司或机构", contact.company || "未填"], ["补充说明", contact.note || "未填"]];
+  const mapUrl = location.lng !== null && location.lat !== null ? `https://uri.amap.com/marker?position=${location.lng},${location.lat}&name=${encodeURIComponent(project)}` : "";
+  const projectRows: Rows = [
+    ["项目名称", project],
+    ["省 / 市 / 区", [location.province, location.city, location.district].filter(Boolean).join(" / ")], ["详细地址", location.address],
+    ["坐标（GCJ-02）", mapUrl ? `${location.lng}, ${location.lat}` : "手工填写地址，没有地图坐标"],
+    ...(location.adcode ? ([["行政区划代码", location.adcode]] as Rows) : []),
+    ...(mapUrl ? ([["地图", mapUrl]] as Rows) : []),
+  ];
+  const ratingRows: Rows = [
+    ["所在城市", `${location.city || "未填"}（${CITY_TIERS[tier].label}，系数 ${CITY_TIERS[tier].coefficient}）`],
+    ...DRAFT_KEYS.map((k): [string, string] => [V32_LABELS[k], answerText(k, rating[k], tier)]),
+  ];
+  const s = result?.scores;
+  const scoreRows: Rows = s && result ? [
+    ["区位与战略属性", `${s.location + s.strategic} / 15（区位 ${s.location}，战略 ${s.strategic}）`],
+    ["实际管理面积", `${s.area} / 20`],
+    ["人员编制", `${s.headcount + s.density} / 45（人数 ${s.headcount}，密度 ${s.density}，密度按所选区间估算）`],
+    ["保障与入住率", `${s.guarantee} / 20`],
+    ["总分", `${result.total} / 100`],
+    ["初评等级", gradeLabel],
+    ["对应的合作方向", COOPERATION_DIRECTIONS[result.grade].label],
+  ] : [["初评等级", gradeLabel]];
+  const when = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+  const metaRows: Rows = [["编号", sid], ["时间", when], ["设备", device]];
+
+  const sections: [string, Rows][] = [
+    ...(submit ? ([["联系方式", contactRows], ["项目信息", projectRows]] as [string, Rows][]) : []),
+    ["评级输入", ratingRows], [`评级结果（V${RATING_VERSION}）`, scoreRows], ["提交信息", metaRows],
+  ];
+  const title = submit ? "官网收到一份项目评级" : "官网项目评级：访客选了评级项，没有提交就离开了";
+  const intro = submit ? "访客已留下联系方式，请核对资料后联系。" : `访客没有留下联系方式。如果之后提交，邮件里会带同一个编号 ${sid}。`;
+  const cell = (val: string) => (val.startsWith("https://uri.amap.com/") ? `<a href="${esc(val)}">在高德地图中查看</a>` : esc(val).replace(/\n/g, "<br>"));
+  const html = `<div style="font-size:14px;line-height:1.7;color:#17160F">
+<p style="margin:0 0 8px"><strong>${esc(title)}</strong></p>
+<p style="margin:0;color:#555">${esc(intro)}</p>
+${sections.map(([name, rows]) => `<h3 style="margin:18px 0 6px;font-size:15px">${esc(name)}</h3><table style="border-collapse:collapse;font-size:14px">${rows
+    .map(([k, val]) => `<tr><td style="padding:4px 14px 4px 0;color:#555;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:4px 0">${cell(val)}</td></tr>`)
+    .join("")}</table>`).join("\n")}
+</div>`;
+  const text = [title, intro, ...sections.map(([name, rows]) => `【${name}】\n${rows.map(([k, val]) => `${k}：${val}`).join("\n")}`)].join("\n\n");
+  const score = result ? `${gradeLabel} ${result.total}分` : gradeLabel;
+  const subject = submit ? `官网项目评级-${project}-${location.city}-${score}-${sid}` : `官网项目评级（未提交）-${location.city || "城市未填"}-${score}-${sid}`;
+
+  const FAILED = "提交没有成功，请稍后重试，或致电 020-8985 3580。";
   const { SMTP_HOST = "smtp.qiye.aliyun.com", SMTP_PORT = "465", SMTP_USER, SMTP_PASS, MAIL_TO, MAIL_CC } = process.env;
   if (!SMTP_USER || !SMTP_PASS || !MAIL_TO) {
-    console.error(`[delegated-assessment] 邮件未配置，测算 ${sid} 未发送`);
-    return answer({ ok: true, mail: "skipped" }, 202);
+    console.error(`[delegated-assessment] 邮件未配置，${sid} 未发送`);
+    return submit ? bad(FAILED, 500) : answer({ ok: true, mail: "skipped" }, 202);
   }
   try {
     const port = Number(SMTP_PORT) || 465;
@@ -141,8 +148,9 @@ ${block("概况", meta)}${block("填写内容", rows)}${block("测算结果（�
     });
     await transporter.sendMail({ from: SMTP_USER, to: MAIL_TO, cc: MAIL_CC || undefined, subject, text, html });
   } catch {
+    // 不记录联系方式和项目内容
     console.error(`[delegated-assessment] 邮件发送失败：${sid}`);
-    return answer({ ok: true, mail: "failed" }, 202);
+    return submit ? bad(FAILED, 502) : answer({ ok: true, mail: "failed" }, 202);
   }
-  return answer({ ok: true, mail: "sent" }, 202);
+  return answer({ ok: true, mail: "sent", ...(submit && result ? { grade: result.grade } : null) }, 202);
 }
