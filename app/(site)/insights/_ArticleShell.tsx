@@ -503,10 +503,10 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     label: "看设施设备管理系统",
   },
   "property-project-assessment-data": {
-    title: "先把已知资料填进去",
-    description: "未知项可以留空。先了解合作方向，再由双方补充核实项目条件。",
+    title: "资料理清楚了，在线给项目评级",
+    description: "选好位置，按现状选五项，留下联系方式。提交后再由双方补充核实项目条件。",
     href: "/partners/delegated-operation/project",
-    label: "了解项目合作方向",
+    label: "提交项目评级",
   },
   "property-operations-handover-checklist": {
     title: "把进场准备逐项说明白",
@@ -526,9 +526,9 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
   "property-fee-collection-crisis-fourth-way": OWNER_CTA,
   "hotel-property-referral-to-ai-operations": {
     title: "从一个真实项目开始",
-    description: "先整理已知资料，了解合作方向与适用政策。资料不全也可以先准备报备。",
+    description: "在线选五项给项目评级，留下联系方式，受理人会与你联系。",
     href: "/partners/delegated-operation/project",
-    label: "评估并准备项目报备",
+    label: "提交项目评级",
   },
 };
 
