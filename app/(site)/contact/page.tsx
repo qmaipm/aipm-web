@@ -1,5 +1,6 @@
 import "./page.css";
-import ContactForm from "./ContactForm";
+import ContactForm, { type Interest } from "./ContactForm";
+import { GROUPS, SYSTEMS } from "../products/fmclaw/connectors/_systems";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata("/contact", {
@@ -7,6 +8,12 @@ export const metadata = pageMetadata("/contact", {
   description:
     "联系启盟科技：预约 FMClaw™ 加速营、洽谈 AI 物业服务与生态合作，或了解产品详情。填表、打电话、发邮件都行，我们会认真读、尽快回。",
 });
+
+// 工具箱全部系统，按总页的四组排；系统增减时表单跟着变
+const SYSTEM_ROWS: Interest[] = GROUPS.map((g) => ({
+  name: g.title,
+  points: SYSTEMS.filter((s) => s.group === g.id).map((s) => s.name),
+}));
 
 export default function Page() {
   return (
@@ -30,7 +37,7 @@ export default function Page() {
             <div className="ct-form-col">
               <span className="ct-eyebrow">联系我们</span>
               <p className="ct-sub">带 <span className="req">*</span> 的为必填项，其余可留空。</p>
-              <ContactForm />
+              <ContactForm systems={SYSTEM_ROWS} />
             </div>
 
             {/* 右：联系信息侧栏 */}
