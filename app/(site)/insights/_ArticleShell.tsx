@@ -74,6 +74,23 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/solutions/smart-building", label: "智能体楼宇" },
     { href: "/partners/smart-building", label: "智能体楼宇伙伴" },
   ],
+  // 2026-12-22 智能体楼宇第一批
+  "how-to-choose-building-ai-vendor": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/cases/provincial-cultural-venue-smart-building", label: "省级公共文化场馆案例" },
+  ],
+  "building-alarm-auto-dispatch": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/products/fmclaw/connectors/building", label: "楼宇自控与设备能耗" },
+  ],
+  "smart-building-tender-ai-clauses": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/partners/smart-building", label: "智能体楼宇伙伴" },
+  ],
+  "ibms-multi-vendor-building-ai": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/products/fmclaw/ontology", label: "行业数据本体" },
+  ],
   "ai-applications-and-solutions-in-property-management": [
     { href: "/products/fmclaw", label: "FMClaw™ 平台" },
     { href: "/agents", label: "物业管理智能体矩阵" },
@@ -242,6 +259,31 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
   "ibms-bms-bas-difference": {
     title: "已有的 IBMS 不用换，在上面加一层",
     description: "把告警派单、复核、数据恢复才关单这一段接上。",
+    href: "/solutions/smart-building",
+    label: "看智能体楼宇",
+  },
+  // 2026-12-22 智能体楼宇第一批：CTA 不放价格
+  "how-to-choose-building-ai-vendor": {
+    title: "带上你的四个问题，看一个已运行的楼宇项目",
+    description: "演示环境、处理记录样例、接入前提，三样都可以当面看。",
+    href: "/contact?intent=demo&from=insights/how-to-choose-building-ai-vendor",
+    label: "预约演示",
+  },
+  "building-alarm-auto-dispatch": {
+    title: "带一份告警清单来，看哪些能先交给智能体派单",
+    description: "哪些系统报告警、每天大概多少条、当班是谁，列出来就够。",
+    href: "/solutions/smart-building",
+    label: "看智能体楼宇",
+  },
+  "smart-building-tender-ai-clauses": {
+    title: "招标文件里的智能体条款，可以先发来一起看",
+    description: "脱敏的技术要求即可，按六项条款逐条对照可交付范围。",
+    href: "/contact?intent=ask&from=insights/smart-building-tender-ai-clauses",
+    label: "发来技术要求",
+  },
+  "ibms-multi-vendor-building-ai": {
+    title: "带一张系统清单来，看 IBMS 之上先接哪一段",
+    description: "系统名称、厂商、是否已集成进 IBMS、有没有接口，列出来就够。",
     href: "/solutions/smart-building",
     label: "看智能体楼宇",
   },

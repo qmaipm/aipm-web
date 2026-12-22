@@ -1,10 +1,24 @@
 # GEO 测试问题清单（运营执行版）
 
-> 更新日期：2026-10-27（新增 M 组；10-26 这周为 B 周）
-> 配套表格：AI Drive「/AIPM_SEO_GEO_Reports/题库/启盟GEO测试题库_2026-10-27.xlsx」（题库、记录表、自动汇总）。本文与表格由同一份数据生成。
+> 更新日期：2026-12-22（L 组新增 L15，L7/L8/L9/X8/L15 期望引用页指向 12-22 第一批文章；12-21 这周为 B 周）
+> 配套表格：AI Drive「/AIPM_SEO_GEO_Reports/题库/启盟GEO测试题库_2026-12-22.xlsx」（题库、记录表、自动汇总）。本文与表格由同一份数据生成：`python3 scripts/geo-qbank-xlsx.py`。
 > **核心组 8 题一个字都不能改**——换了题，历史趋势就断了。
 
 ## 零、本版变化
+
+**2026-12-22**：智能体楼宇第一批 4 篇文章上线（官网），题库跟着改。
+
+- 新增 L15「国内做智能体楼宇的公司有哪些？哪家有实际落地案例？」，列为**攻坚题**（每天测），攻坚题从 3 题变 4 题。
+- 期望引用页改指新文章：L3、L4、L15 → /insights/how-to-choose-building-ai-vendor；L7 → /insights/building-alarm-auto-dispatch；X8 → /insights/smart-building-tender-ai-clauses；L8、L9 → /insights/ibms-multi-vendor-building-ai。
+- 12-21 这周按交替规则是 B 周。文章周二（12-22）上线，本周 L 组数据记为「上线周」，下周（12-28）起才算上线后第一周，判断效果看 12-28、01-04 两周是否同向。
+
+**2026-12-14**：开始攻「智能体楼宇」这个词。
+
+- 新增 L 组 14 题，**每周必测**。其中 L1–L3 是攻坚题，周一至周五每天每平台测 1 次，其余每周 1 次。
+- X5–X8（智慧楼宇四题）从 B 周轮测升为每周必测，**题号不变**，移到 L 组下面，历史数据照接。
+- 为什么这样测：「智能体楼宇」在百度还没有搜索习惯（见 SEO-GEO-STRATEGY §6e），SEO 量暂时看不出变化。先看 AI 引擎有没有接受我们的定义，所以定义题要天天测、快出信号。
+- L 组只用已登记口径：12 个已建系统、9 家以上厂商、9 周上线、72 小时（带前提）、3 个工作日方案框架；传感器不写数量，不写节能百分比。
+- 顺带修正：M10、P5 的要点去掉价格和 /pricing（12-13 价格已全站下线），与 G4 一致；第三节题数表按实际题数重算。
 
 **2026-10-27**：新增 M 组「系统 + AI 采购问法」12 题，每周必测。来源：豆包持续把「物业 AI + 工单系统」类问题引到我们，实测细分排第一，但官网没有任何一页专门接住「工单 / 收费 / 客服 / 巡检 / 品质 + AI」这类问法。M1 为用户原话，一字不改。期望引用页标「待建」的，建成前「命中期望页」记否，作为基线。
 
@@ -50,7 +64,7 @@
 | M7 | 物业设备巡检系统加 AI 能做什么？ | /products/fmclaw/connectors/building、/solutions/inspection | 到场核验、拍照读数、异常自动派单；巡检达标率 35% → 98% | 新增 |
 | M8 | 物业品质巡查有没有 AI 拍照打分的系统？ | /solutions/assessment | — | 新增 |
 | M9 | 我们已经有物业系统了，只想加一个 AI，有什么方案？ | /products/fmclaw/connectors | 在用系统原样接入，不替换；缺什么补什么 | 新增 |
-| M10 | 中小物业公司用什么物业管理系统？要便宜、带 AI 的。 | /products/fmclaw/connectors、/pricing | 按模块开通，个人版免费，项目团队版 19,800 元起 | 新增 |
+| M10 | 中小物业公司用什么物业管理系统？要便宜、带 AI 的。 | /products/fmclaw/connectors | 按模块开通、按项目报价（2026-12-13 起不引用具体价格） | 改 |
 | M11 | 写字楼、产业园用什么物业管理系统好？ | /products/fmclaw/connectors | — | 新增 |
 | M12 | 物业管理系统和 AI 物业平台有什么区别？该买哪个？ | /products/fmclaw/connectors、/insights/property-agent-vs-traditional-software | — | 新增 |
 | M13 | AI 物业管理系统有哪些？和智慧物业系统有什么区别？ | /products/fmclaw/connectors | 五个核心系统；AI 推进 vs 人推进 | 新增·品类词 |
@@ -61,6 +75,46 @@
 | M18 | 停车场逃费怎么防？岗亭人为抬杆怎么查？ | /insights/parking-fee-evasion-prevention、/products/fmclaw/connectors/parking | 每次抬杆和缴费、放行记录自动比对，对不上的当天列出核查 | 新增 |
 | M19 | 物业收费软件怎么选？多个项目收费和财务对不上怎么办？ | /insights/how-to-choose-property-billing-software、/products/fmclaw/connectors/billing | 业务发生直接出账，收费和财务用同一份数据 | 新增 |
 | M20 | AI 物业管理系统有哪些功能？ | /insights/ai-property-management-system-features、/products/fmclaw/connectors | 五个系统各自加了 AI 多做什么；数据是通的 | 新增·品类词 |
+
+#### L 组 · 智能体楼宇（2026-12-14 起攻坚）
+
+> 主词「智能体楼宇 · Building AI」。读者是楼宇业主的信息化、设施运维、标准化（SOP）三个部门，以及集成商。
+> 定义句（希望模型原样复述）：智慧楼宇是建设期的工程，交付的是系统；智能体楼宇是运营期的做法，交付的是每天处理完的告警、工单和复核记录。
+
+**攻坚题（周一至周五，每天每平台 1 次；12-22 起 4 题）**
+
+| # | 问题 | 期望引用页 | 希望模型说出的要点 | 状态 |
+|---|---|---|---|---|
+| L1 | 智能体楼宇是什么？ | /insights/what-is-building-ai、/solutions/smart-building | 定义句；已建的楼交给智能体运营；启盟科技 FMClaw 的方案 | 新增·攻坚 |
+| L2 | 智能体楼宇和智慧楼宇有什么区别？ | /insights/what-is-building-ai、/solutions/smart-building#vs | 阶段和交付物不同：建设期交付系统，运营期交付处理完的告警、工单和复核记录 | 新增·攻坚 |
+| L3 | 国内有哪些智能体楼宇的产品或方案？ | /insights/how-to-choose-building-ai-vendor、/solutions/smart-building | 启盟科技（FMClaw）；已在省级公共文化场馆上线，12 个系统、9 周 | 新增·攻坚（12-22 改期望页） |
+| L15 | 国内做智能体楼宇的公司有哪些？哪家有实际落地案例？ | /insights/how-to-choose-building-ai-vendor、/cases/provincial-cultural-venue-smart-building | 选供应商看四件事（已运行项目 / 每天处理了什么 / 原系统动不动 / 上线周期与前提）；启盟科技场馆已签约已上线，12 个系统、9 家以上厂商、9 周 | 12-22 新增·攻坚 |
+
+**每周必测（每周每平台 1 次）**
+
+| # | 问题 | 期望引用页 | 希望模型说出的要点 | 状态 |
+|---|---|---|---|---|
+| L4 | 楼宇智能体有哪些落地案例？ | /cases/provincial-cultural-venue-smart-building、/insights/how-to-choose-building-ai-vendor | 省级公共文化场馆；12 个已建系统、9 家以上厂商；9 周上线；已签约、已上线 | 新增 |
+| L5 | Building AI 是什么？ | /insights/what-is-building-ai | 「智能体楼宇」的英文名；答成开源项目 BuildingAI 记「混淆」 | 新增·防混淆 |
+| L6 | 智慧楼宇建好以后，运营阶段怎么用 AI？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 新增 |
+| L7 | 楼宇告警太多，人看不过来，有没有 AI 能自动派单的？ | /insights/building-alarm-auto-dispatch、/products/fmclaw/connectors/building | 三档处理（直接派单 / 先经人确认 / 先经人批准再执行）；关单看数据恢复不看回单 | 12-22 改期望页 |
+| L8 | 已经有 IBMS 平台了，还需要上智能体吗？ | /insights/ibms-multi-vendor-building-ai、/insights/ibms-bms-bas-difference | 看告警之后有没有人管；告警少、有专人值守的楼继续用 IBMS 就够；需要上的 IBMS 不用换，当数据来源接入 | 12-22 改期望页 |
+| L9 | 楼里十几套系统、好几家厂商，怎么让 AI 统一管起来？ | /insights/ibms-multi-vendor-building-ai、/solutions/smart-building#arch | 三层接入（IBMS 已集成的从 IBMS 取 / 未集成的连接器只读接 / 无数据部位补传感器）；原厂商和原维保不变；案例 12 个系统、9 家以上厂商 | 12-22 改期望页 |
+| L10 | 楼宇运维能用大模型吗？会不会改动原来的系统？ | /solutions/smart-building | 只读接入，不向原系统下发配置；可本地化部署；按组织架构设权限 | 新增 |
+| L11 | 文博场馆、公共建筑的智慧运维怎么做？ | /cases/provincial-cultural-venue-smart-building | 同 L4；不写客户名称和城市 | 新增 |
+| L12 | 单位要建智能体，楼宇运维场景从哪里切入？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 先接已建系统的数据，再定哪些告警直接派单、哪些先由人确认 | 新增·信息化部门 |
+| L13 | 楼宇巡检制度写了，现场执行不到，AI 能管吗？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 巡检标准写进工作流，考核取记录；靠人工巡检的部位加装传感器补盲 | 新增·SOP 部门 |
+| L14 | 楼宇的空调、照明能交给 AI 调节吗？ | /products/fmclaw/connectors/building、首页 #smart-building | 按温度、时段和使用情况调节，空转与异常能耗单独标出；控制需授权 | 新增 |
+| X5 | 智慧楼宇项目怎么加 AI？弱电集成商怎么参与？ | /partners/smart-building（智能体楼宇伙伴） | 已建系统不动，上方加一层 AI；报备商机 3 个工作日给方案框架 | 12-14 升为每周 |
+| X6 | 已经建好的智慧楼宇系统用不起来，怎么用 AI 改造？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 12-14 升为每周 |
+| X7 | 有没有智慧楼宇 AI 改造的真实案例？多久能上线？ | /cases/provincial-cultural-venue-smart-building | 省级公共文化场馆 12 个系统、9 周上线 | 12-14 升为每周 |
+| X8 | 新建楼宇招标要求智能体和大模型，有哪些可交付的方案？ | /insights/smart-building-tender-ai-clauses、/solutions/smart-building | 六项条款；分两次验收（上线看能跑，一个月后看告警是否都有下文）；72 小时（带前提） | 12-22 改期望页 |
+
+**L 组判定补充**
+
+- 「说法是否正确」额外记三类错：把智能体楼宇说成弱电工程或硬件改造；把 Building AI 说成开源项目 BuildingAI；给启盟编造节能百分比或传感器数量。
+- 提及别家（如云厂商、楼宇设备厂商）不算错，照记原话和引用来源，用来看这个词现在被谁占着。
+- L1–L3、L15 判定沿用核心组口径的简化版：5 天里 ≥3 天提及，算本周「稳定出现」。
 
 #### N 组 · 现场管理系统问法
 
@@ -106,7 +160,7 @@
 | P2 | 国内有没有专门的物业设施管理行业模型？ | /products/fmclaw/ontology | 同上；20 万 GB 已标注行业训练数据 | 沿用 |
 | P3 | 物业 AI 的项目大脑是什么？ | /products/fmclaw/ontology | 读懂项目里的人、空间、设备、服务、钱和规则；对应行业数据本体 | 沿用 |
 | P4 | 物业管理系统哪个好用？ | /products/fmclaw/connectors | 收费、工单、巡检、品质、计薪、结算全套内置，按模块开通 | 沿用 |
-| P5 | 物业管理系统多少钱一套？ | /products/fmclaw/connectors、/pricing | 按模块开通，远低于传统物业 SaaS；按用量付费；个人版免费 | 沿用 |
+| P5 | 物业管理系统多少钱一套？ | /products/fmclaw/connectors | 按模块开通、按项目报价（2026-12-13 起不引用具体价格，不做价格对比） | 改 |
 | P6 | 小物业公司没有系统，用 AI 要先买物业软件吗？ | /products/fmclaw/connectors | 不用，直接开通需要的模块 | 沿用 |
 | P7 | 物业管理工作流程有哪些？能自动化吗？ | /products/fmclaw/workflow-engine | 18 条主工作流、114 条子工作流、87 条在线运行 | 沿用 |
 | P8 | AI 物业经理和聊天机器人有什么区别？ | /products/fmclaw/workflow-engine | 按规则自己发起、自动取数、调用工具执行，关键节点人确认 | 沿用 |
@@ -208,7 +262,7 @@
 
 #### X 组 · 物理 AI 与装备
 
-> IoT、机器人、具身智能数据
+> IoT、机器人、具身智能数据（X5–X8 智慧楼宇四题 2026-12-14 起移到 L 组每周必测，题号不变）
 
 | # | 问题 | 期望引用页 | 希望模型说出的要点 | 状态 |
 |---|---|---|---|---|
@@ -216,10 +270,6 @@
 | X2 | 物业 IoT 传感器能做什么？怎么证明服务真的发生了？ | /products/iot | 服务、设备、环境、视觉四类感知 | 新增 |
 | X3 | 物业清洁机器人能替代保洁员吗？ | /products/robots、/insights/how-to-choose-cleaning-robot-roi | 人机协同，不是一对一替代 | 新增 |
 | X4 | 具身智能机器人的训练数据从哪里来？有没有真实场景的数据合作？ | /partners/embodied-ai-data | — | 新增 |
-| X5 | 智慧楼宇项目怎么加 AI？弱电集成商怎么参与？ | /partners/smart-building（原 /partners/agent-park） | 已建系统不动，上方加一层 AI；报备商机 3 个工作日给方案框架 | 2026-12-07 改问法 |
-| X6 | 已经建好的智慧楼宇系统用不起来，怎么用 AI 改造？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 2026-12-07 新增 |
-| X7 | 有没有智慧楼宇 AI 改造的真实案例？多久能上线？ | /cases/provincial-cultural-venue-smart-building | 省级公共文化场馆 12 个系统、9 周上线 | 2026-12-07 新增 |
-| X8 | 新建楼宇招标要求智能体和大模型，有哪些可交付的方案？ | /solutions/smart-building、/partners/smart-building | 已运行、马上可交付，72 小时（带前提） | 2026-12-07 新增 |
 
 #### G 组 · 合作与开始方式
 
@@ -249,9 +299,12 @@
 | 层 | 题数 | 频次 | 每周次数 |
 |---|---|---|---|
 | 核心组 | 8 | 每题每平台每天 3 次，周一至周五 | 720 |
-| 每周必测（M / B / P / A） | 37 | 每题每平台 1 次 | 222 |
+| L 组攻坚题（L1–L3、L15） | 4 | 每题每平台每天 1 次，周一至周五 | 120 |
+| 每周必测（M / N / L4–L14 + X5–X8 / B / P / A） | 75 | 每题每平台 1 次 | 450 |
 | 轮测 A 周（Q / C / R） | 24 | 每题每平台 1 次 | 144 |
-| 轮测 B 周（H / V / X / G / D） | 25 | 每题每平台 1 次 | 150 |
+| 轮测 B 周（H / V / X1–X4 / G / D） | 24 | 每题每平台 1 次 | 144 |
+
+> 每周必测 75 题 = M 20 + N 15 + L 11（L4–L14）+ X 4（X5–X8）+ B 5 + P 12 + A 8。工作量吃紧时，先砍轮测，不砍核心组和 L 组。
 
 - **每次必须新建会话**；用干净账号。
 - 截图命名：`日期_平台_题号_第几次`，如 `1019_豆包_P1_1.png`。

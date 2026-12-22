@@ -95,7 +95,7 @@ export default function Page() {
         判断标准很简单：上线一个月后，看告警是不是都有人接，问题是不是都有下文，过程能不能直接拿去考核。
       </p>
       <p>
-        完整做法见 <Link href="/solutions/smart-building">智能体楼宇方案</Link>。楼里有哪些系统，见 <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link>；只有楼宇自控闲置的，见 <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么装了用不起来</Link>。
+        完整做法见 <Link href="/solutions/smart-building">智能体楼宇方案</Link>。楼里有哪些系统，见 <Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link>；只有楼宇自控闲置的，见 <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么装了用不起来</Link>；正在比较供应商的，见 <Link href="/insights/how-to-choose-building-ai-vendor">选智能体楼宇供应商先看四件事</Link>。
       </p>
 
       <aside className="isd-source" aria-label="资料依据">

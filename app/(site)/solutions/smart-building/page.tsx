@@ -146,7 +146,7 @@ export default function SmartBuildingPage() {
           href="/partners/smart-building"
           linkText="集成商与设计院，看智能体楼宇伙伴"
         />
-        <SolMore>延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">方案的五个步骤</Link> · <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
+        <SolMore>延伸阅读：<Link href="/insights/smart-building-systems-list">智慧楼宇包括哪些系统</Link> · <Link href="/insights/ibms-bms-bas-difference">IBMS、BMS、BAS 有什么区别</Link> · <Link href="/insights/smart-building-ai-retrofit-plan">方案的五个步骤</Link> · <Link href="/insights/how-to-choose-building-ai-vendor">选供应商先看四件事</Link> · <Link href="/insights/building-alarm-auto-dispatch">告警自动派单与关单标准</Link> · <Link href="/insights/smart-building-tender-ai-clauses">招标里的智能体条款</Link> · <Link href="/insights/ibms-multi-vendor-building-ai">已有 IBMS 还要上智能体吗</Link> · <Link href="/insights/why-building-automation-systems-sit-idle">楼宇自控系统为什么常常闲置</Link> · <Link href="/products/iot">AIoT 感知</Link> · <Link href="/solutions/data-governance">物业数据治理：边用边治</Link>。</SolMore>
       </SolSection>
 
       <SeoFaq
