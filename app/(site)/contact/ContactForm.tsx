@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MENU } from "@/lib/nav";
 
 const Arrow = ({ s = 15 }: { s?: number }) => (
   <svg className="ar" width={s} height={s} viewBox="0 0 16 16">
@@ -17,11 +18,38 @@ const CHANNEL_OPTIONS = ["AI 推荐（豆包 / 文心 / 通义等）", "搜索�
 const INTENT_OPTIONS = ["预约演示 Demo", "了解客户案例", "获取报价", "一般咨询"];
 
 // 感兴趣的内容（2026-12-21）：可多选，选了什么原样写进通知邮件。名称与 lib/nav.ts 菜单一致。
-const INTEREST_GROUPS: { title: string; items: string[] }[] = [
-  { title: "产品", items: ["AI 物业经理 · FMClaw™", "楼宇与物业系统", "IoT 物理世界感知", "机器人与智能装备"] },
-  { title: "解决方案", items: ["降本增效与人员成本", "服务品质管理", "管理流程自动化", "供应商与分包管理", "智能体楼宇", "数据治理与智能问数"] },
-  { title: "服务", items: ["AI 物业服务（清洁 / 设施 / 安保 / 客服）", "物业委托管理", "FMClaw™ 加速营"] },
+// 解决方案（2026-12-22 补全）直接取自顶部菜单：企业转型 / 物业公司 / 楼宇业主，部门作行标题，勾选下挂的小项；菜单增减时这里自动跟着变。
+export type Interest = { name: string; points: string[] };
+type InterestSet = { sub?: string; items: Interest[] };
+const plain = (names: string[]): Interest[] => names.map((name) => ({ name, points: [] }));
+const menuSets = (menu: string): InterestSet[] =>
+  (MENU.find((m) => m.label === menu)?.groups ?? [])
+    .filter((g) => g.heading)
+    .map((g) => ({
+      sub: g.heading,
+      items: g.items
+        // 总览和带箭头的引导链接不是可选项
+        .filter((i) => !i.label.includes("（总览）") && !i.label.endsWith("→"))
+        .map((i) => ({ name: i.label.replace(/（.*）$/, ""), points: (i.links ?? []).map((l) => l.label) })),
+    }));
+
+// 产品：菜单里的平台与 IoT 两组，中间插入工具箱全部系统。菜单的「工具箱」一项只列了常用几个，
+// 所以换成 page.tsx 从 connectors/_systems.ts 取的完整清单（在服务端取，免得把整份系统文案打进前端包）。
+const productSets = (systems: Interest[]): InterestSet[] => {
+  const [platform, ...rest] = menuSets("产品").map((set) => ({
+    ...set,
+    items: set.items.filter((i) => !i.points.length).map((i) => ({ ...i, name: i.name.replace(" · FMClaw™", "") })),
+  }));
+  return [platform, { sub: "楼宇与物业系统", items: systems }, ...rest];
+};
+
+const interestGroups = (systems: Interest[]): { title: string; sets: InterestSet[] }[] => [
+  { title: "产品", sets: productSets(systems) },
+  { title: "解决方案", sets: menuSets("智能体解决方案") },
+  { title: "服务", sets: [{ items: plain(["AI 物业服务（清洁 / 设施 / 安保 / 客服）", "物业委托管理", "FMClaw™ 加速营"]) }] },
 ];
+// 信息化部、设备巡检、停车等在不同分组下重名，勾选状态带上所在分组和部门才不会串
+const interestKey = (set: InterestSet, item: Interest, point = "") => [set.sub ?? "", item.name, point].join("|");
 
 // CTA 链接用短码传意图(/contact?intent=demo)，映射到中文选项预填
 const INTENT_MAP: Record<string, string> = {
@@ -31,7 +59,8 @@ const INTENT_MAP: Record<string, string> = {
   ask: "一般咨询",
 };
 
-export default function ContactForm() {
+export default function ContactForm({ systems }: { systems: Interest[] }) {
+  const groups = interestGroups(systems);
   const [type, setType] = useState("");
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
@@ -94,6 +123,7 @@ export default function ContactForm() {
     if (!company.trim()) return "请填写公司 / 单位。";
     if (!name.trim()) return "请填写你的姓名。";
     if (!phone.trim()) return "请填写手机号。";
+    if (!interests.length) return "请至少选择一项感兴趣的产品、方案或服务。";
     return null;
   }
 
@@ -115,13 +145,15 @@ export default function ContactForm() {
           fields: [
             { label: "咨询类型", value: type },
             ...(intent ? [{ label: "需求类型", value: intent }] : []),
-            // 按「产品 / 解决方案 / 服务」分行写进邮件；没选也写明，免得受理人以为漏了
-            ...(interests.length
-              ? INTEREST_GROUPS.flatMap((g) => {
-                  const picked = g.items.filter((i) => interests.includes(i));
-                  return picked.length ? [{ label: `感兴趣的${g.title}`, value: picked.join("、") }] : [];
-                })
-              : [{ label: "感兴趣的内容", value: "未选择" }]),
+            // 按「产品 / 解决方案 / 服务」分行写进邮件（至少选一项，见 validate）
+            ...groups.flatMap((g) => g.sets.flatMap((set) => {
+                  const picked = set.items.flatMap((i) => {
+                    if (!i.points.length) return interests.includes(interestKey(set, i)) ? [i.name] : [];
+                    const points = i.points.filter((pt) => interests.includes(interestKey(set, i, pt)));
+                    return points.length ? [`${i.name}（${points.join("、")}）`] : [];
+                  });
+                  return picked.length ? [{ label: `感兴趣的${g.title}${set.sub ? `（${set.sub}）` : ""}`, value: picked.join("、") }] : [];
+                })),
             { label: "公司 / 单位", value: company },
             { label: "姓名", value: name },
             { label: "手机号", value: phone },
@@ -143,6 +175,17 @@ export default function ContactForm() {
       setStatus("error");
     }
   }
+
+  const option = (k: string, text: string) => (
+    <label key={k} className={text.length > 18 ? "wide" : undefined}>
+      <input
+        type="checkbox"
+        checked={interests.includes(k)}
+        onChange={(e) => setInterests((s) => (e.target.checked ? [...s, k] : s.filter((x) => x !== k)))}
+      />
+      <span>{text}</span>
+    </label>
+  );
 
   if (status === "ok") {
     return (
@@ -190,22 +233,25 @@ export default function ContactForm() {
           </select></div>
       </div>
       <fieldset className="cf-pick">
-        <legend>你对哪些产品、方案或服务感兴趣？<span>可多选</span></legend>
-        {INTEREST_GROUPS.map((g) => (
-          <div className="cf-pick-row" role="group" aria-label={g.title} key={g.title}>
+        <legend>你对哪些产品、方案或服务感兴趣？<i className="req">*</i><span>至少选一项，可多选</span></legend>
+        {groups.map((g) => (
+          <div className="cf-pick-group" role="group" aria-label={g.title} key={g.title}>
             <b>{g.title}</b>
-            <div>
-              {g.items.map((i) => (
-                <label key={i}>
-                  <input
-                    type="checkbox"
-                    checked={interests.includes(i)}
-                    onChange={(e) => setInterests((s) => (e.target.checked ? [...s, i] : s.filter((x) => x !== i)))}
-                  />
-                  <span>{i}</span>
-                </label>
-              ))}
-            </div>
+            {g.sets.map((set) => (
+              <div className="cf-pick-set" key={set.sub ?? g.title} {...(set.sub ? { role: "group", "aria-label": set.sub } : {})}>
+                {set.sub && <p>{set.sub}</p>}
+                {set.items.some((i) => i.points.length) ? (
+                  set.items.map((i) => (
+                    <div className="cf-pick-dept" role="group" aria-label={i.name} key={i.name}>
+                      <span>{i.name}</span>
+                      <div className="cf-pick-items">{i.points.map((pt) => option(interestKey(set, i, pt), pt))}</div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="cf-pick-items">{set.items.map((i) => option(interestKey(set, i), i.name))}</div>
+                )}
+              </div>
+            ))}
           </div>
         ))}
       </fieldset>
