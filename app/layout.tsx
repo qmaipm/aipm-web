@@ -64,10 +64,10 @@ const ORG_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo-stalliance-clean.png`,
   sameAs: [FMCLAW_URL],
-  description: "面向楼宇与设施管理（FM）的 AI 公司。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Building AI）。自研 AI 物业管理系统 FMClaw™（产品地址 www.fmclaw.cn），覆盖物业公司运营、业主监督考核与智能体楼宇。",
+  description: "面向楼宇与设施管理（FM）的 AI 公司。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Agentic Building）。自研 AI 物业管理系统 FMClaw™（产品地址 www.fmclaw.cn），覆盖物业公司运营、业主监督考核与智能体楼宇。",
   address: { "@type": "PostalAddress", addressLocality: "广州", addressRegion: "广东", addressCountry: "CN" },
   contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: "+86-20-89853580", email: "liuziwen@aipm.cn", areaServed: "CN", availableLanguage: "zh-CN" },
-  knowsAbout: ["智能体楼宇（Building AI）", "AI 物业管理系统", "物业智能体", "智慧楼宇运营", "物业服务监督与考核", "设施管理"],
+  knowsAbout: ["智能体楼宇（Agentic Building）", "AI 物业管理系统", "物业智能体", "智慧楼宇运营", "物业服务监督与考核", "设施管理"],
   foundingDate: "2017",
   slogan: "让智能走进物理世界",
   award: [

@@ -263,13 +263,13 @@
 - 人看层（导航、h1、首页、销售话术）：智能体楼宇。一句话：已建的楼，交给智能体运营。
 - 定义层（GEO）：「智慧楼宇是建设期的工程，交付的是系统；智能体楼宇是运营期的做法，交付的是每天处理完的告警、工单和复核记录」。承接页 /insights/what-is-building-ai。
 - 搜索层（SEO）：智慧楼宇 + 系统 / 闲置 / 失败 / 运营等长尾，只放在 title 后半、FAQ 问法和研究文章里，不作产品名。
-- 网址 /solutions/smart-building、/partners/smart-building 不变。集成商页同步改名「智能体楼宇伙伴 · Building AI Partner」（管理者 2026-12-08：全站统一，不留旧名）。
+- 网址 /solutions/smart-building、/partners/smart-building 不变。集成商页同步改名「智能体楼宇伙伴 · Agentic Building Partner」（管理者 2026-12-08：全站统一，不留旧名；英文 12-30 更新）。
 - 不写「改造」作产品名：改造 = 工程项目。
 
 | 关键词 | 承接页 | 读者 |
 |---|---|---|
-| 智能体楼宇 / 楼宇智能体 / Building AI / 智慧楼宇运营 / 智慧楼宇 AI | /solutions/smart-building | 业主：信息化、设施运维、标准化（SOP）部门 |
-| 智能体楼宇是什么 / 智能体楼宇和智慧楼宇区别 | /insights/what-is-building-ai | 业主决策者、AI 引擎 |
+| 智能体楼宇 / 楼宇智能体 / Agentic Building / 智慧楼宇运营 / 智慧楼宇 AI | /solutions/smart-building | 业主：信息化、设施运维、标准化（SOP）部门 |
+| 智能体楼宇是什么 / 智能体楼宇和智慧楼宇区别 / Agentic Building 是什么 / Building AI（旧名，过渡） | /insights/what-is-building-ai | 业主决策者、AI 引擎 |
 | 智慧楼宇案例 / 文博场馆智慧运维 / 公共建筑智慧运维 | /cases/provincial-cultural-venue-smart-building | 业主决策者 |
 | 智能体楼宇伙伴 / 智慧楼宇 集成商 AI / 招标 智能体 大模型 楼宇 | /partners/smart-building（原 /partners/agent-park，301） | 集成商、弱电总包、设计院 |
 | 智慧楼宇包括哪些系统 / 智慧楼宇系统有哪些 / 智慧楼宇什么意思 | /insights/smart-building-systems-list | 业主、学习研究 |
@@ -278,7 +278,7 @@
 | 楼宇自控 闲置 / 楼宇自控 盘活 | /products/fmclaw/connectors/building、/insights/why-building-automation-systems-sit-idle（均已回链方案页） | 设施运维 |
 
 纪律：
-- 「Building AI」是「智能体楼宇」的英文名，必须与中文同时出现：开源项目 BuildingAI 占了这个英文词（定义文 FAQ 已写明无关）。
+- **英文名 2026-12-30 起为「Agentic Building」**，必须与中文同时出现，不单独使用英文。原英文名「Building AI」停用：GitHub 开源项目 BuildingAI（通用智能体开发平台）占了这个词，12-21 周报实测单问 Building AI 常被转到该项目；英文里「building AI」又是「构建 AI」。Agentic Building 与「智能体楼宇」逐字对应，海外楼宇行业已用 agentic building operations 指 AI 智能体读数据、判断、执行、核实结果，与本站定义一致。旧名只在定义文与 llms.txt 以「曾用英文名 Building AI」过渡说明各留一处；网址不改。计划与验收见 docs/AGENTIC-BUILDING-RENAME-1230.md。
 - **渠道安全 wording**：不写「远低于市场报价」「性价比高」等价格对比（报价权在伙伴，官网写低价压伙伴利润、锁死定价）；写「不换系统、不动设备，已花的投资继续用」「按接入范围和模块报价，可直接或经伙伴采购」。
 - 「最快 / 马上可交付」允许并鼓励（管理者 2026-12-07），必须配可核验事实：已在客户项目运行、72 小时（带前提）、案例 9 周上线。不写「国内唯一」。
 - 原系统厂商不点名、不评价：他们是接入对象，也是伙伴来源。

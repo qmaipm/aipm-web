@@ -89,7 +89,7 @@ export default function Page() {
 
       <h2>三、拿启盟科技对照一遍</h2>
       <p>
-        启盟科技的智能体楼宇（Building AI）运行在 FMClaw™ 平台上。按上面四件事，对照如下。
+        启盟科技的智能体楼宇（Agentic Building）运行在 FMClaw™ 平台上。按上面四件事，对照如下。
       </p>
       <table className="isd-matrix">
         <caption>启盟科技智能体楼宇：四件事对照</caption>
