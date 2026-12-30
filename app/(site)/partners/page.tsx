@@ -44,7 +44,7 @@ const partnerTypes = [
   },
   {
     no: "01",
-    tag: "Building AI Partner",
+    tag: "Agentic Building Partner",
     title: "智能体楼宇伙伴",
     img: "/images/partners/agent-park-photo.webp",
     alt: "智能体楼宇伙伴：机电工程师在楼宇智能化机房检查线槽与楼控柜",

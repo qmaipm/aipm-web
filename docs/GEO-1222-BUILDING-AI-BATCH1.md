@@ -1,5 +1,7 @@
 # 智能体楼宇 · 第一批文章与 GEO 工作事项（2026-12-21 — 12-27）
 
+> 2026-12-30 起英文名改为 Agentic Building，本文中的 Building AI 按新写法执行，见 GEO-1230-AGENTIC-BUILDING-RENAME.md。
+
 > 给 GEO 运营同事。官网第一批 4 篇已写好，本文写清这周和接下来两周要做的事：题目检测、站外分发、收录推送、周报。
 > 配套：AI Drive「/AIPM_SEO_GEO_Reports/题库/」下的 `启盟GEO测试题库_2026-12-22.xlsx` 与 `.md`。
 

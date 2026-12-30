@@ -9,14 +9,14 @@ import BuildingForm from "./BuildingForm";
 import Scene from "@/components/Scene";
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 
-// 智能体楼宇伙伴 · Building AI Partner（2026-12-07 上线，原 /partners/agent-park，301 已配置；2026-12-08 由「智慧楼宇 AI 伙伴」改名，全站统一「智能体楼宇」）。
+// 智能体楼宇伙伴 · Agentic Building Partner（2026-12-07 上线，原 /partners/agent-park，301 已配置；2026-12-08 由「智慧楼宇 AI 伙伴」改名，全站统一「智能体楼宇」）。
 // 读者：建筑智能化 / 弱电集成商、机电总包、设计院。他来找的是「智慧楼宇项目里的 AI 部分谁来做、怎么应标、能不能按期交付」。
 // 业主 / 甲方请走 /solutions/smart-building。内容依据《Building AI 智能体楼宇伙伴彩页》。
 // 渠道口径：不写价格对比（报价权在伙伴）；「马上可交付」配可核验事实；不写「唯一」。
 export const metadata: Metadata = {
   title: "智能体楼宇伙伴 · 智慧楼宇项目的 AI 部分，现在就能交付 | 启盟科技",
   description:
-    "面向建筑智能化与弱电集成商、机电总包、设计院的智能体楼宇（Building AI）合作：不换系统、不动设备，把已建的楼交给智能体运营。启盟提供 FMClaw™ 平台、AI 技术条款应答与联合交付，已在省级公共文化场馆上线：12 个已建系统接入一个平台，9 周完成上线。报备商机后 3 个工作日内给出方案框架。",
+    "面向建筑智能化与弱电集成商、机电总包、设计院的智能体楼宇（Agentic Building）合作：不换系统、不动设备，把已建的楼交给智能体运营。启盟提供 FMClaw™ 平台、AI 技术条款应答与联合交付，已在省级公共文化场馆上线：12 个已建系统接入一个平台，9 周完成上线。报备商机后 3 个工作日内给出方案框架。",
   alternates: { canonical: "/partners/smart-building" },
 };
 
@@ -91,7 +91,7 @@ const FAQ = [
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "智能体楼宇伙伴合作计划（Building AI Partner）",
+  name: "智能体楼宇伙伴合作计划（Agentic Building Partner）",
   serviceType: "智能体楼宇 · 投标与联合交付支持",
   description:
     "面向建筑智能化与弱电集成商、机电总包、设计院的合作计划：不换系统、不动设备，把已建的楼交给智能体运营。伙伴负责客户关系、弱电工程与本地实施，启盟提供 FMClaw™ 平台、AI 技术条款应答、售前支持、演示环境与首个项目联合交付。",
@@ -174,7 +174,7 @@ export default function Page() {
         <div className="bd-grid dark" aria-hidden="true" />
         <div className="wrap">
           <span className="bd-eyebrow on-dark">02 · 四层结构</span>
-          <h2 className="bd-h2 on-dark">已建系统不动，<br />上方加一层 Building AI</h2>
+          <h2 className="bd-h2 on-dark">已建系统不动，<br />上方加一层智能体</h2>
           <p className="bd-sub on-dark">
             现场层是伙伴已经做好的工程。接入层只读，不改原系统配置。<br />
             <b>FMClaw™ 读懂楼里的人、空间、设备和规则，再由智能体把业务跑完。</b>

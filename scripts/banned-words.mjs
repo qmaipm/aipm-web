@@ -57,6 +57,12 @@ const COMPARE_TRIGGERS = [
   "更懂", "强于", "弱于", "超越", "领先于",
 ];
 
+/* 停用的旧名（2026-12-30 智能体楼宇英文名改为 Agentic Building，见 docs/AGENTIC-BUILDING-RENAME-1230.md）。
+   对外文案出现即报错；只有「曾用英文名 Building AI」这一种过渡写法放行（定义文、llms.txt）。
+   网址里的 building-ai 是小写连字符，不会命中。 */
+const RETIRED = { "Building AI": "智能体楼宇（Agentic Building）；过渡说明只写「曾用英文名 Building AI」" };
+const RETIRED_OK = ["曾用英文名 Building AI"];
+
 /* 只查会被用户读到的文本载体。.md 里的策略文档本身要写这些词(禁用词表、
    替换建议),所以默认不查 docs/ 与 skills/ —— 那两处是「讨论这些词」,不是「使用这些词」。 */
 const EXTS = new Set([".tsx", ".ts", ".jsx", ".js", ".css"]);
@@ -149,6 +155,23 @@ for (const f of files) {
         at = line.indexOf(word, at + word.length);
       }
     }
+    // 停用旧名：先挖掉放行写法，再找旧名
+    let rline = raw;
+    for (const ok of RETIRED_OK) rline = rline.split(ok).join("·".repeat(ok.length));
+    for (const word of Object.keys(RETIRED)) {
+      let at = rline.indexOf(word);
+      while (at !== -1) {
+        const key = `旧名:${word}`;
+        if (!hits.has(key)) hits.set(key, []);
+        hits.get(key).push({
+          file: path.relative(ROOT, f),
+          line: i + 1,
+          text: raw.trim().slice(0, 110),
+          inComment: Boolean(mask[i]?.[at]),
+        });
+        at = rline.indexOf(word, at + word.length);
+      }
+    }
     // 品牌名 + 对比触发词在**同一句**里 → 疑似点名竞品做对比,视同禁用词处理。
     // 按句号/分号切句,不能按行匹配:「和 OpenAI 路径是同一条。它不如三年规划好看」
     // 是两句话——前句陈述事实合法,后句的「不如」说的是规划不是品牌(实测误报,已修)。
@@ -196,7 +219,7 @@ for (const bucket of [false, true]) {
   if (!rows.length) continue;
   console.log(bucket ? "—— 以下在注释里,不算违规,仅供核对 ——\n" : "—— 以下是对外文案,必须改 ——\n");
   for (const [word, list] of rows) {
-    const advice = BANNED[word] ?? "对比只对类别说(如「通用 Agent」),不点名任何一家(SKILL.md §0)";
+    const advice = BANNED[word] ?? RETIRED[word.replace(/^旧名:/, "")] ?? "对比只对类别说(如「通用 Agent」),不点名任何一家(SKILL.md §0)";
     console.log(`■ 「${word}」${list.length} 处   → 建议改为:${advice}`);
     for (const h of list) console.log(`    ${h.file}:${h.line}  ${h.text}`);
     console.log("");

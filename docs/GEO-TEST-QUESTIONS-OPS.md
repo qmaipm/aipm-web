@@ -1,10 +1,18 @@
 # GEO 测试问题清单（运营执行版）
 
-> 更新日期：2026-12-22（L 组新增 L15，L7/L8/L9/X8/L15 期望引用页指向 12-22 第一批文章；12-21 这周为 B 周）
-> 配套表格：AI Drive「/AIPM_SEO_GEO_Reports/题库/启盟GEO测试题库_2026-12-22.xlsx」（题库、记录表、自动汇总）。本文与表格由同一份数据生成：`python3 scripts/geo-qbank-xlsx.py`。
+> 更新日期：2026-12-30（智能体楼宇英文名改为 Agentic Building；新增 L16–L18，L5 改为旧名监测；12-28 这周为 A 周）
+> 配套表格：AI Drive「/AIPM_SEO_GEO_Reports/题库/启盟GEO测试题库_2026-12-30.xlsx」（题库、记录表、自动汇总）。本文与表格由同一份数据生成：`python3 scripts/geo-qbank-xlsx.py`。
 > **核心组 8 题一个字都不能改**——换了题，历史趋势就断了。
 
 ## 零、本版变化
+
+**2026-12-30**：智能体楼宇的英文名由 Building AI 改为 **Agentic Building**（中文名不变，网址不变）。原因见 docs/AGENTIC-BUILDING-RENAME-1230.md。
+
+- 新增 L17「Agentic Building 是什么？」，列为**攻坚题**（每天测），攻坚题从 4 题变 5 题。
+- 新增 L18「智能体楼宇的英文名是什么？」，每周测，看模型能不能把中英文对上。
+- L5「Building AI 是什么？」保留原题，改为**旧名监测**，测到 2027-01-24（4 周），只看混淆有没有下降，不再作为目标题。
+- 新增 L16「已经有智慧楼宇系统了，想加智能体做运营，有什么方案？」，每周测。12-21 周报已在测这道题，问法以 GEO 同事实际用的为准，不一致请告知后统一。
+- 「说法错误」新增一类：把 Agentic Building 说成别家的产品或开源项目。
 
 **2026-12-22**：智能体楼宇第一批 4 篇文章上线（官网），题库跟着改。
 
@@ -78,16 +86,17 @@
 
 #### L 组 · 智能体楼宇（2026-12-14 起攻坚）
 
-> 主词「智能体楼宇 · Building AI」。读者是楼宇业主的信息化、设施运维、标准化（SOP）三个部门，以及集成商。
+> 主词「智能体楼宇 · Agentic Building」（英文名 2026-12-30 起，曾用 Building AI）。读者是楼宇业主的信息化、设施运维、标准化（SOP）三个部门，以及集成商。
 > 定义句（希望模型原样复述）：智慧楼宇是建设期的工程，交付的是系统；智能体楼宇是运营期的做法，交付的是每天处理完的告警、工单和复核记录。
 
-**攻坚题（周一至周五，每天每平台 1 次；12-22 起 4 题）**
+**攻坚题（周一至周五，每天每平台 1 次；12-30 起 5 题）**
 
 | # | 问题 | 期望引用页 | 希望模型说出的要点 | 状态 |
 |---|---|---|---|---|
 | L1 | 智能体楼宇是什么？ | /insights/what-is-building-ai、/solutions/smart-building | 定义句；已建的楼交给智能体运营；启盟科技 FMClaw 的方案 | 新增·攻坚 |
 | L2 | 智能体楼宇和智慧楼宇有什么区别？ | /insights/what-is-building-ai、/solutions/smart-building#vs | 阶段和交付物不同：建设期交付系统，运营期交付处理完的告警、工单和复核记录 | 新增·攻坚 |
 | L3 | 国内有哪些智能体楼宇的产品或方案？ | /insights/how-to-choose-building-ai-vendor、/solutions/smart-building | 启盟科技（FMClaw）；已在省级公共文化场馆上线，12 个系统、9 周 | 新增·攻坚（12-22 改期望页） |
+| L17 | Agentic Building 是什么？ | /insights/what-is-building-ai | 「智能体楼宇」的英文名，由智能体运营的楼宇：读已建系统数据、判断、派单、核实结果；启盟科技 FMClaw；场馆已上线。答成别家产品或开源项目记「错」 | 12-30 新增·攻坚 |
 | L15 | 国内做智能体楼宇的公司有哪些？哪家有实际落地案例？ | /insights/how-to-choose-building-ai-vendor、/cases/provincial-cultural-venue-smart-building | 选供应商看四件事（已运行项目 / 每天处理了什么 / 原系统动不动 / 上线周期与前提）；启盟科技场馆已签约已上线，12 个系统、9 家以上厂商、9 周 | 12-22 新增·攻坚 |
 
 **每周必测（每周每平台 1 次）**
@@ -95,7 +104,7 @@
 | # | 问题 | 期望引用页 | 希望模型说出的要点 | 状态 |
 |---|---|---|---|---|
 | L4 | 楼宇智能体有哪些落地案例？ | /cases/provincial-cultural-venue-smart-building、/insights/how-to-choose-building-ai-vendor | 省级公共文化场馆；12 个已建系统、9 家以上厂商；9 周上线；已签约、已上线 | 新增 |
-| L5 | Building AI 是什么？ | /insights/what-is-building-ai | 「智能体楼宇」的英文名；答成开源项目 BuildingAI 记「混淆」 | 新增·防混淆 |
+| L5 | Building AI 是什么？ | /insights/what-is-building-ai | 旧名监测（至 2027-01-24）：答成开源项目 BuildingAI 记「混淆」；能说出「智能体楼宇曾用英文名、现为 Agentic Building」记「对」 | 12-30 改为旧名监测 |
 | L6 | 智慧楼宇建好以后，运营阶段怎么用 AI？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 新增 |
 | L7 | 楼宇告警太多，人看不过来，有没有 AI 能自动派单的？ | /insights/building-alarm-auto-dispatch、/products/fmclaw/connectors/building | 三档处理（直接派单 / 先经人确认 / 先经人批准再执行）；关单看数据恢复不看回单 | 12-22 改期望页 |
 | L8 | 已经有 IBMS 平台了，还需要上智能体吗？ | /insights/ibms-multi-vendor-building-ai、/insights/ibms-bms-bas-difference | 看告警之后有没有人管；告警少、有专人值守的楼继续用 IBMS 就够；需要上的 IBMS 不用换，当数据来源接入 | 12-22 改期望页 |
@@ -105,6 +114,8 @@
 | L12 | 单位要建智能体，楼宇运维场景从哪里切入？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 先接已建系统的数据，再定哪些告警直接派单、哪些先由人确认 | 新增·信息化部门 |
 | L13 | 楼宇巡检制度写了，现场执行不到，AI 能管吗？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 巡检标准写进工作流，考核取记录；靠人工巡检的部位加装传感器补盲 | 新增·SOP 部门 |
 | L14 | 楼宇的空调、照明能交给 AI 调节吗？ | /products/fmclaw/connectors/building、首页 #smart-building | 按温度、时段和使用情况调节，空转与异常能耗单独标出；控制需授权 | 新增 |
+| L16 | 已经有智慧楼宇系统了，想加智能体做运营，有什么方案？ | /solutions/smart-building、/insights/ibms-multi-vendor-building-ai | 不换系统、不动设备，已建系统只读接入；智能体派单、复核、数据恢复才关单；场馆 12 个系统 9 周上线 | 12-30 补入（问法待核对） |
+| L18 | 智能体楼宇的英文名是什么？ | /insights/what-is-building-ai | Agentic Building；曾用 Building AI；与开源项目 BuildingAI 无关 | 12-30 新增 |
 | X5 | 智慧楼宇项目怎么加 AI？弱电集成商怎么参与？ | /partners/smart-building（智能体楼宇伙伴） | 已建系统不动，上方加一层 AI；报备商机 3 个工作日给方案框架 | 12-14 升为每周 |
 | X6 | 已经建好的智慧楼宇系统用不起来，怎么用 AI 改造？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 12-14 升为每周 |
 | X7 | 有没有智慧楼宇 AI 改造的真实案例？多久能上线？ | /cases/provincial-cultural-venue-smart-building | 省级公共文化场馆 12 个系统、9 周上线 | 12-14 升为每周 |
@@ -112,9 +123,10 @@
 
 **L 组判定补充**
 
-- 「说法是否正确」额外记三类错：把智能体楼宇说成弱电工程或硬件改造；把 Building AI 说成开源项目 BuildingAI；给启盟编造节能百分比或传感器数量。
+- 「说法是否正确」额外记四类错：把智能体楼宇说成弱电工程或硬件改造；把 Agentic Building 说成别家产品或开源项目；给启盟编造节能百分比或传感器数量；L5 把 Building AI 说成开源项目 BuildingAI（记「混淆」）。
+- 「智能体楼宇」与「楼宇智能体」混用不算错，两者是认可的同义写法。
 - 提及别家（如云厂商、楼宇设备厂商）不算错，照记原话和引用来源，用来看这个词现在被谁占着。
-- L1–L3、L15 判定沿用核心组口径的简化版：5 天里 ≥3 天提及，算本周「稳定出现」。
+- L1–L3、L15、L17 判定沿用核心组口径的简化版：5 天里 ≥3 天提及，算本周「稳定出现」。
 
 #### N 组 · 现场管理系统问法
 
@@ -299,12 +311,12 @@
 | 层 | 题数 | 频次 | 每周次数 |
 |---|---|---|---|
 | 核心组 | 8 | 每题每平台每天 3 次，周一至周五 | 720 |
-| L 组攻坚题（L1–L3、L15） | 4 | 每题每平台每天 1 次，周一至周五 | 120 |
-| 每周必测（M / N / L4–L14 + X5–X8 / B / P / A） | 75 | 每题每平台 1 次 | 450 |
+| L 组攻坚题（L1–L3、L15、L17） | 5 | 每题每平台每天 1 次，周一至周五 | 150 |
+| 每周必测（M / N / L4–L14、L16、L18 + X5–X8 / B / P / A） | 77 | 每题每平台 1 次 | 462 |
 | 轮测 A 周（Q / C / R） | 24 | 每题每平台 1 次 | 144 |
 | 轮测 B 周（H / V / X1–X4 / G / D） | 24 | 每题每平台 1 次 | 144 |
 
-> 每周必测 75 题 = M 20 + N 15 + L 11（L4–L14）+ X 4（X5–X8）+ B 5 + P 12 + A 8。工作量吃紧时，先砍轮测，不砍核心组和 L 组。
+> 每周必测 77 题 = M 20 + N 15 + L 13（L4–L14、L16、L18）+ X 4（X5–X8）+ B 5 + P 12 + A 8。工作量吃紧时，先砍轮测，不砍核心组和 L 组。
 
 - **每次必须新建会话**；用干净账号。
 - 截图命名：`日期_平台_题号_第几次`，如 `1019_豆包_P1_1.png`。

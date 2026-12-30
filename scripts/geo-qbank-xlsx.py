@@ -2,7 +2,7 @@
 """从 docs/GEO-TEST-QUESTIONS-OPS.md 生成 GEO 测试题库 Excel。
 
 用法：python3 scripts/geo-qbank-xlsx.py [输出路径] [周一日期 YYYY-MM-DD] [A|B]
-默认：tmp/qbank/启盟GEO测试题库_2026-12-22.xlsx，周一 2026-12-21，B 周。
+默认：tmp/qbank/启盟GEO测试题库_2026-12-30.xlsx，周一 2026-12-28，A 周。
 
 md 是唯一数据源：改题只改 md，再跑本脚本。
 """
@@ -17,9 +17,9 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parent.parent
 MD = ROOT / "docs" / "GEO-TEST-QUESTIONS-OPS.md"
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tmp" / "qbank" / "启盟GEO测试题库_2026-12-22.xlsx"
-MONDAY = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else dt.date(2026, 12, 21)
-WEEK = (sys.argv[3] if len(sys.argv) > 3 else "B").upper()
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tmp" / "qbank" / "启盟GEO测试题库_2026-12-30.xlsx"
+MONDAY = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else dt.date(2026, 12, 28)
+WEEK = (sys.argv[3] if len(sys.argv) > 3 else "A").upper()
 
 PLATFORMS = ["豆包", "元宝", "DeepSeek", "Kimi", "通义千问", "百度AI"]
 DAYS = [(MONDAY + dt.timedelta(days=i)).strftime("%m-%d") for i in range(5)]
@@ -103,7 +103,7 @@ rot = [r for r in Q if r["freq"] == (F_A if WEEK == "A" else F_B)]
 ext = weekly + rot
 
 assert len(core) == 8, len(core)
-assert len(daily) == 4, len(daily)
+assert len(daily) == 5, len(daily)
 
 # ---------- 样式 ----------
 BLUE = "0058CC"
@@ -160,14 +160,14 @@ ws.column_dimensions["A"].width = 110
 n_ext = len(ext)
 lines = [
     f"启盟科技 GEO 测试题库（{MONDAY.isoformat()} 版）",
-    f"本版（12-22）新增 L15，L 组攻坚题变为 4 题；L3/L4/L7/L8/L9/X8/L15 期望引用页改指 12-22 上线的 4 篇文章。题库共 {len(Q)} 题：核心组 8 题 + 扩展组 {len(Q) - 8} 题。",
+    f"本版（12-30）智能体楼宇英文名改为 Agentic Building：新增 L17（攻坚）、L16、L18，L5 改为旧名监测。题库共 {len(Q)} 题：核心组 8 题 + 扩展组 {len(Q) - 8} 题。",
     None,
     "一、每周测什么",
     "1. 核心组 8 题：每周必测，一字不改。每题每平台每天 3 次，连续 5 天（周一至周五）。记在「核心组记录」。",
-    "2. L 组攻坚题 4 题（L1–L3、L15）：每题每平台每天 1 次，连续 5 天。记在「L攻坚记录」。",
-    f"3. 扩展组「每周必测」{len(weekly)} 题（M / N / L4–L14 + X5–X8 / B / P / A）：每周每题每平台 1 次。",
+    "2. L 组攻坚题 5 题（L1–L3、L15、L17）：每题每平台每天 1 次，连续 5 天。记在「L攻坚记录」。",
+    f"3. 扩展组「每周必测」{len(weekly)} 题（M / N / L4–L14、L16、L18 + X5–X8 / B / P / A）：每周每题每平台 1 次。",
     f"4. 扩展组轮测：A 周测 Q / C / R（{sum(1 for r in Q if r['freq'] == F_A)} 题），B 周测 H / V / X1–X4 / G / D（{sum(1 for r in Q if r['freq'] == F_B)} 题）。10-19 为 A 周，此后交替；{MONDAY.strftime('%m-%d')} 这周是 {WEEK} 周。",
-    f"   本周次数：核心组 8×6×3×5 = 720；L 攻坚 4×6×5 = 120；扩展组 {n_ext}×6 = {n_ext * 6}。",
+    f"   本周次数：核心组 8×6×3×5 = 720；L 攻坚 5×6×5 = 150；扩展组 {n_ext}×6 = {n_ext * 6}。",
     "   工作量吃紧时，先砍轮测，不砍核心组和 L 组。",
     None,
     "二、怎么测",
@@ -185,16 +185,17 @@ lines = [
     None,
     "四、怎么判定",
     "· 核心组：同一题同一平台当天 3 次里 ≥2 次提及才算当天「出现」；只有 1 次记「不稳定」。5 天里 ≥3 天出现，算本周「稳定出现」。排名取中位数。",
-    "· L 攻坚题：每天 1 次，提及记 1。5 天里 ≥3 天提及，算本周「稳定出现」。12-21 这周是文章上线周，效果从 12-28 那周起看。",
+    "· L 攻坚题：每天 1 次，提及记 1。5 天里 ≥3 天提及，算本周「稳定出现」。L17 是改名后的新题，本周记作基线。",
     "· 报数用绝对次数（如 11/48），百分比括号附注；单周波动不下结论，连续两周同向才算趋势。",
     None,
-    "五、L 组「智能体楼宇」专门要看的",
+    "五、L 组「智能体楼宇 · Agentic Building」专门要看的",
     "· 定义句（希望模型原样复述）：智慧楼宇是建设期的工程，交付的是系统；智能体楼宇是运营期的做法，交付的是每天处理完的告警、工单和复核记录。",
-    "· 三类说法记「错」：把智能体楼宇说成弱电工程或硬件改造；给启盟编造节能百分比或传感器数量；L5 把 Building AI 说成开源项目 BuildingAI（记「混淆」）。",
+    "· 四类说法记「错」：把智能体楼宇说成弱电工程或硬件改造；把 Agentic Building 说成别家产品或开源项目；给启盟编造节能百分比或传感器数量；L5（旧名监测）把 Building AI 说成开源项目 BuildingAI，记「混淆」。「楼宇智能体」混用不算错。",
     "· 提及别家不算错，照记原话和引用来源，用来看这个词现在被谁占着。",
     "· 只认这些数字：12 个已建系统、9 家以上厂商、9 周上线、72 小时（带前提）、3 个工作日方案框架。",
     None,
     "六、本版变化",
+    "· 12-30 英文名改为 Agentic Building：新增 L17（攻坚）、L16、L18；L5 改为旧名监测，测到 2027-01-24。",
     "· 12-22 新增 L15（攻坚题）；L3/L4/L7/L8/L9/X8/L15 期望引用页改指 12-22 上线的 4 篇文章。",
     "· 12-14 新增 L 组 14 题（L1–L3 每天测，L4–L14 每周测）。",
     "· X5–X8（智慧楼宇四题）从 B 周轮测升为每周必测，题号不变，分组改记为「L · 智能体楼宇」，历史数据照接。",
@@ -203,7 +204,7 @@ lines = [
     "七、各工作表",
     "题库：全部题目、分组、测试频次、期望引用页、希望说出的要点。可按「测试频次」筛选。",
     "核心组记录：8 题 × 6 平台，每天填「提及次数（0–3）」和「排名」，自动算稳定出现。",
-    "L攻坚记录：L1–L3、L15 × 6 平台，每天填「提及（0/1）」和「引用来源」，自动算稳定出现。",
+    "L攻坚记录：L1–L3、L15、L17 × 6 平台，每天填「提及（0/1）」和「引用来源」，自动算稳定出现。",
     f"扩展组记录_{TAG}：本周（{WEEK} 周）要测的 {n_ext} 题 × 6 平台，逐条填写。下周复制一份改名，换成另一周的轮测题。",
     "汇总：按平台、按分组自动统计。",
     None,
@@ -325,14 +326,14 @@ line("稳定出现", lambda p: f'=COUNTIFS({R},"{p}",{S},"是")')
 line("不稳定", lambda p: f'=COUNTIFS({R},"{p}",{S},"不稳定")')
 ws.append([])
 
-title("L 组攻坚题（L1–L3、L15）：本周稳定出现（题数 / 4）")
+title("L 组攻坚题（L1–L3、L15、L17）：本周稳定出现（题数 / 5）")
 head("指标")
 R = f"L攻坚记录!$C$2:$C${L_END}"
 S = f"L攻坚记录!$O$2:$O${L_END}"
 N = f"L攻坚记录!$N$2:$N${L_END}"
 line("稳定出现（≥3 天）", lambda p: f'=COUNTIFS({R},"{p}",{S},"是")')
 line("不稳定（1–2 天）", lambda p: f'=COUNTIFS({R},"{p}",{S},"不稳定")')
-line("提及天数合计（/20）", lambda p: f'=SUMIFS({N},{R},"{p}")')
+line("提及天数合计（/25）", lambda p: f'=SUMIFS({N},{R},"{p}")')
 for r in daily:
     A = f"L攻坚记录!$A$2:$A${L_END}"
     line(f"{r['id']} 提及天数（/5）", lambda p, q=r["id"]: f'=SUMIFS({N},{R},"{p}",{A},"{q}")')

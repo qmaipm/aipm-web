@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { SolPage, SolHero, SolDefine, SolSection, SolCompare, SolSteps, SolCols, SolNums, SolCases, SolAside, SolMore, SolEnd } from "../_tpl/Sol";
 import "./smart-building.css";
 
-// 智能体楼宇 · Building AI（2026-12-07 上线，2026-12-08 改名：「智慧楼宇 AI 改造」让决策者先想到弱电工程）。
+// 智能体楼宇 · Agentic Building（2026-12-07 上线，2026-12-08 改名：「智慧楼宇 AI 改造」让决策者先想到弱电工程）。
 // 人看层用「智能体楼宇」；搜索层保留「智慧楼宇」（title 后半、FAQ、研究文章）。网址不变。
 // 原注：验收与读者定义见 docs/GEO-1207-SMART-BUILDING-ACCEPTANCE.md。
 // 主读者：楼宇业主 / 甲方的信息化部门、设施运维部门、标准化（SOP）部门。集成商请走 /partners/smart-building。
@@ -14,7 +14,7 @@ import "./smart-building.css";
 export const metadata: Metadata = pageMetadata("/solutions/smart-building", {
   title: "智能体楼宇 · 已建的智慧楼宇交给智能体运营 | 启盟科技",
   description:
-    "智能体楼宇（Building AI）：智慧楼宇建好的是系统，智能体楼宇管的是每天的运营。已建子系统只读接入，不换设备、不立新工程，智能体派单、复核、关单。省级公共文化场馆 12 个系统 9 周上线。",
+    "智能体楼宇（Agentic Building）：智慧楼宇建好的是系统，智能体楼宇管的是每天的运营。已建子系统只读接入，不换设备、不立新工程，智能体派单、复核、关单。省级公共文化场馆 12 个系统 9 周上线。",
 });
 
 const layers = [
@@ -73,7 +73,7 @@ export default function SmartBuildingPage() {
     <SolPage>
       <JsonLd data={LD} />
       <SolHero
-        crumb="智能体楼宇 · Building AI"
+        crumb="智能体楼宇 · Agentic Building"
         title={["已建的楼，", "交给智能体运营"]}
         lead={<>智慧楼宇建好的是系统，每天的告警、派单、复核还靠人盯。智能体楼宇接手这部分运营：不换系统、不动设备，也不用再立一个工程项目。<b>已在客户项目运行，马上可交付。</b></>}
         cta={{ href: "/contact?intent=demo&from=smart-building", label: "预约智能体楼宇沟通" }}
@@ -83,7 +83,7 @@ export default function SmartBuildingPage() {
       />
 
       <SolDefine term="智能体楼宇是什么">
-        智能体楼宇（Building AI），是把已建的楼交给智能体运营。楼宇自控、消防、安防、门禁、停车、变配电等系统只读接入，<b>数据本体和项目大脑统一理解全楼，智能体把告警、派单、复核、考核每天跑完</b>，关键操作由人确认。原系统不替换，也不新立弱电工程。
+        智能体楼宇（Agentic Building），是把已建的楼交给智能体运营。楼宇自控、消防、安防、门禁、停车、变配电等系统只读接入，<b>数据本体和项目大脑统一理解全楼，智能体把告警、派单、复核、考核每天跑完</b>，关键操作由人确认。原系统不替换，也不新立弱电工程。
       </SolDefine>
 
       <SolSection id="vs" title="智慧楼宇和智能体楼宇，差在哪"
@@ -151,10 +151,10 @@ export default function SmartBuildingPage() {
 
       <SeoFaq
         heading="关于智能体楼宇，你可能想问"
-        serviceName="智能体楼宇（Building AI）"
+        serviceName="智能体楼宇（Agentic Building）"
         serviceDesc="把已建的智慧楼宇交给智能体运营：只读接入已建系统、加装传感器补盲，由行业数据本体与项目大脑统一治理数据，智能体自动派单、复核、关单与考核。"
         items={[
-          { q: "智能体楼宇和智慧楼宇有什么区别？", a: "阶段和交付物不同。智慧楼宇是建设期的工程，交付的是楼宇自控、消防、安防、门禁、停车等系统。智能体楼宇（Building AI）是运营期的做法，交付的是每天处理完的告警、工单和复核记录。它建在已建系统之上，不换系统、不动设备，也不用再立一个弱电工程。" },
+          { q: "智能体楼宇和智慧楼宇有什么区别？", a: "阶段和交付物不同。智慧楼宇是建设期的工程，交付的是楼宇自控、消防、安防、门禁、停车等系统。智能体楼宇（Agentic Building）是运营期的做法，交付的是每天处理完的告警、工单和复核记录。它建在已建系统之上，不换系统、不动设备，也不用再立一个弱电工程。" },
           { q: "已建的智慧楼宇交给智能体运营，要换掉原来的系统吗？", a: "不用。楼宇自控、消防、安防、门禁、停车、变配电等已建子系统保持原样运行，FMClaw™ 通过边缘服务器上的连接器只读接入，不改原系统配置，原厂商和原维保关系不变。新增的是接入层、平台层和应用层。" },
           { q: "智慧楼宇系统包括哪些子系统，能接哪些？", a: "常见的有楼宇自控、变配电、给排水、空调与恒温恒湿、消防报警、视频监控、门禁一卡通、停车场、访客、电梯、机房动环等。省级公共文化场馆项目接入了 12 个已建系统，来自 9 家以上厂商。具体能接哪些，以现场接口和数据授权为准，评估时逐个确认。" },
           { q: "和 IBMS 集成管理平台有什么区别？", a: "IBMS 把各子系统的数据汇到一个界面，解决的是看得见；智能体楼宇接着解决看见之后的事：超标派给谁、处理完没有、数据恢复了没有、过程能不能考核。已有 IBMS 的楼，可以把它当作一个数据来源接进来，不必替换。" },

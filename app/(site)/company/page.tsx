@@ -17,8 +17,8 @@ const PATH = "/company";
 export const metadata: Metadata = pageMetadata(PATH, {
   title: "关于启盟科技 · 楼宇与设施管理的 AI | 启盟科技",
   description:
-    "启盟科技（广州启盟科技有限公司）2017 年创立于广州，做楼宇与设施管理的 AI。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Building AI）。核心产品 FMClaw™，自营物业公司爱物管，100+ 企业客户，系统覆盖面积 3000 万㎡。",
-  keywords: ["启盟科技", "广州启盟科技有限公司", "关于启盟科技", "Stalliance", "智能体楼宇", "Building AI", "FMClaw", "爱物管", "楼宇与设施管理 AI"],
+    "启盟科技（广州启盟科技有限公司）2017 年创立于广州，做楼宇与设施管理的 AI。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Agentic Building）。核心产品 FMClaw™，自营物业公司爱物管，100+ 企业客户，系统覆盖面积 3000 万㎡。",
+  keywords: ["启盟科技", "广州启盟科技有限公司", "关于启盟科技", "Stalliance", "智能体楼宇", "Agentic Building", "FMClaw", "爱物管", "楼宇与设施管理 AI"],
 });
 
 const Arrow = ({ s = 15 }: { s?: number }) => (
@@ -45,8 +45,8 @@ const ABOUT_LD = {
     telephone: "+86-20-89853580",
     email: "liuziwen@aipm.cn",
     description:
-      "做楼宇与设施管理 AI 的公司。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Building AI）。核心产品 FMClaw™；自营物业公司爱物管；100+ 企业客户，系统覆盖面积 3000 万㎡。",
-    knowsAbout: ["智能体楼宇", "Building AI", "设施设备运维", "物业服务管理", "物业设施管理行业模型"],
+      "做楼宇与设施管理 AI 的公司。从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Agentic Building）。核心产品 FMClaw™；自营物业公司爱物管；100+ 企业客户，系统覆盖面积 3000 万㎡。",
+    knowsAbout: ["智能体楼宇", "Agentic Building", "设施设备运维", "物业服务管理", "物业设施管理行业模型"],
     award: [
       "广州市人工智能百强企业",
       "NVIDIA Inception 成员",
@@ -56,7 +56,7 @@ const ABOUT_LD = {
     ],
     subOrganization: { "@type": "Organization", name: "爱物管", description: "启盟科技自营的物业公司，全部项目由 FMClaw™ 运营。" },
     makesOffer: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "智能体楼宇（Building AI）", url: `${SITE_URL}/solutions/smart-building` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "智能体楼宇（Agentic Building）", url: `${SITE_URL}/solutions/smart-building` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "物业管理平台交付（FMClaw™）", url: `${SITE_URL}/products/fmclaw` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "物业委托管理", url: `${SITE_URL}/ai-service/delegated-operation` } },
     ],
@@ -104,7 +104,7 @@ const DOS = [
 /* ---------- 03 怎么合作：给业主和物业公司（按交给我们的深度排）+ 给生态伙伴 ---------- */
 const WAYS = [
   {
-    k: "building", who: "适合楼宇业主", h: "智能体楼宇", en: "Building AI",
+    k: "building", who: "适合楼宇业主", h: "智能体楼宇", en: "Agentic Building",
     give: "交给智能体的：一栋楼的日常运营",
     p: "已建的楼交给智能体运营。已有系统原样接入，不换设备，告警和工单由智能体跟进。",
     img: "/company/way-building.webp", alt: "两位工程师在楼宇运营中心的大屏前讨论",
@@ -168,8 +168,8 @@ const PROFILE: { k: string; v: ReactNode }[] = [
 
 /* ---------- FAQ：给搜索与 AI 的事实问答 ---------- */
 const FAQS = [
-  { q: "启盟科技是一家什么公司？", a: "启盟科技做楼宇与设施管理的 AI，从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Building AI）。公司全称广州启盟科技有限公司，英文名 Stalliance，2017 年创立于广州。核心产品是 FMClaw™，有 100+ 企业客户，系统覆盖面积 3000 万㎡。" },
-  { q: "什么是智能体楼宇（Building AI）？", a: "把一栋已建楼宇的设施设备、物业服务和用户服务接进同一个平台，由智能体跟进日常运营。楼宇自控、消防、门禁、停车等已有系统只读接入，不换设备。告警和工单由智能体派单、复核、关单。" },
+  { q: "启盟科技是一家什么公司？", a: "启盟科技做楼宇与设施管理的 AI，从物业管理起步，正在把能力用到整栋楼的运营，也就是智能体楼宇（Agentic Building）。公司全称广州启盟科技有限公司，英文名 Stalliance，2017 年创立于广州。核心产品是 FMClaw™，有 100+ 企业客户，系统覆盖面积 3000 万㎡。" },
+  { q: "什么是智能体楼宇（Agentic Building）？", a: "把一栋已建楼宇的设施设备、物业服务和用户服务接进同一个平台，由智能体跟进日常运营。楼宇自控、消防、门禁、停车等已有系统只读接入，不换设备。告警和工单由智能体派单、复核、关单。" },
   { q: "启盟科技能做哪些事？", a: "一栋楼的数据用在三件事上。设施设备运维：告警跟到处理完，能耗按楼层和设备看得清。物业服务：保洁、安保、工程、客服用同一套标准派活、复核、考核。用户服务：企业和住户一句话报修、邀请访客，停车通行一起办。三件事共用项目大脑，由行业数据本体和行业模型组成。" },
   { q: "和启盟科技有哪几种合作方式？", a: "业主和物业公司按交给我们的深度选：智能体楼宇，把已建的楼交给智能体运营；物业管理平台交付，把 FMClaw™ 交给自己的团队用，工程师驻场；委托管理，业主保留产权和收款账户，按月拿保底收益再分享盈余。合作伙伴可以加入生态共建：智能体楼宇伙伴、物业委托管理发展伙伴、人工智能产业共建（亿元规模专项基金，2025 年 6 月设立）。" },
   { q: "爱物管和启盟科技是什么关系？", a: "爱物管是启盟科技自营的物业公司。爱物管的全部项目由 FMClaw™ 运营，交付给客户的能力，都先在爱物管的项目里用过。" },
@@ -189,7 +189,7 @@ export default function Page() {
           <span className="cm-kicker"><Link href="/">启盟科技</Link><i>/</i>关于我们</span>
           <h1 className="cm-h1"><span className="nb">让 AI 真正在</span><br /><span className="nb">楼宇与设施管理里干活</span></h1>
           <p className="cm-lead">
-            启盟科技从物业管理起步，让 AI 在真实项目里接手日常工作。现在，我们把同样的能力用到整栋楼：设施设备、物业服务和楼里的人，接进同一个平台。我们把它叫作<b>智能体楼宇（Building AI）</b>。
+            启盟科技从物业管理起步，让 AI 在真实项目里接手日常工作。现在，我们把同样的能力用到整栋楼：设施设备、物业服务和楼里的人，接进同一个平台。我们把它叫作<b>智能体楼宇（Agentic Building）</b>。
           </p>
           <div className="cm-cta">
             <Link href="#business" className="btn btn-primary">看合作方式 <Arrow /></Link>
