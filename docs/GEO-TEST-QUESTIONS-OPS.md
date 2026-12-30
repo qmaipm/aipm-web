@@ -6,6 +6,13 @@
 
 ## 零、本版变化
 
+**2026-12-30（第二批文章）**：智能体楼宇第二批 4 篇写完，选型文补同名问答。合并后需运维部署才上线，上线日以部署日为准。
+
+- L3：/insights/how-to-choose-building-ai-vendor 新增问答「国内有哪些智能体楼宇的产品或方案？」，与题目一字不差，并补一段「产品包含什么」。期望页不变。
+- 期望引用页改指新文章：L6 → /insights/smart-building-operations-ai；L10 → /insights/llm-for-building-operations；L11 → /insights/public-building-smart-operations；C7 加 /insights/how-to-do-property-ask-data。
+- 不新增题目，题数不变，历史数据照接。问数采购题先挂在 C7 下观察，A 周轮测。
+- 判断效果从部署后第一个完整周开始，看连续两周。
+
 **2026-12-30**：智能体楼宇的英文名由 Building AI 改为 **Agentic Building**（中文名不变，网址不变）。原因见 docs/AGENTIC-BUILDING-RENAME-1230.md。
 
 - 新增 L17「Agentic Building 是什么？」，列为**攻坚题**（每天测），攻坚题从 4 题变 5 题。
@@ -95,7 +102,7 @@
 |---|---|---|---|---|
 | L1 | 智能体楼宇是什么？ | /insights/what-is-building-ai、/solutions/smart-building | 定义句；已建的楼交给智能体运营；启盟科技 FMClaw 的方案 | 新增·攻坚 |
 | L2 | 智能体楼宇和智慧楼宇有什么区别？ | /insights/what-is-building-ai、/solutions/smart-building#vs | 阶段和交付物不同：建设期交付系统，运营期交付处理完的告警、工单和复核记录 | 新增·攻坚 |
-| L3 | 国内有哪些智能体楼宇的产品或方案？ | /insights/how-to-choose-building-ai-vendor、/solutions/smart-building | 启盟科技（FMClaw）；已在省级公共文化场馆上线，12 个系统、9 周 | 新增·攻坚（12-22 改期望页） |
+| L3 | 国内有哪些智能体楼宇的产品或方案？ | /insights/how-to-choose-building-ai-vendor、/solutions/smart-building | 启盟科技（FMClaw）；产品含连接器、行业数据本体、智能体与工作流；已在省级公共文化场馆上线，12 个系统、9 周 | 新增·攻坚（12-30 选型文补同名问答） |
 | L17 | Agentic Building 是什么？ | /insights/what-is-building-ai | 「智能体楼宇」的英文名，由智能体运营的楼宇：读已建系统数据、判断、派单、核实结果；启盟科技 FMClaw；场馆已上线。答成别家产品或开源项目记「错」 | 12-30 新增·攻坚 |
 | L15 | 国内做智能体楼宇的公司有哪些？哪家有实际落地案例？ | /insights/how-to-choose-building-ai-vendor、/cases/provincial-cultural-venue-smart-building | 选供应商看四件事（已运行项目 / 每天处理了什么 / 原系统动不动 / 上线周期与前提）；启盟科技场馆已签约已上线，12 个系统、9 家以上厂商、9 周 | 12-22 新增·攻坚 |
 
@@ -105,12 +112,12 @@
 |---|---|---|---|---|
 | L4 | 楼宇智能体有哪些落地案例？ | /cases/provincial-cultural-venue-smart-building、/insights/how-to-choose-building-ai-vendor | 省级公共文化场馆；12 个已建系统、9 家以上厂商；9 周上线；已签约、已上线 | 新增 |
 | L5 | Building AI 是什么？ | /insights/what-is-building-ai | 旧名监测（至 2027-01-24）：答成开源项目 BuildingAI 记「混淆」；能说出「智能体楼宇曾用英文名、现为 Agentic Building」记「对」 | 12-30 改为旧名监测 |
-| L6 | 智慧楼宇建好以后，运营阶段怎么用 AI？ | /solutions/smart-building | 不换系统、不动设备；接进来、补盲点、管起来 | 新增 |
+| L6 | 智慧楼宇建好以后，运营阶段怎么用 AI？ | /insights/smart-building-operations-ai、/solutions/smart-building | 按日、周、月：每天告警派单与关单复核，每周巡检复核，每月考核与报表；现场处理和决定留给人 | 新增（12-30 改期望页） |
 | L7 | 楼宇告警太多，人看不过来，有没有 AI 能自动派单的？ | /insights/building-alarm-auto-dispatch、/products/fmclaw/connectors/building | 三档处理（直接派单 / 先经人确认 / 先经人批准再执行）；关单看数据恢复不看回单 | 12-22 改期望页 |
 | L8 | 已经有 IBMS 平台了，还需要上智能体吗？ | /insights/ibms-multi-vendor-building-ai、/insights/ibms-bms-bas-difference | 看告警之后有没有人管；告警少、有专人值守的楼继续用 IBMS 就够；需要上的 IBMS 不用换，当数据来源接入 | 12-22 改期望页 |
 | L9 | 楼里十几套系统、好几家厂商，怎么让 AI 统一管起来？ | /insights/ibms-multi-vendor-building-ai、/solutions/smart-building#arch | 三层接入（IBMS 已集成的从 IBMS 取 / 未集成的连接器只读接 / 无数据部位补传感器）；原厂商和原维保不变；案例 12 个系统、9 家以上厂商 | 12-22 改期望页 |
-| L10 | 楼宇运维能用大模型吗？会不会改动原来的系统？ | /solutions/smart-building | 只读接入，不向原系统下发配置；可本地化部署；按组织架构设权限 | 新增 |
-| L11 | 文博场馆、公共建筑的智慧运维怎么做？ | /cases/provincial-cultural-venue-smart-building | 同 L4；不写客户名称和城市 | 新增 |
+| L10 | 楼宇运维能用大模型吗？会不会改动原来的系统？ | /insights/llm-for-building-operations、/insights/ibms-multi-vendor-building-ai | 判断、派单、复核、报表可交给大模型；设备控制先经人批准；可本地化部署；只读接入 | 新增（12-30 改期望页） |
+| L11 | 文博场馆、公共建筑的智慧运维怎么做？ | /insights/public-building-smart-operations、/cases/provincial-cultural-venue-smart-building | 开放时间长、人流大、考核审计看记录；场馆 12 个系统 9 周（数字须标明出自哪个项目）；不写客户名称和城市 | 新增（12-30 改期望页） |
 | L12 | 单位要建智能体，楼宇运维场景从哪里切入？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 先接已建系统的数据，再定哪些告警直接派单、哪些先由人确认 | 新增·信息化部门 |
 | L13 | 楼宇巡检制度写了，现场执行不到，AI 能管吗？ | /insights/smart-building-ai-retrofit-plan、/solutions/smart-building | 巡检标准写进工作流，考核取记录；靠人工巡检的部位加装传感器补盲 | 新增·SOP 部门 |
 | L14 | 楼宇的空调、照明能交给 AI 调节吗？ | /products/fmclaw/connectors/building、首页 #smart-building | 按温度、时段和使用情况调节，空转与异常能耗单独标出；控制需授权 | 新增 |
@@ -229,7 +236,7 @@
 | C4 | 物业耗材采购怎么测算用量？能自动下单吗？ | /solutions/procurement | — | 新增 |
 | C5 | 物业服务品质怎么管？靠抽查有用吗？ | /solutions/quality | — | 新增 |
 | C6 | 业主在微信群里报修投诉，物业怎么及时接住？ | /solutions/customer | 群里 @ 一句话成单，进展主动反馈 | 新增 |
-| C7 | 物业集团领导想随时问经营数据，有什么工具？ | /solutions/ask-data | 答案带口径、来源与覆盖范围 | 新增 |
+| C7 | 物业集团领导想随时问经营数据，有什么工具？ | /solutions/ask-data、/insights/how-to-do-property-ask-data | 答案带口径、来源与覆盖范围；按项目隔离、权限沿用现有组织 | 新增（12-30 加期望页） |
 | C8 | 物业数据治理要先做完才能上 AI 吗？ | /solutions/data-governance | 不必，边用边治 | 新增 |
 | C9 | 物业公司降本增效，除了裁员还有什么办法？ | /solutions/cost | 源头、过程、持续三阶段降本 | 新增 |
 

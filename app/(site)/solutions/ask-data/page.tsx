@@ -151,7 +151,7 @@ export default function AskDataPage() {
         <SolFigure ui src="/solutions/ask-data-report.webp" w={868} h={356}
           alt="FMClaw™ 自动生成的运营月会报告：服务计划签到率、保洁达标率、工单数、设备疑点及三条疑点说明（演示项目）"
           caption="自动生成的月会报告（演示项目）。报告里的数和问出来的数永远一致，因为二者来自同一套口径、同一个底座。" />
-        <SolMore>完整过程见 <Link href="/cases/property-group-auto-operation-report">百强物业集团：500 多个项目的运营报告每天自动送达</Link>。</SolMore>
+        <SolMore>完整过程见 <Link href="/cases/property-group-auto-operation-report">百强物业集团：500 多个项目的运营报告每天自动送达</Link>。采购前要问清哪些事，见 <Link href="/insights/how-to-do-property-ask-data">物业智能问数怎么做</Link>。</SolMore>
       </SolSection>
 
       <SolSection id="owner-report" title="业主方也在用：给上级汇报楼里的情况"

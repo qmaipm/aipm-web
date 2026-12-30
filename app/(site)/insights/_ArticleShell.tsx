@@ -91,6 +91,23 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/solutions/smart-building", label: "智能体楼宇" },
     { href: "/products/fmclaw/ontology", label: "行业数据本体" },
   ],
+  // 2026-12-30 智能体楼宇第二批
+  "smart-building-operations-ai": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/cases/provincial-cultural-venue-smart-building", label: "省级公共文化场馆案例" },
+  ],
+  "public-building-smart-operations": [
+    { href: "/cases/intl-hospital-medical-grade-fm", label: "三级综合国际医院案例" },
+    { href: "/cases/metro-3400-rooms-daily-inspection", label: "地铁巡检案例" },
+  ],
+  "how-to-do-property-ask-data": [
+    { href: "/solutions/ask-data", label: "物业智能问数" },
+    { href: "/solutions/data-governance", label: "数据治理" },
+  ],
+  "llm-for-building-operations": [
+    { href: "/solutions/smart-building", label: "智能体楼宇" },
+    { href: "/products/fmclaw/ontology", label: "行业数据本体" },
+  ],
   "ai-applications-and-solutions-in-property-management": [
     { href: "/products/fmclaw", label: "FMClaw™ 平台" },
     { href: "/agents", label: "物业管理智能体矩阵" },
@@ -268,6 +285,31 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     description: "演示环境、处理记录样例、接入前提，三样都可以当面看。",
     href: "/contact?intent=demo&from=insights/how-to-choose-building-ai-vendor",
     label: "预约演示",
+  },
+  // 2026-12-30 智能体楼宇第二批
+  "smart-building-operations-ai": {
+    title: "带三份清单来，看日、周、月哪些事先交给智能体",
+    description: "系统清单、岗位清单、考核清单，列出来就够。",
+    href: "/solutions/smart-building",
+    label: "看智能体楼宇",
+  },
+  "public-building-smart-operations": {
+    title: "公共建筑的运维记录，可以先发一份样表来对照",
+    description: "现在每月报给上级的考核表即可，看哪些记录能自动生成。",
+    href: "/contact?intent=ask&from=insights/public-building-smart-operations",
+    label: "发来样表",
+  },
+  "how-to-do-property-ask-data": {
+    title: "带一个口径打架的指标来，当场问一次",
+    description: "收缴率、漏收费、能耗都可以。看它按哪个口径答、缺了什么、下一步怎么办。",
+    href: "/solutions/ask-data",
+    label: "看物业智能问数",
+  },
+  "llm-for-building-operations": {
+    title: "部署方式和权限，可以和信息化部门一起先过一遍",
+    description: "楼里有哪些系统、数据能不能出楼，列出来就够。",
+    href: "/contact?intent=ask&from=insights/llm-for-building-operations",
+    label: "预约沟通",
   },
   "building-alarm-auto-dispatch": {
     title: "带一份告警清单来，看哪些能先交给智能体派单",
