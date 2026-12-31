@@ -137,14 +137,19 @@ export default function Page() {
       })}
 
       {/* CTA */}
-      <section className={`kc-cta${THEMES.length % 2 ? " kc-mist" : ""}`}>
+      <section className={`endcta kc-end${THEMES.length % 2 ? " kc-mist" : ""}`}>
         <div className="wrap">
-          <div className="kc-cta-in">
-            <div>
-              <h2>没找到你的问题，可以直接来问</h2>
-              <p>带一个正在处理的具体问题来，我们按真实项目的做法回答。</p>
+          <p className="kc-end-k">没找到答案</p>
+          <h2>带一个具体问题来，<br />我们按真实项目回答</h2>
+          <p>正在处理的事，写清场景和卡在哪一步就行。</p>
+          <div className="cta-row">
+            <div className="cta-btns">
+              <Link href="/contact?intent=ask&from=insights" className="btn btn-primary">提一个问题 <Arrow s={16} /></Link>
+              <Link href="/cases" className="btn btn-ghost">先看客户案例</Link>
             </div>
-            <Link href="/contact?intent=ask&from=insights" className="btn btn-primary">提一个问题 <Arrow s={15} /></Link>
+            <span className="alt">
+              也可以直接打 <a href="tel:02089853580">020-89853580</a>，我们会认真读、尽快回。
+            </span>
           </div>
         </div>
       </section>
