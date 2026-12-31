@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "guard-patrol-missed-checkpoints";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "保安巡更漏巡怎么办？漏巡怎么发现、怎么查、怎么避免 · 行业研究 | 启盟科技",
+  title: "保安巡更漏巡怎么办？漏巡怎么发现、怎么查、怎么避免 | 启盟科技",
   description:
     "保安漏巡常见四种原因：路线和点位设计不合理、人手不够、夜班松懈、记录能补。发现漏巡不能靠月底导数据，要每班把计划和实际逐点比对，把漏巡和停留过短的点列出来，由主管当班核实原因。本文给出漏巡的四类原因、每班要看的清单、核查步骤和避免办法。",
 });

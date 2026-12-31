@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "llm-for-building-operations";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "楼宇运维能用大模型吗？能做什么、不能做什么，设备控制和本地化部署怎么定 · 行业研究 | 启盟科技",
+  title: "楼宇运维能用大模型吗？能做什么、不能做什么，设备控制和本地化部署怎么定 | 启盟科技",
   description:
     "楼宇运维能用大模型，但要分清用在哪。判断告警、派单、写报表可以交给它；设备控制要先经人批准；数据敏感的楼可以本地化部署。本文列出三档分工、四件不该交给大模型的事，以及信息化部门要定的部署与权限问题。",
 });

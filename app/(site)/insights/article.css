@@ -1,5 +1,5 @@
 /* ============================================================
-   行业研究 · 文章详情页
+   知识中心 · 文章详情页（栏目原名行业研究）
    冷调平台风格,与 /products/fmclaw 和 /insights 列表页保持一致:
    纯白纸面 + 蓝图网格 hero + 蓝绿 VI 渐变 + 单一字族靠尺度出性格。
    配图(底图)用真实转载图,统一放进白色描边卡里。
@@ -207,3 +207,15 @@
 .isd .isd-matrix--cmp td:nth-child(2){color:var(--d-ink);font-weight:600}
 .isd .prose .isd-cmp-src li{font-size:14px}
 @media(max-width:700px){.isd .isd-matrix--cmp td{grid-template-columns:96px minmax(0,1fr)}}
+
+/* 2026-12-31 知识中心：总纲回链与总纲页主题清单 */
+.isd .isd-pillar{margin:0 0 28px;padding:14px 18px;border:1px solid var(--d-line);border-radius:12px;background:var(--d-mist);
+  font-size:15px;line-height:1.65;color:var(--d-ink-2,#46524D)}
+.isd .isd-pillar .k{display:inline-block;margin-right:10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent-ink)}
+.isd .isd-pillar a{font-weight:600}
+.isd-topic{padding:72px 0;background:var(--d-paper)}
+.isd-topic-list{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.isd-topic-list li{border-bottom:1px solid var(--d-line);padding:10px 0;font-size:15.5px;line-height:1.5}
+.isd-topic-list a{color:var(--d-ink,#14201C);text-decoration:none}
+.isd-topic-list a:hover{color:var(--accent-ink)}
+@media(max-width:760px){.isd-topic-list{grid-template-columns:1fr}}

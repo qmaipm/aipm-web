@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "smart-building-tender-ai-clauses";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智慧楼宇招标要求智能体和大模型，条款怎么写、交付怎么验收 · 行业研究 | 启盟科技",
+  title: "智慧楼宇招标要求智能体和大模型，条款怎么写、交付怎么验收 | 启盟科技",
   description:
     "新建楼宇的智慧楼宇招标文件开始写明智能体、大模型要求。本文给出六项条款的写法：接入范围、告警处置、人工确认、数据与安全、已运行案例、上线周期；以及分两次验收的做法：上线验收看能跑，运行验收看告警是否都有下文。",
 });

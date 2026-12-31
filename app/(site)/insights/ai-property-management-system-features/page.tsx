@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "ai-property-management-system-features";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "AI 物业管理系统有哪些功能？和智慧物业系统有什么区别 · 行业研究 | 启盟科技",
+  title: "AI 物业管理系统有哪些功能？和智慧物业系统有什么区别 | 启盟科技",
   description:
     "AI 物业管理系统和智慧物业系统的功能清单差不多：收费、工单、停车、门禁、设备，区别在活由谁推进。智慧物业系统把流程搬上线，录入、派单、催办、做报表仍靠人；AI 物业管理系统由 AI 自动推进，并且系统之间共用一套数据。本文按五个常用系统列出 AI 应该多做的事，给出判断是否真有 AI 的三个问题。",
 });

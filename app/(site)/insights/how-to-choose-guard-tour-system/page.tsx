@@ -6,7 +6,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-choose-guard-tour-system";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "巡更系统哪个好？巡更棒、手机扫码、智能工牌怎么选 · 行业研究 | 启盟科技",
+  title: "巡更系统哪个好？巡更棒、手机扫码、智能工牌怎么选 | 启盟科技",
   description:
     "巡更系统主要三种：巡更棒碰点、手机扫码或 NFC、智能工牌加点位传感器。前两种能证明保安到过，证明不了停了多久、看没看；漏巡也要导出数据才能发现。本文对比三种方式，给出选巡更系统时要问的五个问题。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-set-inventory-alert";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "库存预警怎么设置？预警值怎么定才不压货也不断货 · 行业研究 | 启盟科技",
+  title: "库存预警怎么设置？预警值怎么定才不压货也不断货 | 启盟科技",
   description:
     "库存预警值不该拍一个固定数。常用算法是：预警线（再订货点）= 日均用量 × 到货天数 + 安全库存，安全库存最简单的算法是日均用量乘以想多留的天数。本文用物业保洁耗材举例讲清楚三个数怎么来、为什么要按项目分开算、多久更新一次，以及到线之后怎么自动提采购。",
 });

@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "smart-building-systems-list";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智慧楼宇包括哪些系统？按国标拆成六类，一张表看懂 · 行业研究 | 启盟科技",
+  title: "智慧楼宇包括哪些系统？按国标拆成六类，一张表看懂 | 启盟科技",
   description:
     "智慧楼宇在国家标准里叫智能建筑。按 GB 50314-2015《智能建筑设计标准》，楼里的智能化系统分六类：信息设施系统、信息化应用系统、建筑设备管理系统、公共安全系统、智能化集成系统和机房工程。本文用一张表列出每类包括哪些常见子系统，说明文博场馆等建筑的配置差别，以及系统建齐之后最常卡住的三个地方。",
 });

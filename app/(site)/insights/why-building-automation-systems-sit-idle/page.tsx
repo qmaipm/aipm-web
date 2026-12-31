@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "why-building-automation-systems-sit-idle";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法 · 行业研究 | 启盟科技",
+  title: "楼宇自控系统为什么装了用不起来？闲置的原因和盘活办法 | 启盟科技",
   description:
     "楼宇自控系统闲置，多数不是设备坏了，而是告警太多没人看、改动只能等原厂、各子系统不通、运行结果不进任何人的考核。盘活不需要推倒重建：先把数据接出来放到一起，用 AI 做同比环比和告警分诊，真正要处理的事直接变工单，用起来以后再逐步做远程调控。本文给出五个自查信号、四个盘活步骤和需要先修设备的情况。",
 });

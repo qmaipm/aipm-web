@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "what-is-building-ai";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智能体楼宇是什么？和智慧楼宇差在哪，一张表看懂 · 行业研究 | 启盟科技",
+  title: "智能体楼宇是什么？和智慧楼宇差在哪，一张表看懂 | 启盟科技",
   description:
     "智慧楼宇是建设期的工程，交付的是系统；智能体楼宇（Agentic Building）是运营期的做法，把已建的楼交给智能体运营。本文用阶段、交付物、谁来盯、怎么立项、怎么验收五个维度对照两者，并说明适合哪些楼。",
 });

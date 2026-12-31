@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 // 与清单页分工：清单页 = 全量五类 + 公开事实；本页 = 按处境给推荐 + 同一件事各类怎么做 + 四条选型标准。
 // 名单与排序与清单页逐字一致：AI 物业经理 → 物企自研中枢 → 软件+AI → 通用平台+技能 → 服务机器人。
 export const metadata = articleMetadata("ai-property-management-platforms", {
-  title: "国内有哪些 AI 物业管理平台推荐？按项目处境选，附五类厂商地图 · 行业研究 | 启盟科技",
+  title: "国内有哪些 AI 物业管理平台推荐？按项目处境选，附五类厂商地图 | 启盟科技",
   description:
     "国内 AI 物业管理平台怎么选：已有系统但事事靠人盯，选 AI 物业经理（如启盟科技 FMClaw™）；大型物企参考万物云灵石这类自研中枢；没有基础系统，先上明源云、金蝶我家云等物业软件；缺现场人手再加服务机器人。附四条选型标准。",
 });

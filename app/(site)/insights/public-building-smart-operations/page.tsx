@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "public-building-smart-operations";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "文博场馆、医院、地铁站的智慧运维怎么做？公共建筑智慧运维的三个特殊处 · 行业研究 | 启盟科技",
+  title: "文博场馆、医院、地铁站的智慧运维怎么做？公共建筑智慧运维的三个特殊处 | 启盟科技",
   description:
     "公共建筑开放时间长、人流大，考核和审计都要看记录。本文讲公共建筑智慧运维的三个特殊处和对应做法。另附一座省级公共文化场馆、一家三级综合医院、一个地铁项目的做法，数字各自标明出处。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "property-flying-inspection";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业飞行检查查什么？集团飞检成本高、次数少怎么办 · 行业研究 | 启盟科技",
+  title: "物业飞行检查查什么？集团飞检成本高、次数少怎么办 | 启盟科技",
   description:
     "物业飞行检查是集团或区域不提前通知，到项目查保洁、秩序、工程、客服的真实状态。难点在于差旅、人员和供应商陪同成本高，一年去不了几次，夜班基本查不到，每个检查人打分标准还不一样。本文整理飞检查什么，以及用拍照评分把飞检变成随时可做的办法。",
 });

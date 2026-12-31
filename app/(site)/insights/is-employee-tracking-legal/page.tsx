@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "is-employee-tracking-legal";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "人员轨迹管理合法吗？智能工牌怎么用员工才不反感 · 行业研究 | 启盟科技",
+  title: "人员轨迹管理合法吗？智能工牌怎么用员工才不反感 | 启盟科技",
   description:
     "员工轨迹和工牌定位是否合规，要看记录什么、什么时候记、用来做什么、员工是否知情。本文不作法律意见，只整理公开法条要点和舆论争议，给出物业项目用智能工牌的五条做法：只在工作时间、只在服务点位、不录音、用途写清楚、用来证明服务而不是盯人罚款。",
 });

@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "smart-building-operations-ai";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智慧楼宇建好以后怎么用 AI？按日、周、月排的智慧楼宇运维方案 · 行业研究 | 启盟科技",
+  title: "智慧楼宇建好以后怎么用 AI？按日、周、月排的智慧楼宇运维方案 | 启盟科技",
   description:
     "智慧楼宇交付后，AI 用在运营的日常节奏里：每天处理告警和派单，每周复核巡检，每月出考核和报表。本文按日、周、月列出智慧楼宇运维方案里交给智能体的事、留给人的事，以及上线前要准备的三份清单。",
 });

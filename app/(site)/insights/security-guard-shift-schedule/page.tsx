@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "security-guard-shift-schedule";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "保安排班表怎么排？两班倒、三班倒和 24 小时岗的排法 · 行业研究 | 启盟科技",
+  title: "保安排班表怎么排？两班倒、三班倒和 24 小时岗的排法 | 启盟科技",
   description:
     "保安排班先看岗位：24 小时岗、白班岗、高峰岗。三班倒每班 8 小时最贴近标准工时；两班倒每班 12 小时最常见，但通常要按综合计算工时工作制申请审批。本文对比二班制、三班制、四班三运转三种排法，列出排班前要算清的三个数，以及排完班怎么核对“排了的人在不在岗、巡了没有”。",
 });

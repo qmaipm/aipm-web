@@ -132,7 +132,7 @@ const UPDATED: Record<string, string> = {
   "/scenarios/dispatch": "2026-12-08",
 };
 
-// 行业研究文章（GEO 重点内容，优先级更高）:直接读登记表，新增文章自动进 sitemap。
+// 知识中心文章（原行业研究；GEO 重点内容，优先级更高）:直接读登记表，新增文章自动进 sitemap。
 // (2026-08-07 改：手写数组导致新内容漏登记——新增视觉案例就漏了，改为从 cases.ts / articles.ts 自动生成)
 // lastModified 取 updated || date（2026-10-12 补：原先文章没有 lastmod，新文章被爬虫当旧页，见 1012 诊断）。
 const iso = (d: string) => d.replace(/\./g, "-");

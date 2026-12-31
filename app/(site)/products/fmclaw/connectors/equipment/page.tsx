@@ -95,7 +95,7 @@ export default function Page() {
       ]}
       reads={[
         { href: "/solutions/inspection", title: "物业设备巡检走过场，怎么解决" },
-        { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？（行业研究）" },
+        { href: "/insights/how-to-stop-equipment-inspection-going-through-motions", title: "物业设备巡检走过场，怎么解决？（知识中心）" },
         { href: "/insights/why-building-automation-systems-sit-idle", title: "楼宇自控系统为什么装了用不起来" },
       ]}
       serviceDesc="物业设施设备管理系统：甲方建一套巡检标准库，几家物业服务商共用；服务感知做无感人单合一，到岗率、执行率按楼、按服务商每月算出；读数拍照由 AI 识别、全量记录，标准和数据留在甲方；AI 盯趋势，同类设备跨楼比对；设备二维码是病历卡。"

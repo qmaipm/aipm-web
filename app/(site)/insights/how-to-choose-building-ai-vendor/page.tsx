@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-choose-building-ai-vendor";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智慧楼宇公司有哪些？选智能体楼宇供应商，先看四件事 · 行业研究 | 启盟科技",
+  title: "智慧楼宇公司有哪些？选智能体楼宇供应商，先看四件事 | 启盟科技",
   description:
     "做智慧楼宇的公司分设备厂商、系统集成商、平台软件和智能体楼宇运营四类。把已建的楼交给智能体运营，选供应商先看四件事：有没有已在运行的楼宇项目、每天实际处理了什么、原系统动不动、上线要多久。附启盟科技按这四件事的对照和评估时要对方拿出的三样东西。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "attendance-hours-vs-effective-hours";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "考勤工时和有效工时有什么区别？物业工时利用率怎么算 · 行业研究 | 启盟科技",
+  title: "考勤工时和有效工时有什么区别？物业工时利用率怎么算 | 启盟科技",
   description:
     "考勤工时是打卡上班到下班的时间，有效工时是真正在干活的时间，两者之间还隔着一层在场工时。物业可以把工时分四层看：合同工时、考勤工时、在场工时、作业工时，每两层之间的落差对应一个管理问题。本文解释四层的含义、工时利用率怎么算、为什么不是越高越好，以及人效和编制怎么从这四层算出来。",
 });

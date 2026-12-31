@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "ibms-bms-bas-difference";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "IBMS、BMS、BAS 有什么区别？三个词各管到哪一层 · 行业研究 | 启盟科技",
+  title: "IBMS、BMS、BAS 有什么区别？三个词各管到哪一层 | 启盟科技",
   description:
     "BAS 是楼宇自控，管空调、给排水、照明这些机电设备的监控；BMS 在国标里叫建筑设备管理系统，包括设备监控和能效监管；IBMS 是智能化集成系统，把各子系统的信息汇到一个平台。三者是从设备到全楼的三层。IBMS 解决的是看得见，看见之后派给谁、修好没有，需要再往上一层。",
 });

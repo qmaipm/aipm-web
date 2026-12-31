@@ -182,7 +182,7 @@
 | 项目 | 状态 |
 |---|---|
 | robots.txt | 生产环境放行全部主流搜索引擎（Baidu/Bing/Google/Sogou/360/Bytespider）＋ AI 爬虫（GPTBot、OAI-SearchBot、ClaudeBot、anthropic-ai、PerplexityBot、Google-Extended）；测试环境整站 noindex |
-| sitemap.xml | 全站路由自动生成；行业研究（insights）与客户案例（cases）priority 0.8 高于普通页 0.7 |
+| sitemap.xml | 全站路由自动生成；知识中心（insights，原行业研究）与客户案例（cases）priority 0.8 高于普通页 0.7 |
 | canonical | 每页指向自身（pageMetadata 助手统一处理） |
 | Open Graph | 每页独立 og:title/description/url，og:type 文章页为 article（带发布时间/作者/栏目/标签） |
 | 结构化数据（JSON-LD） | 已覆盖：Organization、WebSite、BreadcrumbList（19 页）、FAQPage（7 页）、Service（12 处）、Article/TechArticle/NewsArticle、Product、SoftwareApplication、Person、AboutPage 等 |
@@ -382,6 +382,13 @@
 ---
 
 ## 10. 内容资产现状（2026-07-21）
+
+> **2026-12-31 栏目调整**：「行业研究」改名 **「知识中心」**，网址 `/insights` 与 75 篇文章网址全部不变。
+> 顶部菜单「客户案例」改为下拉 **「案例与知识」**（客户案例 / 知识中心），新闻动态留在「公司」。
+> 主题由 7 个改为 6 个：智能体楼宇 / AI 产品与选型 / 现场管理 / 经营与数据 / 委托管理与 OBC / 观点与研究。
+> 每个主题（观点与研究除外）设一篇总纲页（`TOPIC_PILLAR`），文章正文前链回总纲，总纲文末列出本主题全部文章。
+> 文章标题去掉「· 行业研究」后缀；面包屑为「首页 › 知识中心 › 主题 › 文章」。下文「行业研究」均指现在的知识中心。
+> 计划与验收：docs/INSIGHTS-KNOWLEDGE-CENTER-1231.md。
 
 **行业研究（/insights，18 篇，GEO 主阵地，sitemap priority 0.8）**
 五大内容支柱：

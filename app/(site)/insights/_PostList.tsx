@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ARTICLES, THEMES, THEME_DESC, type Theme } from "./articles";
+import { ARTICLES, THEMES, THEME_DESC, LEGACY_TOPIC, type Theme } from "./articles";
 
 const Arrow = ({ s = 13 }: { s?: number }) => (
   <svg className="ar" width={s} height={s} viewBox="0 0 16 16" aria-hidden="true">
@@ -19,7 +19,9 @@ export default function PostList() {
   const [active, setActive] = useState<string>("全部");
   // 支持 /insights?topic=场景方案 直达某个主题（文章页面包屑 / 站内链接用）
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("topic");
+    // 旧主题名（2026-12-31 前的链接）自动换成新主题
+    const raw = new URLSearchParams(window.location.search).get("topic");
+    const t = raw && LEGACY_TOPIC[raw] ? LEGACY_TOPIC[raw] : raw;
     if (t && (THEMES as string[]).includes(t)) setActive(t);
   }, []);
   const pick = (t: string) => {
@@ -33,7 +35,7 @@ export default function PostList() {
   return (
     <>
       <div className="is-listhead">
-        <h2 className="is-h2">每一篇，都想写得值得读</h2>
+        <h2 className="is-h2">按主题筛选全部文章</h2>
         <div className="is-tabs" role="tablist" aria-label="按主题筛选">
           {tabs.map((t) => (
             <button
@@ -51,7 +53,7 @@ export default function PostList() {
       </div>
 
       <p className="is-tabdesc" aria-live="polite">
-        {active === "全部" ? `${ARTICLES.length} 篇研究，按 ${THEMES.length} 个主题整理。` : THEME_DESC[active as Theme]}
+        {active === "全部" ? `${ARTICLES.length} 篇，按 ${THEMES.length} 个主题整理。` : THEME_DESC[active as Theme]}
       </p>
 
       <div className="is-postlist">

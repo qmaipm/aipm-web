@@ -1,5 +1,5 @@
 /* ============================================================
-   /insights — 行业研究(重设计 · 冷调平台手法,参考 /products/fmclaw + /solutions/*)
+   /insights — 知识中心（原行业研究，2026-12-31 改名并按主题重排）(重设计 · 冷调平台手法,参考 /products/fmclaw + /solutions/*)
    结构:蓝图网格 hero(breadcrumb kicker + 渐变 h1 + lead + proof)
         → 头条(冷调突出卡)→ 全部文章(标签页 + 干净卡片列表,hover 抬升)
         → 订阅(渐变图标块 + SubscribeForm,逻辑保持不变)→ 全局 endcta
@@ -165,3 +165,38 @@
 /* 可访问性 / 动效降级 */
 .solis a:focus-visible,.solis .btn:focus-visible,.solis input:focus-visible{outline:2px solid var(--is-green);outline-offset:3px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){.solis .is-featured,.solis .is-post{transition:none}}
+
+/* 2026-12-31 知识中心：最新发布一条 + 主题区块 */
+.is-latest{border-top:1px solid var(--is-line);border-bottom:1px solid var(--is-line);background:var(--is-paper)}
+.is-latest-row{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.is-latest-k{display:flex;align-items:center;padding:16px 20px 16px 0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent-ink);white-space:nowrap}
+.is-latest-item{flex:1 1 0;min-width:220px;display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-left:1px solid var(--is-line);text-decoration:none}
+.is-latest-t{font-size:11.5px;color:var(--is-mut);letter-spacing:.04em}
+.is-latest-h{font-size:14.5px;font-weight:600;line-height:1.45;color:var(--is-ink)}
+.is-latest-item:hover .is-latest-h{color:var(--accent-ink)}
+@media(max-width:820px){.is-latest-k{width:100%;padding:14px 0 4px}.is-latest-item{border-left:0;border-top:1px solid var(--is-line);padding:12px 0;min-width:100%}}
+
+.is-topic{padding:88px 0}
+@media(max-width:700px){.is-topic{padding:64px 0}}
+.is-topic-grid{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.is-topic-grid.no-pillar{grid-template-columns:1fr}
+.is-topic-grid.no-pillar .is-topic-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+@media(max-width:860px){.is-topic-grid{grid-template-columns:1fr}.is-topic-grid.no-pillar .is-topic-list{grid-template-columns:1fr}}
+.is-pillar{display:flex;flex-direction:column;background:var(--is-paper);border:1px solid var(--is-line);border-radius:16px;overflow:hidden;text-decoration:none;
+  transition:border-color .2s,box-shadow .25s,transform .25s}
+.is-pillar:hover{border-color:rgba(12,139,130,.34);box-shadow:0 16px 40px rgba(11,23,20,0.06);transform:translateY(-2px)}
+.is-pillar-img{display:block;height:200px;background:var(--is-core);overflow:hidden}
+.is-pillar-img img{width:100%;height:100%;object-fit:cover;display:block}
+.is-pillar-body{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px}
+.is-pillar-k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent-ink)}
+.is-pillar-h{font-size:19px;font-weight:800;line-height:1.35;color:var(--is-ink)}
+.is-pillar-d{font-size:14px;line-height:1.65;color:var(--is-ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.is-topic-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr}
+.is-topic-list li{border-bottom:1px solid var(--is-line)}
+.is-topic-list li:first-child{border-top:1px solid var(--is-line)}
+.is-topic-list a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 2px;font-size:15.5px;font-weight:600;line-height:1.45;color:var(--is-ink);text-decoration:none}
+.is-topic-list a .ar{flex:none;color:var(--accent-ink);transition:transform .2s}
+.is-topic-list a:hover{color:var(--accent-ink)}
+.is-topic-list a:hover .ar{transform:translateX(3px)}
+.is-topic-more{margin:22px 0 0;font-size:14.5px;font-weight:600}
+.is-topic-more a{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);text-decoration:none}

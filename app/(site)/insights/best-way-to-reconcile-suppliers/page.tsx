@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "best-way-to-reconcile-suppliers";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "供应商对账最好的方法是什么？物业外包对账的六个步骤 · 行业研究 | 启盟科技",
+  title: "供应商对账最好的方法是什么？物业外包对账的六个步骤 | 启盟科技",
   description:
     "供应商对账最好的方法是双方对着同一份事实：先把合同条款梳成核算规则，再用自己掌握的现场记录核工作量和质量，最后逐项核价格。物业外包（保洁、安保、维保）对账难，难在工作量靠对方报。本文给出六个步骤、采购和财务怎么分工、三个常见坑，以及怎么让系统先核完。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "personnel-tracking-system-for-property";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "人员轨迹管理系统有哪些？物业为什么该看服务做没做 · 行业研究 | 启盟科技",
+  title: "人员轨迹管理系统有哪些？物业为什么该看服务做没做 | 启盟科技",
   description:
     "人员轨迹管理系统大致两类：定位工牌看人在哪，服务感知看服务做没做。物业管的是服务，轨迹一天几百条线没人看得过来；按服务点位记录谁来过、停留多久，才能直接算成达标率、巡更报告和工时。本文对比两类系统，给出选型时要问的四个问题。",
 });

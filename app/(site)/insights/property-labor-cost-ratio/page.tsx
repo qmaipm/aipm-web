@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "property-labor-cost-ratio";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业人力成本占比多少合理？人力成本包含什么、怎么算 · 行业研究 | 启盟科技",
+  title: "物业人力成本占比多少合理？人力成本包含什么、怎么算 | 启盟科技",
   description:
     "人力成本是物业企业最大的一块成本，有券商研报统计约占总成本的 57.8%。占比多少合理没有统一答案，要看业态、服务等级和外包比例。本文列出物业人力成本包含的六项、按项目怎么算、为什么只看占比会误判，以及从服务点位和作业工时倒推编制的算法。",
 });

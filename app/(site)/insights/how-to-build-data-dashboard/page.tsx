@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-build-data-dashboard";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "可视化大屏怎么做？物业数据大屏先定给谁看、看什么 · 行业研究 | 启盟科技",
+  title: "可视化大屏怎么做？物业数据大屏先定给谁看、看什么 | 启盟科技",
   description:
     "可视化大屏怎么做：先定给谁看、看了要做什么决定，再选指标，最后才是配色和图表。物业大屏常见的问题是数据接不进来、指标没人看、改一次要等开发排期。本文给出做大屏的四步、三类常见做法（找开发、用 BI 工具、AI 生成）的对比，以及物业大屏该放哪些指标。",
 });

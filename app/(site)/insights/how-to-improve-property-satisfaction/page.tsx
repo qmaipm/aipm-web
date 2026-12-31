@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-improve-property-satisfaction";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业满意度怎么提升？业主在意的是更快、更方便、更懂他 · 行业研究 | 启盟科技",
+  title: "物业满意度怎么提升？业主在意的是更快、更方便、更懂他 | 启盟科技",
   description:
     "2025 年全国住宅物业服务满意度 69.1 分，创近年新低。业主不满集中在车辆管理、公区卫生和收费，最后都落到反映问题后多久有回应。提升满意度要做三件事：反映更方便、处理更快、管理者更懂业主。附做法和自查清单。",
 });
