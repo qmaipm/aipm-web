@@ -1,7 +1,7 @@
 "use client";
-// 知识中心首页的两个小交互（2026-12-31 视觉升级）：
+// 知识中心首页的两个小交互：
 // 1) KnowledgeSearch：按标题、摘要、主题在页面内搜索，下拉显示前 8 条，不发请求、不产生新网址。
-// 2) TopicJump：兼容 /insights?topic=主题名（含 2026-12-31 前的旧主题名），打开后滚动到「全部文章」里的对应分组。
+// 2) TopicJump：兼容 /insights?topic=主题名（含 2026-12-31 前的旧主题名），打开后滚动到对应主题区块并展开「其余文章」。
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -74,10 +74,11 @@ export function TopicJump({ ids, legacy }: { ids: Record<string, string>; legacy
     const t = legacy[raw] || raw;
     const id = ids[t];
     if (!id) return;
-    const el = document.getElementById(`all-${id}`);
-    if (!el) return;
-    el.classList.add("is-hl");
-    requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+    const sec = document.getElementById(`topic-${id}`);
+    if (!sec) return;
+    const rest = sec.querySelector("details");
+    if (rest) rest.open = true;
+    requestAnimationFrame(() => sec.scrollIntoView({ block: "start" }));
   }, [ids, legacy]);
   return null;
 }
