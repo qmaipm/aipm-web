@@ -1,122 +1,149 @@
 import Link from "next/link";
 import "./page.css";
-import PostList from "./_PostList";
-import { ARTICLES, THEMES, THEME_DESC, TOPIC_PILLAR, TOPIC_ID, articlesOf, topicHref, getArticle } from "./articles";
+import { ARTICLES, THEMES, THEME_DESC, TOPIC_PILLAR, TOPIC_ID, LEGACY_TOPIC, articlesOf, getArticle } from "./articles";
+import { KnowledgeSearch, TopicJump } from "./_KnowledgeClient";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-// 2026-12-31 栏目改名「知识中心」（原「行业研究」），网址 /insights 不变。
-// 目录页由「按时间排」改为「按主题排」：每个主题一块，总纲页 + 常读文章 + 查看全部；最新发布缩成一条。
+// 2026-12-31 知识中心首页视觉升级（docs/INSIGHTS-KNOWLEDGE-CENTER-1231.md §五）。
+// 结构：标题 + 搜索 → 6 张主题卡 → 从这几篇读起（5 篇总纲）→ 最新发布 3 篇 → 全部文章（按主题分组的纯标题索引）。
+// 网址不变；75 篇链接全部留在页面上（索引区），供搜索引擎抓取。旧的 /insights?topic= 链接由 TopicJump 跳到对应分组。
 export const metadata = pageMetadata("/insights", {
   title: "知识中心 · 物业与楼宇的 AI 问答和做法 | 启盟科技",
   description:
     "启盟科技知识中心，按六个主题整理物业与楼宇运营的常见问题：智能体楼宇、AI 产品与选型、现场管理（保洁、安保、巡检、停车）、经营与数据（收缴率、人力成本、问数）、委托管理与 OBC、观点与研究。每篇先给结论，再给做法和出处。",
 });
 
-const Arrow = ({ s = 15 }: { s?: number }) => (
-  <svg className="ar" width={s} height={s} viewBox="0 0 16 16">
+const Arrow = ({ s = 14 }: { s?: number }) => (
+  <svg className="ar" width={s} height={s} viewBox="0 0 16 16" aria-hidden="true">
     <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
+// 主题卡上的代表问题只取问句部分，卡片更整齐
+const short = (t: string) => (t.includes("？") ? t.slice(0, t.indexOf("？") + 1) : t);
+
 export default function Page() {
-  // 最新发布：按发布或实质更新日期取最近 3 篇，只占一条
   const fresh = (a: (typeof ARTICLES)[number]) => a.updated || a.date;
   const latest = [...ARTICLES].sort((a, b) => fresh(b).localeCompare(fresh(a)) || a.date.localeCompare(b.date)).slice(0, 3);
+  const pillars = THEMES.filter((t) => TOPIC_PILLAR[t]).map((t) => ({ t, a: getArticle(TOPIC_PILLAR[t]!) }));
+  const searchItems = ARTICLES.map((a) => ({ slug: a.slug, title: a.title, desc: a.desc, theme: a.theme }));
 
   return (
-    <main className="solis">
-      {/* HERO */}
-      <section className="is-hero">
-        <div className="is-grid" aria-hidden="true" />
-        <div className="wrap is-hero-top">
-          <span className="is-kicker">
-            知识中心<i>/</i>{ARTICLES.length} 篇文章
-          </span>
-          <h1 className="is-h1">
-            物业与楼宇的 AI 问题，<span className="grad">按主题找答案</span>
-          </h1>
-          <p className="is-lead">
-            每篇回答一个具体问题：<b>先给结论</b>，再给做法、判断标准和出处。
-          </p>
-          <div className="is-proof">
-            {THEMES.map((t, i) => (
-              <span key={t} style={{ display: "contents" }}>
-                {i > 0 && <span className="sep" />}
-                <a href={`#topic-${TOPIC_ID[t]}`}><b>{t}</b></a>
-              </span>
+    <main className="kc">
+      <TopicJump ids={TOPIC_ID} legacy={LEGACY_TOPIC} />
+
+      {/* 标题 + 搜索 */}
+      <section className="kc-hero">
+        <div className="kc-grid" aria-hidden="true" />
+        <div className="wrap kc-hero-in">
+          <h1 className="kc-h1">知识中心</h1>
+          <p className="kc-lead">物业与楼宇运营里的 AI 问题，每篇先给结论，再给做法和出处。</p>
+          <KnowledgeSearch items={searchItems} />
+          <p className="kc-meta">{ARTICLES.length} 篇文章 · {THEMES.length} 个主题</p>
+        </div>
+      </section>
+
+      {/* 主题目录 */}
+      <section className="kc-sec" aria-labelledby="kc-topics">
+        <div className="wrap">
+          <h2 className="kc-h2" id="kc-topics">按主题找</h2>
+          <div className="kc-topics">
+            {THEMES.map((t) => {
+              const all = articlesOf(t);
+              const p = TOPIC_PILLAR[t];
+              const picks = all.filter((a) => a.slug !== p).slice(0, 3);
+              const id = TOPIC_ID[t];
+              return (
+                <article className="kc-topic" id={`topic-${id}`} key={t}>
+                  <div className="kc-topic-head">
+                    <h3>{t}</h3>
+                    <span className="kc-count">{all.length} 篇</span>
+                  </div>
+                  <p className="kc-topic-desc">{THEME_DESC[t]}</p>
+                  <ul className="kc-topic-qs">
+                    {picks.map((a) => (
+                      <li key={a.slug}><Link href={`/insights/${a.slug}`}>{short(a.title)}</Link></li>
+                    ))}
+                  </ul>
+                  <a className="kc-more" href={`#all-${id}`}>全部 {all.length} 篇 <Arrow s={13} /></a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 从这几篇读起 */}
+      <section className="kc-sec kc-mist" aria-labelledby="kc-start">
+        <div className="wrap">
+          <h2 className="kc-h2" id="kc-start">从这几篇读起</h2>
+          <p className="kc-sub">每个主题的总纲，读完一篇就能看清这个主题有哪些问题、各自怎么做。</p>
+          <div className="kc-pillars">
+            {pillars.map(({ t, a }) => (
+              <Link className="kc-pillar" href={`/insights/${a.slug}`} key={a.slug}>
+                <span className="kc-pillar-img" aria-hidden="true">
+                  {a.cover ? <img src={a.cover} alt="" loading="lazy" /> : null}
+                </span>
+                <span className="kc-pillar-body">
+                  <span className="kc-tag">{t}</span>
+                  <span className="kc-pillar-h">{a.title}</span>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 最新发布（一条） */}
-      <section className="is-latest" aria-label="最新发布">
-        <div className="wrap is-latest-row">
-          <span className="is-latest-k">最新发布</span>
-          {latest.map((a) => (
-            <Link key={a.slug} className="is-latest-item" href={`/insights/${a.slug}`}>
-              <span className="is-latest-t">{a.theme}</span>
-              <span className="is-latest-h">{a.title}</span>
-            </Link>
-          ))}
+      {/* 最新发布 */}
+      <section className="kc-sec kc-sec-tight" aria-labelledby="kc-new">
+        <div className="wrap">
+          <h2 className="kc-h2" id="kc-new">最新发布</h2>
+          <div className="kc-latest">
+            {latest.map((a) => (
+              <Link className="kc-new" href={`/insights/${a.slug}`} key={a.slug}>
+                <span className="kc-tag">{a.theme}</span>
+                <span className="kc-new-h">{a.title}</span>
+                <span className="kc-new-m">{fresh(a)} · {a.read}阅读</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 按主题 */}
-      {THEMES.map((t, ti) => {
-        const all = articlesOf(t);
-        const pSlug = TOPIC_PILLAR[t];
-        const pillar = pSlug ? getArticle(pSlug) : null;
-        const picks = all.filter((a) => a.slug !== pSlug).slice(0, pillar ? 5 : 6);
-        return (
-          <section className={`is-band is-topic${ti % 2 ? " mist" : ""}`} id={`topic-${TOPIC_ID[t]}`} key={t}>
-            <div className="wrap">
-              <span className="is-eyebrow">{all.length} 篇</span>
-              <h2 className="is-h2">{t}</h2>
-              <p className="is-sub">{THEME_DESC[t]}</p>
-              <div className={`is-topic-grid${pillar ? "" : " no-pillar"}`}>
-                {pillar ? (
-                  <Link className="is-pillar" href={`/insights/${pillar.slug}`}>
-                    {pillar.cover ? (
-                      <span className="is-pillar-img" aria-hidden="true"><img src={pillar.cover} alt="" loading="lazy" /></span>
-                    ) : null}
-                    <span className="is-pillar-body">
-                      <span className="is-pillar-k">从这篇读起</span>
-                      <span className="is-pillar-h">{pillar.title}</span>
-                      <span className="is-pillar-d">{pillar.desc}</span>
-                    </span>
-                  </Link>
-                ) : null}
-                <ul className="is-topic-list">
-                  {picks.map((a) => (
-                    <li key={a.slug}>
-                      <Link href={`/insights/${a.slug}`}>{a.title} <Arrow s={13} /></Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="is-topic-more"><a href={topicHref(t)}>查看「{t}」全部 {all.length} 篇 <Arrow s={13} /></a></p>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* 全部文章（标签可筛选） */}
-      <section className="is-band mist" id="all">
+      {/* 全部文章：按主题分组的纯标题索引 */}
+      <section className="kc-sec kc-mist" id="all" aria-labelledby="kc-all">
         <div className="wrap">
-          <span className="is-eyebrow">全部文章</span>
-          <PostList />
+          <h2 className="kc-h2" id="kc-all">全部文章</h2>
+          <div className="kc-index">
+            {THEMES.map((t) => {
+              const p = TOPIC_PILLAR[t];
+              const all = articlesOf(t).sort((x, y) => (x.slug === p ? -1 : y.slug === p ? 1 : 0));
+              return (
+                <div className="kc-group" id={`all-${TOPIC_ID[t]}`} key={t}>
+                  <h3>{t}<span className="kc-count">{all.length} 篇</span></h3>
+                  <ul>
+                    {all.map((a) => (
+                      <li key={a.slug} className={a.slug === p ? "is-pillar" : undefined}>
+                        <Link href={`/insights/${a.slug}`}>{a.title}</Link>
+                        {a.slug === p ? <span className="kc-badge">总纲</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="endcta">
-        <div className="wrap">
-          <h2 className="reveal">没找到你的问题，<br />可以直接来问</h2>
-          <p className="reveal">带一个正在处理的具体问题来，我们按真实项目的做法回答。</p>
-          <div className="cta-row reveal">
-            <Link href="/contact?intent=ask&from=insights" className="btn btn-primary">提一个问题 <Arrow s={16} /></Link>
+      <section className="kc-cta">
+        <div className="wrap kc-cta-in">
+          <div>
+            <h2>没找到你的问题，可以直接来问</h2>
+            <p>带一个正在处理的具体问题来，我们按真实项目的做法回答。</p>
           </div>
+          <Link href="/contact?intent=ask&from=insights" className="btn btn-primary">提一个问题 <Arrow s={15} /></Link>
         </div>
       </section>
     </main>

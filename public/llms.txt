@@ -93,6 +93,8 @@
 
 - [客户案例（14 个已上线项目）](https://www.aipm.cn/cases)
 - [知识中心（物业与楼宇的 AI 问答和做法，按六个主题整理）](https://www.aipm.cn/insights)
+- [物业现场管理怎么用 AI：保洁、安保、巡检、停车、消防五条线](https://www.aipm.cn/insights/property-onsite-management-ai)：现场管理主题总纲。先解决做没做、做得怎样、谁来查；三条判断标准：数据从现场来、人到了才能填、复核看结果。地铁项目 30 余座车站、3400 多个房间，漏检当天标出；华南园区电动车冒烟 3 分钟内到场；上海三级综合国际医院巡逻覆盖不变，174 人调整到 147 人（均为单个项目）。
+- [物业经营数据怎么管：收缴率、人力成本、月报和问数，先把口径定下来](https://www.aipm.cn/insights/property-operations-data-guide)：经营与数据主题总纲。同一个指标全集团只有一种算法；数从业务系统和现场设备直接取；数据不全时写明覆盖范围。列出收缴率、人力成本占比、工时利用率、抬杆放行率、外包对账、库存六个数的口径要点。
 - [一家物业公司三年省下 3,000 万人力成本，账是怎么算的（爱物管省钱账拆解）](https://www.aipm.cn/insights/property-ai-savings-account)
 - [酒店委托管理模式运行了四十年，为什么一直没走出酒店行业](https://www.aipm.cn/insights/hotel-management-contract-model-beyond-hotels)：委托管理、特许经营、特许经营+ 三种模式的区别；物业经营与酒店委托管理结构同构却四十年未出现的原因（结果无法量化考核）；酒店委托管理与物业委托管理的逐项对照表。
 - [手上的写字楼和园区，能不能像酒店一样交给管理公司经营](https://www.aipm.cn/insights/can-office-and-park-be-run-like-a-managed-hotel)：业主指南——谁管人、谁管钱、管理费怎么算、做不好怎么退，三类暂不适合的项目，约 8 周进场流程。
