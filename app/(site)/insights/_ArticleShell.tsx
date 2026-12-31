@@ -91,6 +91,15 @@ const TRADE_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/solutions/smart-building", label: "智能体楼宇" },
     { href: "/products/fmclaw/ontology", label: "行业数据本体" },
   ],
+  // 2026-12-31 知识中心主题总纲
+  "property-onsite-management-ai": [
+    { href: "/solutions/quality", label: "服务品质管理" },
+    { href: "/solutions/inspection", label: "设备巡检" },
+  ],
+  "property-operations-data-guide": [
+    { href: "/solutions/ask-data", label: "物业智能问数" },
+    { href: "/solutions/data-governance", label: "数据治理" },
+  ],
   // 2026-12-30 智能体楼宇第二批
   "smart-building-operations-ai": [
     { href: "/solutions/smart-building", label: "智能体楼宇" },
@@ -285,6 +294,19 @@ const ARTICLE_CTA: Record<string, typeof OWNER_CTA> = {
     description: "演示环境、处理记录样例、接入前提，三样都可以当面看。",
     href: "/contact?intent=demo&from=insights/how-to-choose-building-ai-vendor",
     label: "预约演示",
+  },
+  // 2026-12-31 知识中心主题总纲
+  "property-onsite-management-ai": {
+    title: "带一条投诉多的线来，看现场记录怎么做实",
+    description: "保洁、安保、巡检、停车、消防任选一条，说清现在怎么查、哪里查不到。",
+    href: "/solutions/quality",
+    label: "看服务品质管理",
+  },
+  "property-operations-data-guide": {
+    title: "带一个口径打架的指标来，当场对一次",
+    description: "收缴率、人力成本、停车放行率都可以。看按哪个口径算、缺了什么。",
+    href: "/solutions/ask-data",
+    label: "看物业智能问数",
   },
   // 2026-12-30 智能体楼宇第二批
   "smart-building-operations-ai": {
