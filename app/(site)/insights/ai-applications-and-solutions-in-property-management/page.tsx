@@ -6,7 +6,7 @@ import { articleMetadata } from "../articles";
 // 定位：六个方案页的入口/目录页，不是第 13 个方案页。每块 = AI 接手哪一段 + 留下什么记录 + 一个已落地数字 + 链接。
 // 数字仅用 §4a 白名单与已发布案例页。
 export const metadata = articleMetadata("ai-applications-and-solutions-in-property-management", {
-  title: "在物业管理中，AI 有哪些推荐的应用和解决方案？ · 行业研究 | 启盟科技",
+  title: "在物业管理中，AI 有哪些推荐的应用和解决方案？ | 启盟科技",
   description:
     "物业管理里值得优先上 AI 的应用有六类：客服与投诉、设备巡检、物业费收缴、能耗与设备、清洁与人机协同、安防预警。共同点是流程重复、结果可核、过去正靠人盯着。本文按场景说清 AI 接手哪一段、留下什么记录、已落地的真实数字，并给出每个方案的官网入口。",
 });

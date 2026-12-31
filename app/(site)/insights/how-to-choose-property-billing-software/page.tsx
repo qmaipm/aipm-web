@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-choose-property-billing-software";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业收费软件怎么选？多项目收费和财务对不上怎么办 · 行业研究 | 启盟科技",
+  title: "物业收费软件怎么选？多项目收费和财务对不上怎么办 | 启盟科技",
   description:
     "选物业收费软件，先分清自己卡在哪：账单算不准、业务和账单连不起来、收费和财务两套数，还是多项目看不清。项目少、只要开票收费，传统收费软件就够；项目多了，要看账单能不能从维修、抄表、停车这些业务里直接生成，欠费和应收应付能不能自动分析。附四条选型标准和演示时要测的五件事。",
 });

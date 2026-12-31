@@ -3,7 +3,7 @@ import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
 
 export const metadata = articleMetadata("how-to-run-ai-competition", {
-  title: "怎么办好一场企业 AI 应用创新大赛？别让它停在 PPT 上 · 行业研究 | 启盟科技",
+  title: "怎么办好一场企业 AI 应用创新大赛？别让它停在 PPT 上 | 启盟科技",
   description:
     "很多企业的 AI 创新大赛评的是 PPT。办好一场 AI 应用创新大赛有两个关键：评审标准从讲得好换成跑得通，每组用真实数据搭出能现场演示的智能体；比赛放在 all in one 的行业智能体平台上办，赛后成果才能长成系统。",
 });

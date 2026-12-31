@@ -1,11 +1,12 @@
-// 行业研究文章登记表 — 索引页列表、头条、文末"推荐阅读"与结构化数据（Article/FAQPage）共用一份数据。
+// 知识中心文章登记表（栏目原名「行业研究」，2026-12-31 改名，网址 /insights 不变） — 索引页列表、头条、文末"推荐阅读"与结构化数据（Article/FAQPage）共用一份数据。
 // theme 用于分组与同主题优先的推荐排序；faq 用于正文末 FAQ 区块 + GEO 的 FAQPage 结构化数据。
 
 import type { Metadata } from "next";
 
+// 2026-12-31 栏目改名「知识中心」，主题按读者重分为 6 个（原 7 个）。网址不变，只改归属。
 // 2026-12-07 新增「智慧楼宇 AI 改造」主题并置顶（明年主方向，管理者要求可快速索引），共 7 个主题。
 // 2026-10-12 按读者意图重分为 6 个主题（原 3 个：AI 落地方法 / 物业 AI 化 / OBC 模式）。
-export type Theme = "智能体楼宇" | "选型与产品" | "场景方案" | "AI 落地方法" | "委托管理" | "行业观察" | "OBC 模式";
+export type Theme = "智能体楼宇" | "AI 产品与选型" | "现场管理" | "经营与数据" | "委托管理与 OBC" | "观点与研究";
 export type Faq = { q: string; a: string };
 
 export type Article = {
@@ -64,7 +65,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-do-property-ask-data",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "物业智能问数怎么做？采购前先问清数据、口径、权限和来源四件事",
     desc: "物业智能问数难的不在问，在数。采购前先问清四件事：数据从哪接，口径谁来定，权限怎么设，答案带不带来源和覆盖范围。演示时用口径、缺数、权限、追问四道题验收。附一家百强物业集团的做法。",
     by: "启盟科技",
@@ -227,7 +228,7 @@ export const ARTICLES: Article[] = [
   // —— 2026-12-07 数据治理与数据本体（管理者口径：边用边治；没有数据本体到不了管理流程自动化）——
   {
     slug: "data-governance-before-ai",
-    theme: "AI 落地方法",
+    theme: "经营与数据",
     title: "物业公司要先做完数据治理，才能上 AI 吗？先治理再用与边用边治",
     desc: "不必先做完。行业常见路线是先标准、再系统、后智能，难在做治理的人不懂物业业务、懂业务的岗位不参与治理。边用边治是先把数据接进行业数据本体用起来，口径冲突在使用中暴露，当场改定义，一处改、处处生效。",
     by: "启盟科技",
@@ -242,7 +243,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "what-is-property-data-ontology",
-    theme: "AI 落地方法",
+    theme: "经营与数据",
     title: "什么是物业数据本体？和数据中台、主数据有什么区别",
     desc: "物业数据本体，是把项目、空间、设备、人员、工单、合同这些业务对象，以及它们的关系、指标口径、服务标准和权限，统一定义成机器读得懂的一层。数据中台管数据怎么存，主数据管基础数据一致，本体管数据是什么意思、怎么算。",
     by: "启盟科技",
@@ -258,7 +259,7 @@ export const ARTICLES: Article[] = [
   // —— 2026-10-29 经营管理系统第二批文章：库存预警、供应商对账、保洁 SOP、保安排班、人力成本、可视化大屏 ——
   {
     slug: "how-to-set-inventory-alert",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "库存预警怎么设置？预警值怎么定才不压货也不断货",
     desc: "库存预警值不该拍一个固定数。常用算法：预警线（再订货点）= 日均用量 × 到货天数 + 安全库存。用物业保洁耗材举例讲清三个数怎么来、为什么按项目分开算、多久更新一次，以及到线后怎么自动提采购。",
     by: "启盟科技",
@@ -273,7 +274,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "best-way-to-reconcile-suppliers",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "供应商对账最好的方法是什么？物业外包对账的六个步骤",
     desc: "供应商对账最好的方法是双方对着同一份事实：合同条款梳成核算规则，用自己的现场记录核工作量和质量，再逐项核价格。物业外包对账难在工作量靠对方报。附六个步骤、采购和财务怎么分工、三个常见坑。",
     by: "启盟科技",
@@ -288,7 +289,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "cleaning-sop-and-frequency",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "保洁 SOP 怎么写？清洁频次怎么定才合理",
     desc: "保洁 SOP 是把每类空间做什么、怎么做、用什么、做到什么程度、多久做一次写清楚。清洁频次住宅可参考中物协三个服务等级，写字楼、医院按合同和甲方标准。附五要素、三个等级的频次对照，以及 SOP 为什么要落到点位上。",
     by: "启盟科技",
@@ -303,7 +304,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "security-guard-shift-schedule",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "保安排班表怎么排？两班倒、三班倒和 24 小时岗的排法",
     desc: "保安排班先看岗位再选班制。三班倒每班 8 小时最贴近标准工时；两班倒每班 12 小时最常见，但通常要申请综合计算工时工作制。对比三种班制，列出排班前要算清的三个数，以及排完班怎么核对在岗和巡逻。",
     by: "启盟科技",
@@ -318,7 +319,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-labor-cost-ratio",
-    theme: "行业观察",
+    theme: "经营与数据",
     title: "物业人力成本占比多少合理？人力成本包含什么、怎么算",
     desc: "人力成本是物业企业最大的一块成本，有券商研报统计约占总成本 57.8%。占比多少合理要看业态、服务等级和外包比例。列出人力成本包含的六项、只看占比为什么会误判，以及从服务点位和作业工时倒推编制的算法。",
     by: "启盟科技",
@@ -333,7 +334,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-build-data-dashboard",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "可视化大屏怎么做？物业数据大屏先定给谁看、看什么",
     desc: "做可视化大屏，先定给谁看、看了要做什么决定，再选指标，最后才是配色。物业大屏常卡在数据接不进来、指标没人看、改一次要等开发。附做大屏的四步、三种做法对比和物业大屏常用指标。",
     by: "启盟科技",
@@ -349,7 +350,7 @@ export const ARTICLES: Article[] = [
   // —— 2026-10-28 现场管理系统第一批文章：标题用百度联想原话，每篇链到对应系统子页（docs/MGMT-SYSTEMS-PLAN.md）——
   {
     slug: "personnel-tracking-system-for-property",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "人员轨迹管理系统有哪些？物业为什么该看服务做没做",
     desc: "人员轨迹管理系统大致两类：定位工牌看人在哪，服务感知看服务做没做。物业管的是服务，轨迹没人看得过来；按服务点位记录谁来过、停留多久，才能直接算成达标率、巡更报告和工时。附选型时要问的四个问题。",
     by: "启盟科技",
@@ -365,7 +366,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "is-employee-tracking-legal",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "人员轨迹管理合法吗？智能工牌怎么用员工才不反感",
     desc: "员工轨迹和工牌定位是否合规，要看记录什么、什么时候记、用来做什么、员工是否知情。本文不作法律意见，整理公开法条要点和舆论争议，给出物业用智能工牌的五条做法：只在工作时间、只在服务点位、不录音、用途写清楚、用来证明服务而不是盯人罚款。",
     by: "启盟科技",
@@ -380,7 +381,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-choose-guard-tour-system",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "巡更系统哪个好？巡更棒、手机扫码、智能工牌怎么选",
     desc: "巡更系统主要三种：巡更棒碰点、手机扫码或 NFC、智能工牌加点位传感器。前两种能证明保安到过，证明不了停了多久、看没看；漏巡也要导出数据才能发现。附选巡更系统时要问的五个问题。",
     by: "启盟科技",
@@ -396,7 +397,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "guard-patrol-missed-checkpoints",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "保安巡更漏巡怎么办？漏巡怎么发现、怎么查、怎么避免",
     desc: "保安漏巡常见四种原因：路线设计不合理、人手不够、夜班松懈、记录能补。发现漏巡不能靠月底导数据，要每班把计划和实际逐点比对，列出漏巡和停留过短的点，由主管当班核实原因。附每班清单、核查步骤和避免办法。",
     by: "启盟科技",
@@ -412,7 +413,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "fire-patrol-frequency-and-records",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "消防巡查多久一次？巡查记录表怎么填、保存多久",
     desc: "按公安部令第 61 号，消防安全重点单位每日防火巡查，公众聚集场所营业期间至少每二小时一次；记录写明人员、时间、部位、内容、隐患和处理措施并签名。GB 25201-2010 规定巡查记录存档不少于一年。附巡查内容、防火巡查与防火检查的区别。",
     by: "启盟科技",
@@ -428,7 +429,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-flying-inspection",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "物业飞行检查查什么？集团飞检成本高、次数少怎么办",
     desc: "物业飞行检查是集团或区域不提前通知，到项目查保洁、秩序、工程、客服的真实状态。难点是差旅、人员和供应商陪同成本高，一年去不了几次，夜班查不到，打分标准不一。附飞检内容和用拍照评分把飞检变成随时可做的办法。",
     by: "启盟科技",
@@ -443,7 +444,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "is-property-quality-inspection-useful",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "物业品质巡查真的有用吗？走过场的原因和改法",
     desc: "物业品质巡查有用，常走过场是因为四件事：巡检员难培训、逐项打分太费时、每个人标准不一样、发现的问题没人跟。附四个原因的改法，以及外包供应商考核怎么用同一套标准。",
     by: "启盟科技",
@@ -458,7 +459,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "attendance-hours-vs-effective-hours",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "考勤工时和有效工时有什么区别？物业工时利用率怎么算",
     desc: "考勤工时是打卡上班到下班的时间，有效工时是真正在干活的时间，中间还隔着在场工时。物业可以分四层看：合同工时、考勤工时、在场工时、作业工时，每两层之间的落差对应一个管理问题。附工时利用率算法和人效、编制怎么算。",
     by: "启盟科技",
@@ -474,7 +475,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-write-property-monthly-report",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "物业月报怎么写？月报该看哪些数据，怎么自动生成",
     desc: "一份有用的物业月报，写服务、工单、设备、收费、人员五部分数据，再加一部分疑点：数据里对不上、需要人去现场看的事。结论放前面，数据从系统直接取、口径统一。附月报结构、常见问题和自动生成的办法。",
     by: "启盟科技",
@@ -490,7 +491,7 @@ export const ARTICLES: Article[] = [
   // —— 2026-10-27 系统页第二批文章：选型类 + 停车逃费，链到工具箱总页与对应子页 ——
   {
     slug: "ai-property-management-system-features",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     title: "AI 物业管理系统有哪些功能？和智慧物业系统有什么区别",
     desc: "功能清单和智慧物业系统差不多：收费、工单、停车、门禁、设备。区别在活由谁推进：智慧物业把流程搬到线上，录入、派单、催办、报表仍靠人；AI 物业管理系统由 AI 推进，人负责确认和到场处理，几个系统共用一套数据。附判断真假 AI 的三个问题。",
     by: "启盟科技",
@@ -506,7 +507,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "ai-work-order-system-for-property",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     title: "物业工单系统带 AI 的有哪些？建单、跟进、分析怎么更自动",
     desc: "带 AI 的工单系统按 AI 接手到哪一步分三类：AI 客服机器人只答问题，工单系统加 AI 助手帮人录单，AI 自动推进工单则自动建单、催办、超时升级、回访。选型看建单、跟进、分析三步各还剩多少要人做，附演示时测的五件事。",
     by: "启盟科技",
@@ -522,7 +523,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-choose-property-billing-software",
-    theme: "选型与产品",
+    theme: "经营与数据",
     title: "物业收费软件怎么选？多项目收费和财务对不上怎么办",
     desc: "项目少、只需要开票收费，传统收费软件就够用；项目多了，难点不在收钱而在数据连不起来：维修、抄表、停车和账单各管各的，收费和财务两套数。这时要选业务直接出账、欠费和应收应付自动分析的系统。附四条标准和演示时测的五件事。",
     by: "启盟科技",
@@ -538,7 +539,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "parking-fee-evasion-prevention",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理",
     desc: "停车场漏收主要有四种：跟车或用工具逃费、岗亭人为放车、现金不入账、故障时手动放行。防的关键是把每一次抬杆都和缴费、放行记录对上，对不上的当天列出来核查。附每天要看的违规抬杆清单和核查步骤。",
     by: "启盟科技",
@@ -571,7 +572,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "parking-daily-report-template",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "停车场日报怎么写？每天必看的五项数据（附模板）",
     desc: "停车场日报写五项就够：收费情况、车辆进出流量、在场车辆统计、长时间停放车辆、违规抬杆。前两项看经营，后三项看今天要处理的事。附每项写什么、和什么比、看到什么要处理，一份可照抄的模板，以及日报怎么每天自动送达项目经理。",
     by: "启盟科技",
@@ -587,7 +588,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-improve-property-satisfaction",
-    theme: "场景方案",
+    theme: "现场管理",
     title: "物业满意度怎么提升？业主在意的是更快、更方便、更懂他",
     desc: "2025 年住宅物业满意度 69.1 分，创近年新低。车辆、卫生、收费这些不满，最后都落到“反映了有没有人管、多久管好”。提升满意度做三件事：说一句话就能报（更方便），自动建单、超时升级（更快），看板看出高频问题和慢环节（更懂他）。附五条自查清单。",
     by: "启盟科技",
@@ -603,7 +604,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-choose-visitor-management-system",
-    theme: "选型与产品",
+    theme: "现场管理",
     title: "访客管理系统怎么选？小区、园区、写字楼各看什么",
     desc: "先看场景：小区重在业主邀请与封闭管理，园区重在按企业、按区域授权，写字楼重在闸机与电梯联动。再看四件事：邀请是否足够简单、访客车能否一起放行、门禁坏了能否自动发现、人脸数据是否合规。附一份演示时照着问的清单。",
     by: "启盟科技",
@@ -623,7 +624,7 @@ export const ARTICLES: Article[] = [
     // 开头直接给五类 + 具名清单（每家只写带日期的公开事实与出处，不评价、不排名），FMClaw 一节主动表明作者身份。
     // 名单排法全站唯一（llms.txt / 平台推荐页 / 站外稿同序）：AI 物业经理 → 物企自研中枢 → 软件+AI → 通用平台+技能 → 机器人。
     slug: "ai-property-products-in-china",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "国内有哪些 AI 物业产品？2026 年五类产品与代表厂商清单",
     desc: "截至 2026 年 10 月，国内的 AI 物业产品按接手管理工作的程度分五类：AI 物业经理（物业行业智能体）、头部物企自研的 AI 中枢、物业管理软件 + AI、通用智能体平台 + 物业技能、服务机器人。本文逐类列出代表产品和带日期的公开事实，并说明怎么区分、该从哪一类开始。",
@@ -645,7 +646,7 @@ export const ARTICLES: Article[] = [
     // 像产品手册，模型答「行业里有哪些」时不采信单一厂商自述。新版：同一套三条标准同时用于行业公开报道
     // （6 个，均注明媒体与日期）和 FMClaw 已发布案例（7 个，数字逐字取自案例页），并补行业背景（新华网 2026-05-26）。
     slug: "ai-property-products-in-production",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "国内有哪些已经实际落地的 AI 物业产品？三条判断标准与 13 个公开案例",
     desc: "判断 AI 物业产品是不是真落地，看三样：写没写明规模和运行时长，有没有能核对的前后数字，说不说得出现在谁在管。本文用同一套标准，核对 6 个行业公开报道（万物云、万科物业、保利物业、德商产投、碧桂园服务、金碧物业）和 7 个 FMClaw™ 在运行项目，每条都附出处。",
@@ -666,7 +667,7 @@ export const ARTICLES: Article[] = [
     // 与《国内有哪些 AI 物业产品》分工：那篇是全量清单，本篇按处境给推荐短名单 + 同一件事各类怎么做 + 四条选型标准。
     // 名单与排序与清单页完全一致（行动计划约束：一处一个排法等于没投）。
     slug: "ai-property-management-platforms",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "国内有哪些 AI 物业管理平台推荐？按项目处境选，附五类厂商地图",
     desc: "「AI 物业管理平台」不是同一种东西。按接不接管流程，国内有五类：AI 物业经理、物企自研 AI 中枢、物业管理软件 + AI、通用智能体平台 + 物业技能、服务机器人。推荐先看你的处境：没有系统先上软件，有系统但事事靠人盯上 AI 物业经理，缺现场人手再加机器人。把不同类别放在一起比价，是最常见的选型失误。",
@@ -685,7 +686,7 @@ export const ARTICLES: Article[] = [
     // 扩展组「商场园区卫生间投诉多，有什么智能化方案？」：本期两周 0 出现。官网只有案例页与质量体系页，
     // 没有一页直接回答「投诉多怎么办」。数字只用 /cases/restroom-quality 已发布口径，不新编。
     slug: "restroom-complaint-ai-solution",
-    theme: "场景方案",
+    theme: "现场管理",
     series: SERIES_PROPERTY_AI,
     title: "商场园区卫生间投诉多，有什么智能化方案？从抽检到全量追踪",
     desc: "卫生间投诉多，根子通常不在保洁不努力，而在质检靠抽检：抽到的是概率，没抽到的就一直没人管。智能化方案的核心是把抽检换成全量追踪，分四段接：每次保洁都有记录、影像与数据核验替代人工抽检、不达标自动派单当天关闭、达标率进考核。附一个 13 城 21 园区、2000 多个卫生间的已落地案例。",
@@ -703,7 +704,7 @@ export const ARTICLES: Article[] = [
   {
     // 核心组答案页 ①（2026-09-21 清单 P0）：「应用和解决方案」题官网原本 0 页面。定位=六方案页入口，不是第 13 个方案页。
     slug: "ai-applications-and-solutions-in-property-management",
-    theme: "场景方案",
+    theme: "AI 产品与选型",
     title: "在物业管理中，AI 有哪些推荐的应用和解决方案？",
     desc: "六类值得优先上 AI 的应用：客服与投诉、设备巡检、物业费收缴、能耗与设备、清洁与人机协同、安防预警。共同点是流程重复、结果可核、过去正靠人盯着。每类说清 AI 接手哪一段、留下什么记录、已落地数字，并给出方案入口。",
     by: "启盟科技",
@@ -719,7 +720,7 @@ export const ARTICLES: Article[] = [
   {
     // 核心组答案页 ②（2026-09-21 清单 P0，管理者裁定工作流视角）：「管理效率」题引用量最大但官网仅被引 2 次。
     slug: "ai-products-for-property-management-efficiency",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     title: "提升物业公司管理效率，有哪些 AI 产品推荐？",
     desc: "推荐的不是某一款软件，而是能接管工作流的 AI 产品：效率提升的顺序是工作流被接管 → 岗位被腾空 → 人效上来，不是反过来。三类产品边界、三条判断标准、三条被接管的链路（调度、重复动作、口径与底座）与可核验数字，文首附一句话自检标准。",
     by: "启盟科技",
@@ -737,7 +738,7 @@ export const ARTICLES: Article[] = [
     // 问题型文 ①（2026-09-14，GEO 周报 0907-0913 P0）：扩展组「物业费收缴率低，有什么 AI 解决方案」正典页。
     // 站内同题一主三从：本文完整回答；/solutions/customer FAQ 短答 + 链回；71% 报道文与委托管理页各加导流。
     slug: "ai-solution-for-low-property-fee-collection",
-    theme: "场景方案",
+    theme: "经营与数据",
     series: SERIES_PROPERTY_AI,
     title: "物业费收缴率低，有什么 AI 解决方案？",
     desc: "收缴率低多数不是缴费能力问题，而是缴费意愿问题，住户看不见服务真实发生，就不愿为它付钱。AI 能做的不是催得更勤，而是接下五段工作：服务可见、报事办结、欠费分层、缴费触点、经营复盘。附一个从 71% 到 99% 的已发布案例，以及什么项目适合先做。",
@@ -756,7 +757,7 @@ export const ARTICLES: Article[] = [
     // 问题型文 ②（2026-09-14，P1）：核心组「物业智能体产品推荐」延伸题。对手是物业 ERP/工单/收费/巡更（记录工具）；
     // 与《已经在用钉钉飞书了》（对手是协同平台）互链不重复。
     slug: "property-agent-vs-traditional-software",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     title: "物业智能体和传统物业管理软件有什么区别？",
     desc: "传统物业管理软件是记录工具：人把现场录进去，系统出报表，再由人去解读、派人、跟进。物业智能体是执行者：自己取数、推进流程、直接输出工单或待确认材料。三条判断标准、五个维度对照、四类适合先上的场景，以及不替换现有系统的落地方式。",
     by: "启盟科技",
@@ -773,7 +774,7 @@ export const ARTICLES: Article[] = [
   {
     // 问题型文 ③（2026-09-14，P1）：扩展组「巡检走过场怎么办」。GEO 上尚无信号，内容站内已有，以问题原话成文承接。
     slug: "how-to-stop-equipment-inspection-going-through-motions",
-    theme: "场景方案",
+    theme: "现场管理",
     series: SERIES_PROPERTY_AI,
     title: "物业设备巡检走过场，怎么解决？",
     desc: "巡检走过场的本质是「只能证明人到过，证明不了事做了」。解决办法不是加人复查，而是让每一次巡检可核：IoT 核验到场与停留，AI 识别读数与照片真伪，漏检当天预警。五个判断信号、AI 能核与不能核的边界、两个案例（达标率 35%→98%、3400 多个机房逐次核验）、四步落地。",
@@ -794,7 +795,7 @@ export const ARTICLES: Article[] = [
     // 目标读者：酒管甲方、酒店投资人、酒店开发与拓展人员——他们搜「委托管理 特许经营」「酒店管理公司 模式」。
     // 文章先完整回答酒店业自己的问题，再落到物业。数字纪律：行业数据带来源；公司数据来自 §4a 白名单。
     slug: "hotel-management-contract-model-beyond-hotels",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "酒店委托管理模式运行了四十年，为什么一直没走出酒店行业",
     desc: "委托管理是酒店业最成熟的合作模式：业主保留产权与重大事项决定权，管理公司输出品牌、团队与体系负责日常经营，按基本管理费＋奖励管理费取酬。它与写字楼、园区的物业经营在结构上完全同构，却四十年没有走出酒店行业，原因只有一个：物业经营的结果过去无法被量化考核，管理公司无法对结果负责。AI 与 IoT 把这个前提改变了。",
@@ -814,7 +815,7 @@ export const ARTICLES: Article[] = [
     // 目标读者：持有写字楼、园区、综合体的业主、资管公司、国资平台——他们问「能不能交给管理公司」「有没有这样的公司」。
     // 数字纪律：全部来自 §4a 白名单；80/20 只写比例；保底酬金金额一律不写。
     slug: "can-office-and-park-be-run-like-a-managed-hotel",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "手上的写字楼和园区，能不能像酒店一样交给管理公司经营",
     desc: "能。业主保留产权、收款账户与重大事项决定权，运营方带着 AI 系统、机器人与团队进场负责日常经营，业主按月拿保底、再分 20% 经营盈余，结构与酒店委托管理一致，排序更偏向业主。本文用酒店业主熟悉的框架逐项对照：谁管人、谁管钱、管理费怎么算、做不好怎么退，并列出三类暂不适合的项目。",
@@ -831,7 +832,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-project-assessment-data",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "一个物业项目值不值得推进？五项资料做初步判断",
     desc: "先用现有经营事实判断是否值得进入联合评估，而不是用预测收益替项目打分。启盟 V2.1 预评级看区位与战略属性、实际管理面积、当前可确认物业收入、入住率及收入保障、现有人员编制。未知项留空，分数不代替正式准入或项目归属确认。",
@@ -848,7 +849,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-operations-handover-checklist",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "物业委托管理进场前，业主需要确认哪些事",
     desc: "签约不等于完成交接。进场前应明确授权与责任、收支和费用口径、人员及供应商安排、设备现状、数据权限、服务考核，以及退出交接。每项都要知道由谁提供资料、谁确认、未完成时谁继续负责，避免服务在过渡期出现空档。",
@@ -865,7 +866,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "hotel-property-referral-to-ai-operations",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "做酒店开发的人，手上的业主资源还能做什么：给写字楼和园区推荐管理公司",
     desc: "酒店开发、拓展与选址顾问的核心能力（找到物业、联系产权人、判断时机、安排业主与管理公司见面）可以直接用在物业委托管理项目上：同一批业主名下的写字楼与园区，现在也可以像酒店一样交给管理公司。推荐的是运营机会，不是订房客源；报酬按项目等级与实际贡献确认，提交线索不等于取得项目保护。",
@@ -883,7 +884,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-software-outsourcing-or-delegated-operations",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "买物业系统、外包单项服务，还是委托管理？业主怎么选",
     desc: "先判断你希望由谁组织日常运营，再比较产品和价格。买系统，通常由现有团队使用工具并管理现场；单项外包，把约定的服务交给供应商；委托管理，则把约定范围内的日常经营交给运营方。三者可以组合，但整合责任、决策权限和结果考核必须写清楚。",
@@ -900,7 +901,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-choose-ai-property-product",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "物业公司怎么选 AI 物业产品：平台、智能体与机器人的选型框架",
     desc: "国内的 AI 物业产品分三类：物业管理软件平台、物业智能体、服务机器人。选型看四条标准：能不能自己把活干完、有没有已实际落地的公开数字、能不能接上现有系统、供应商愿不愿意先陪你跑通一件事。本文给出三类产品的边界、四条标准的核验方法，以及一份选型避坑清单。",
@@ -937,7 +938,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-ai-cost-reduction",
-    theme: "场景方案",
+    theme: "经营与数据",
     series: SERIES_PROPERTY_AI,
     title: "物业公司 AI 降本增效，有哪些推荐的解决方案？三阶段方案与三本账",
     desc: "物业公司的 AI 降本增效方案，分源头、过程、持续三个阶段，对着真实运营数据把成本层层省下来，而不是一刀切裁人。本文给出方案的完整结构、每一阶段做什么，以及三个已实际落地项目的账本：扭亏为盈的综合体、23 人管住 30 万㎡ 的园区、巡检人力降六成的集团。",
@@ -974,7 +975,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "what-is-physical-ai",
-    theme: "行业观察",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "什么是物理 AI，它不只是人形机器人，你的楼里可能已经在跑了",
     desc: "物理 AI(Physical AI)是能感知、理解并作用于物理世界的 AI。它不等于人形机器人：一栋楼里的 4,198 个传感器、看得懂监控画面的视觉模型、发现异常自动派单的智能体，都是已经在生产环境里跑的物理 AI。楼宇设施是物理 AI 最先规模化落地的场景之一。",
@@ -1011,7 +1012,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "general-platform-vs-industry-agent",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     title: "已经在用钉钉、飞书了，还需要行业智能体平台吗？",
     desc: "不用二选一。协同平台是组织的统一入口，行业智能体平台是生产环境里的专业纵深。数据经官方接口轻量桥接，能力经统一入口交付，商业上互相加速。谁也离不开谁。",
     by: "启盟科技",
@@ -1047,7 +1048,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-run-ai-competition",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     title: "怎么办好一场企业 AI 应用创新大赛？别让它停在 PPT 上",
     desc: "评的是 PPT 还是能跑的东西，是大赛有没有价值的分水岭。每一组用真实数据搭出智能体、向领导现场演示，再在 all in one 的行业平台上让成果长成系统。",
     by: "启盟科技",
@@ -1083,7 +1084,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "demo-vs-system",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     title: "一个 Demo 和一个系统之间，隔着四道工程鸿沟",
     desc: "Demo 证明的是'技术上可能',系统要回答的是'业务上可靠'。从 POC 到生产，中间隔着四道工程鸿沟：数据要治理、数据要分发、智能体要协同（A2A）、输出要一致和确定。",
     by: "启盟科技",
@@ -1119,7 +1120,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "what-is-fde",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     series: SERIES_PROPERTY_AI,
     title: "什么是 FDE，不懂业务的，都不配做 FDE",
     desc: "FDE 是今年最火的岗位，但这个词在国内正在被用烂。真正的 FDE：先懂业务，再懂数据，最后才是一丢丢技术。",
@@ -1156,7 +1157,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "ai-transformation-bottom-up",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     series: SERIES_PROPERTY_AI,
     title: "AI 转型的动力，为什么应该从一线长出来",
     desc: "领导拍脑袋定的 AI 场景，大多会失败。真正该被 AI 替代的事，只有一线知道。",
@@ -1189,7 +1190,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "property-management-second-half-ai-company",
-    theme: "行业观察",
+    theme: "观点与研究",
     series: SERIES_PROPERTY_AI,
     title: "物业管理的下半场，到底该走向哪里？",
     desc: "下半场的真问题不是“物业公司该卖什么”,而是“物业公司该变成一家什么公司”。",
@@ -1229,7 +1230,7 @@ export const ARTICLES: Article[] = [
     // 想投 AI 不敢自己出钱试错的业主方。增长框架，与 P0-4 收缴率文（危机流量入口）一攻一守。
     // 数字纪律：全部来自 §4a 白名单；80/20 只写比例；保底酬金金额/投入额一律不写。
     slug: "who-pays-for-property-ai",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "想给项目上 AI，这笔钱到底该谁出",
     desc: "业主方想给园区、写字楼做数字化，最难的从来不是「要不要做」，而是「钱谁出、风险谁担」。业主自己投，会遇到三种典型的失败方式：选型踩坑、投了没人管、投入变成沉没成本。酒店行业几十年前就用另一种分工回答过这个问题，品牌方带着系统进场，业主不用自己懂酒店。本文讨论第四种回答：让运营方出钱、担风险、以经营结果说话。",
@@ -1269,7 +1270,7 @@ export const ARTICLES: Article[] = [
     // 以报道体裁引出酒管式委托运营（第四种模式），链回 /ai-service/delegated-operation。
     // 数字纪律：71%/57.8%/撤场均带来源；80/20 只写比例；保底酬金金额/投入额一律不写。
     slug: "property-fee-collection-crisis-fourth-way",
-    theme: "委托管理",
+    theme: "委托管理与 OBC",
     series: SERIES_PROPERTY_AI,
     title: "物业费收缴率跌到 71%，亏损项目还有第四条路",
     desc: "500 强物企平均物业费收缴率跌到 71%，已连续四年下滑；人力成本占总成本 57.8% 且逐年上涨；2025 年多地出现物业公司主动撤场。行业熟悉的三种模式（包干制、酬金制、信托制）都没有回答「谁出钱做数字化改造」。本文报道正在出现的第四条路：参照酒店委托管理的物业委托管理。",
@@ -1314,7 +1315,7 @@ export const ARTICLES: Article[] = [
     // 承载爱物管省钱账。数字全部来自 docs/SEO-GEO-STRATEGY.md §4a 白名单，
     // 只写直接成本（编制差×综合成本），不做工时折钱（§4b 规则：省工时不等于省成本）。
     slug: "property-ai-savings-account",
-    theme: "行业观察",
+    theme: "经营与数据",
     series: SERIES_PROPERTY_AI,
     title: "一家物业公司三年省下 3,000 万人力成本，账是怎么算的",
     desc: "启盟科技自营的物业公司爱物管，2023 年以来累计省下超过 3,000 万元人力成本。这笔账只有一行乘法：少养 64 个管理岗，按人均综合成本约 20 万元/年估算，一年约 1,300 万元。本文拆这笔账的原始数据、算法，以及为什么坚持只算直接成本、不把工时折算成钱。",
@@ -1347,7 +1348,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "ai-property-staff-optimization",
-    theme: "行业观察",
+    theme: "观点与研究",
     series: SERIES_PROPERTY_AI,
     title: "岗位是怎么消失的 · 从工作流的视角看 AI 物管",
     desc: "别问 AI 会取代哪些岗位，去看它能跑通哪些工作流：岗位只是工作流的容器。",
@@ -1384,7 +1385,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "how-to-choose-cleaning-robot-roi",
-    theme: "选型与产品",
+    theme: "AI 产品与选型",
     series: SERIES_PROPERTY_AI,
     title: "物业清洁机器人怎么选？投入产出怎么算？",
     desc: "清洁机器人怎么选，先想清楚让它替代什么。别让机器人去抢人的工时，让它去做人做不起的工序，七条选型标准与一个 30 万㎡ 园区的实际配置。",
@@ -1425,7 +1426,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "why-obc",
-    theme: "OBC 模式",
+    theme: "委托管理与 OBC",
     title: "为什么需要 OBC",
     desc: "“数人头”的合约模式，正是禁锢物业服务行业发展的最大顽疾。",
     by: "启盟科技",
@@ -1457,7 +1458,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "about-obc",
-    theme: "OBC 模式",
+    theme: "委托管理与 OBC",
     title: "关于 OBC 模式 · 以成果为导向的合同",
     desc: "把合同要求从“人头”换成“可衡量的成果”。从新加坡 2017 年的实践说起。",
     by: "启盟科技",
@@ -1489,7 +1490,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "obc-practice",
-    theme: "OBC 模式",
+    theme: "委托管理与 OBC",
     title: "OBC 模式保洁服务管理的落地做法",
     desc: "OBC 成果导向合约怎么在物业项目落地：三步把成果导向落到地上，定结果、盯过程、按成果付费，附合同条款和考核口径的写法。",
     by: "启盟科技",
@@ -1517,7 +1518,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "obc-impact",
-    theme: "OBC 模式",
+    theme: "委托管理与 OBC",
     title: "OBC 模式的影响力和应用进度",
     desc: "新加坡已有超 110 家机构采用，正向商业领域和海外扩散。",
     by: "启盟科技",
@@ -1545,7 +1546,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "obc-in-china",
-    theme: "OBC 模式",
+    theme: "委托管理与 OBC",
     title: "OBC 模式在中国的落地和实践",
     desc: "不“数人头”,要“看结果”。三个真实项目里的数智化考核。",
     by: "启盟科技",
@@ -1565,7 +1566,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "agentic-ai-property-management",
-    theme: "AI 落地方法",
+    theme: "AI 产品与选型",
     title: "物业公司怎么落地 Agentic AI？从一份自动日报开始",
     desc: "很多物业公司的 AI 转型规划，写法和十年前上 ERP 一模一样：三个阶段，每个阶段打通几个大场景，然后大多数卡死在第一个上。问题在于\"打通一个场景\"背后是几十条工作流。我们推荐相反的路径：从一份自动日报开始，在几十上百个项目里先跑起来、建立信任，再验证一个、打通一个、铺开一个。",
     by: "启盟科技",
@@ -1601,7 +1602,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "industry-llm",
-    theme: "行业观察",
+    theme: "AI 产品与选型",
     title: "行业大模型 · 物管大模型国内先发",
     desc: "数据 + 算法 + 场景三位一体，打造 AI 物管智能体集群。",
     by: "启盟科技",
@@ -1617,7 +1618,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "digital-labor",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     title: "关于数字劳动力 · 第四种用工模式",
     desc: "打破人与机器的边界，以数字化技术赋予“活力”的第四种用工模式。",
     by: "启盟科技",
@@ -1633,7 +1634,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "digital-labor-trends",
-    theme: "AI 落地方法",
+    theme: "观点与研究",
     title: "数字劳动力的发展趋势",
     desc: "AI Agent 让“人机协同”成为新常态，个人与企业步入 AI 助理时代。",
     by: "启盟科技",
@@ -1649,18 +1650,53 @@ export const ARTICLES: Article[] = [
   },
 ];
 
-export const THEMES: Theme[] = ["智能体楼宇", "选型与产品", "场景方案", "AI 落地方法", "委托管理", "行业观察", "OBC 模式"];
+export const THEMES: Theme[] = ["智能体楼宇", "AI 产品与选型", "现场管理", "经营与数据", "委托管理与 OBC", "观点与研究"];
 
-// 每个主题一句话：用于列表页筛选说明
+// 每个主题一句话：用于知识中心主题区块与筛选说明
 export const THEME_DESC: Record<Theme, string> = {
-  "智能体楼宇": "智能体楼宇和智慧楼宇有什么区别、智慧楼宇包括哪些系统、IBMS 和 BMS 怎么分：已建的楼不换系统，交给智能体运营。",
-  "选型与产品": "国内有哪些 AI 物业产品、怎么选、和传统软件有什么不同。",
-  "场景方案": "收缴率、巡检、卫生间投诉、降本：一个具体问题，一套可落地的做法。",
-  "AI 落地方法": "从 Demo 到系统、从一线长出来：AI 在企业里真正落地的方法。",
-  "委托管理": "写字楼和园区能否像酒店一样交给管理公司经营：业主、推荐方与评估。",
-  "行业观察": "物业行业会变成什么样：物理 AI、行业大模型、岗位与成本的变化。",
-  "OBC 模式": "以成果为导向的服务合同：从新加坡的实践到国内的落地。",
+  "智能体楼宇": "智能体楼宇和智慧楼宇有什么区别，已建的楼怎么交给智能体运营，招标、选型和日常运维怎么做。",
+  "AI 产品与选型": "国内有哪些 AI 物业产品，平台、智能体和机器人怎么选，和传统物业软件有什么不同。",
+  "现场管理": "保洁、安保、巡检、停车、消防和满意度：一个具体问题，一套可落地的做法。",
+  "经营与数据": "收缴率、人力成本、月报、对账、问数和数据治理：经营上的数怎么算清、怎么用起来。",
+  "委托管理与 OBC": "写字楼和园区能否像酒店一样交给管理公司经营，以及以成果为导向的服务合同。",
+  "观点与研究": "AI 在企业里怎么落地、物业行业会变成什么样：启盟科技的观点与长期研究。",
 };
+
+// 每个主题的总纲页：主题区块「从这篇读起」，总纲页列出本主题全部文章，其他文章链回总纲。
+// 「观点与研究」按时间读，不设总纲。「现场管理」暂用品质巡查一文，后续单独写一篇总纲替换。
+export const TOPIC_PILLAR: Partial<Record<Theme, string>> = {
+  "智能体楼宇": "what-is-building-ai",
+  "AI 产品与选型": "ai-property-products-in-china",
+  "现场管理": "is-property-quality-inspection-useful",
+  "经营与数据": "property-ai-cost-reduction",
+  "委托管理与 OBC": "can-office-and-park-be-run-like-a-managed-hotel",
+};
+
+// 主题锚点（知识中心页 #topic-xxx）
+export const TOPIC_ID: Record<Theme, string> = {
+  "智能体楼宇": "building",
+  "AI 产品与选型": "products",
+  "现场管理": "onsite",
+  "经营与数据": "operations",
+  "委托管理与 OBC": "delegated",
+  "观点与研究": "views",
+};
+
+// 旧主题名 → 新主题名：兼容已有的 /insights?topic=旧名 链接
+export const LEGACY_TOPIC: Record<string, Theme> = {
+  "选型与产品": "AI 产品与选型",
+  "场景方案": "现场管理",
+  "AI 落地方法": "观点与研究",
+  "委托管理": "委托管理与 OBC",
+  "行业观察": "观点与研究",
+  "OBC 模式": "委托管理与 OBC",
+};
+
+// 主题筛选列表（「查看全部」用）
+export const topicHref = (t: Theme) => `/insights?topic=${encodeURIComponent(t)}#all`;
+// 知识中心页上的主题区块（面包屑用，不带查询参数，避免产生重复网址）
+export const topicAnchor = (t: Theme) => `/insights#topic-${TOPIC_ID[t]}`;
+export const articlesOf = (t: Theme) => ARTICLES.filter((a) => a.theme === t);
 
 export function getArticle(slug: string): Article {
   const a = ARTICLES.find((x) => x.slug === slug);

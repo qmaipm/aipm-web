@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "smart-building-ai-retrofit-plan";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "智慧楼宇改造方案怎么写？已建的楼交给智能体运营的五个步骤 · 行业研究 | 启盟科技",
+  title: "智慧楼宇改造方案怎么写？已建的楼交给智能体运营的五个步骤 | 启盟科技",
   description:
     "已建智慧楼宇交给智能体运营，不需要换系统，也不用再立一个工程。改造方案按五步写：盘点已建系统和厂商、确认只读接入与数据授权、找出靠人巡检的盲点并加装传感器、把告警处置写成工作流、按部门定好谁用什么。本文给出每一步要准备的材料、三个部门各自要回答的问题，以及一座省级公共文化场馆 9 周上线的实际节奏。",
 });

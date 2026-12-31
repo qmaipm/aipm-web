@@ -2,7 +2,7 @@ import Link from "next/link";
 import "./article.css";
 import JsonLd from "@/components/JsonLd";
 import { FMCLAW_URL } from "@/lib/nav";
-import { getArticle, getRecommended } from "./articles";
+import { getArticle, getRecommended, articlesOf, topicAnchor, TOPIC_PILLAR } from "./articles";
 
 const SITE_URL = process.env.SITE_URL || "https://www.aipm.cn";
 
@@ -588,6 +588,11 @@ export default function ArticleShell({
   const recs = getRecommended(slug, 3);
   const trades = TRADE_LINKS[slug] || [];
   const pageUrl = `${SITE_URL}/insights/${a.slug}`;
+  // 主题总纲：非总纲文章在正文前给「本主题从这篇读起」；总纲文章在文末列出本主题全部文章（双向内链）
+  const pillarSlug = TOPIC_PILLAR[a.theme];
+  const pillar = pillarSlug && pillarSlug !== a.slug ? getArticle(pillarSlug) : null;
+  const isPillar = pillarSlug === a.slug;
+  const siblings = isPillar ? articlesOf(a.theme).filter((x) => x.slug !== a.slug) : [];
 
   // 结构化数据：Article(+ FAQPage，若有 faq)——供搜索引擎与 AI 生成引擎解析/引用
   const articleLd = {
@@ -614,14 +619,16 @@ export default function ArticleShell({
       ? { isPartOf: { "@type": "CreativeWorkSeries", name: a.series, url: `${SITE_URL}/insights` } }
       : {}),
   };
-  // 面包屑：帮搜索/AI 引擎理解页面在站点内的层级（与页面上的面包屑 UI 对应）
+  // 面包屑：帮搜索/AI 引擎理解页面在站点内的层级（与页面上的面包屑 UI 对应）。
+  // 主题层用 ?topic= 网址（不用 #锚点，避免与第 2 层被当成同一网址）；/insights 的 canonical 仍指向自身。
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "首页", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "行业研究", item: `${SITE_URL}/insights` },
-      { "@type": "ListItem", position: 3, name: a.title, item: pageUrl },
+      { "@type": "ListItem", position: 2, name: "知识中心", item: `${SITE_URL}/insights` },
+      { "@type": "ListItem", position: 3, name: a.theme, item: `${SITE_URL}/insights?topic=${encodeURIComponent(a.theme)}` },
+      { "@type": "ListItem", position: 4, name: a.title, item: pageUrl },
     ],
   };
   const faqLd = a.faq?.length
@@ -644,7 +651,7 @@ export default function ArticleShell({
         <div className="isd-grid" aria-hidden="true" />
         <div className="wrap isd-hero-top">
           <div className="isd-crumb">
-            <Link href="/insights">行业研究</Link> / <Link href={`/insights?topic=${encodeURIComponent(a.theme)}#all`}>{a.theme}</Link>
+            <Link href="/insights">知识中心</Link> / <Link href={topicAnchor(a.theme)}>{a.theme}</Link>
           </div>
           <span className="isd-eyebrow">{a.theme}</span>
           <h1 className="isd-h1">{a.title}</h1>
@@ -662,6 +669,11 @@ export default function ArticleShell({
               <span className="k">结论</span>
               <p>{a.desc}</p>
             </div>
+            {pillar ? (
+              <p className="isd-pillar">
+                <span className="k">{a.theme}</span>本主题从这篇读起：<Link href={`/insights/${pillar.slug}`}>{pillar.title}</Link>
+              </p>
+            ) : null}
             {children}
           </article>
         </div>
@@ -680,6 +692,20 @@ export default function ArticleShell({
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 总纲页：本主题全部文章 */}
+      {isPillar && siblings.length > 0 ? (
+        <section className="isd-topic">
+          <div className="wrap">
+            <span className="isd-eyebrow reveal">{a.theme} · 本主题全部文章</span>
+            <ul className="isd-topic-list">
+              {siblings.map((x) => (
+                <li key={x.slug}><Link href={`/insights/${x.slug}`}>{x.title}</Link></li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

@@ -3,7 +3,7 @@ import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
 
 export const metadata = articleMetadata("demo-vs-system", {
-  title: "一个 Demo 和一个系统之间，隔着四道工程鸿沟 · 行业研究 | 启盟科技",
+  title: "一个 Demo 和一个系统之间，隔着四道工程鸿沟 | 启盟科技",
   description:
     "Demo 好搭，系统难做。大量企业 AI 项目卡在从 POC 到生产的最后一公里，中间隔着四道工程鸿沟：数据治理、数据分发、智能体协同（A2A）、输出一致与确定。B 端应用里同一笔账算两次结果必须一样，这是行业级平台的价值所在。",
 });

@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "parking-fee-evasion-prevention";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理 · 行业研究 | 启盟科技",
+  title: "停车场逃费怎么防？违规抬杆怎么发现、怎么处理 | 启盟科技",
   description:
     "停车场漏收主要有四种：车辆跟车或用工具逃费、岗亭人为抬杆放车、现金收费不入账、系统故障时手动放行。防的关键是把每一次抬杆都和缴费、放行记录对上，对不上的当天列出来核查。本文给出四类漏收的识别方法、每天要看的一张清单，以及发现之后怎么核查、怎么留证据。",
 });

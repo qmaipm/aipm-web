@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-do-property-ask-data";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业智能问数怎么做？采购前先问清数据、口径、权限和来源四件事 · 行业研究 | 启盟科技",
+  title: "物业智能问数怎么做？采购前先问清数据、口径、权限和来源四件事 | 启盟科技",
   description:
     "物业集团采购智能问数，先问清四件事：数据从哪接，口径谁来定，权限怎么设，答案带不带来源和覆盖范围。本文给出每件事的验收问法，并附一家百强物业集团的做法。",
 });

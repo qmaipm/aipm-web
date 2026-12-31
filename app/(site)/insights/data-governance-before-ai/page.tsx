@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "data-governance-before-ai";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业公司要先做完数据治理，才能上 AI 吗？先治理再用与边用边治 · 行业研究 | 启盟科技",
+  title: "物业公司要先做完数据治理，才能上 AI 吗？先治理再用与边用边治 | 启盟科技",
   description:
     "不必先做完。行业常见路线是先标准、再系统、后智能，治理周期常以年计，难在做治理的人不懂物业业务、懂业务的岗位不参与治理。边用边治是先把数据接进行业数据本体用起来，口径冲突在使用中暴露，当场改定义，一处改、处处生效；权限、集团核心口径、调整记录三件事第一天定好。",
 });

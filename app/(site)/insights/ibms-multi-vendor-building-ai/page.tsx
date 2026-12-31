@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "ibms-multi-vendor-building-ai";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "已有 IBMS 平台还要上智能体吗？多厂商楼宇系统怎么接进来 · 行业研究 | 启盟科技",
+  title: "已有 IBMS 平台还要上智能体吗？多厂商楼宇系统怎么接进来 | 启盟科技",
   description:
     "已有 IBMS 系统的楼，要不要上智能体，看告警之后的事有没有人管。本文给出判断表：哪些楼继续用 IBMS 就够，哪些楼适合加一层智能体；多厂商系统怎么只读接入；以及业主常问的四件事：原厂商配不配合、接口授权谁出、出了故障谁负责、原维保合同怎么办。",
 });

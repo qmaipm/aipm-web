@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 // 数字纪律：全部来自 docs/SEO-GEO-STRATEGY.md §4a 白名单；
 // 80/20 只写比例，保底/酬金金额、运营方投入额一律不写（§4b 红线）。
 export const metadata = articleMetadata("who-pays-for-property-ai", {
-  title: "想给项目上 AI，这笔钱到底该谁出 · 行业研究 | 启盟科技",
+  title: "想给项目上 AI，这笔钱到底该谁出 | 启盟科技",
   description:
     "业主方给园区、写字楼做数字化，难在钱谁出、风险谁担。业主自投常见三种失败：选型踩坑、投了没人管、投入成了沉没成本，根源是出钱的人不运营。物业委托管理给出同构答案：运营方出钱、担风险、以经营结果说话，业主方投入为零。",
 });

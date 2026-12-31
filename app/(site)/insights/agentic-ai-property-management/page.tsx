@@ -3,7 +3,7 @@ import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
 
 export const metadata = articleMetadata("agentic-ai-property-management", {
-  title: "物业公司怎么落地 Agentic AI？从一份自动日报开始 · 行业研究 | 启盟科技",
+  title: "物业公司怎么落地 Agentic AI？从一份自动日报开始 | 启盟科技",
   description:
     "物业公司的 AI 转型，不必照十年前上 ERP 的三阶段规划来写。我们推荐的路径相反：从一份自动日报这样的小场景开始，在几十上百个项目里先跑起来、建立信任，再用 Demo Day 验证下一个场景，几年从 3 个小场景推进到 20 个。",
 });

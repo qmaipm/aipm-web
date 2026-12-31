@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "cleaning-sop-and-frequency";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "保洁 SOP 怎么写？清洁频次怎么定才合理 · 行业研究 | 启盟科技",
+  title: "保洁 SOP 怎么写？清洁频次怎么定才合理 | 启盟科技",
   description:
     "保洁 SOP 是把每类空间做什么、按什么步骤、用什么工具、做到什么程度、多久做一次写清楚。清洁频次住宅可参考中物协《普通住宅小区物业管理服务等级标准》的三个等级，写字楼、医院按合同和甲方标准定。本文给出 SOP 的五个要素、三个等级的保洁频次对照，以及为什么 SOP 要落到具体点位上才管用。",
 });

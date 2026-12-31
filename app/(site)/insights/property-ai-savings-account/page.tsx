@@ -6,7 +6,7 @@ import { articleMetadata } from "../articles";
 // 数字纪律：全部来自 docs/SEO-GEO-STRATEGY.md §4a 白名单，逐字一致；
 // 只写直接成本（编制差 × 综合成本），不做工时折钱（§4b：省工时不等于省成本）。
 export const metadata = articleMetadata("property-ai-savings-account", {
-  title: "一家物业公司三年省下 3,000 万人力成本，账是怎么算的 · 行业研究 | 启盟科技",
+  title: "一家物业公司三年省下 3,000 万人力成本，账是怎么算的 | 启盟科技",
   description:
     "启盟科技自营物业公司爱物管 2023 年以来累计省下超过 3,000 万元人力成本：少养 64 个管理岗，按人均综合成本约 20 万元/年估算，一年约 1,300 万元。本文拆这笔账的原始数据与算法，并说明为什么只算直接成本、不把节省的工时折算成钱。",
 });

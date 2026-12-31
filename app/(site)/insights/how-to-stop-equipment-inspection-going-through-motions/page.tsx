@@ -6,7 +6,7 @@ import { articleMetadata } from "../articles";
 // 结构：怎么判断是不是走过场 → AI 能核什么/不能核什么 → 两个案例的结果程度 → 落地步骤。
 // 数字仅用已发布案例页：到岗率 99%、达标率 35%→98%、读数识别 99%+、3400 多个机房、200 多人团队。
 export const metadata = articleMetadata("how-to-stop-equipment-inspection-going-through-motions", {
-  title: "物业设备巡检走过场，怎么解决？ · 行业研究 | 启盟科技",
+  title: "物业设备巡检走过场，怎么解决？ | 启盟科技",
   description:
     "物业设备巡检走过场，是只能证明人到过、证明不了事做了。解决办法是让每次巡检结果可核：IoT 核验人是否到了设备旁、停留多久，AI 识别照片里的读数与状态，漏检当天预警。附五个判断信号、两个案例（达标率 35%→98%）和四步落地方法。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "what-is-property-data-ontology";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "什么是物业数据本体？和数据中台、主数据有什么区别 · 行业研究 | 启盟科技",
+  title: "什么是物业数据本体？和数据中台、主数据有什么区别 | 启盟科技",
   description:
     "物业数据本体，是把物业的业务统一定义成机器读得懂的一层：项目、空间、设备、人员、工单、合同、费用这些对象，它们的关系、指标口径、服务标准和权限。数据中台管数据怎么存、怎么加工，主数据管基础数据一致，本体管数据是什么意思、怎么算。有了它，AI 才能跨系统推进一整条管理流程。",
 });

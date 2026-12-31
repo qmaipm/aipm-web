@@ -4,7 +4,7 @@ import SubscribeForm from "../../_components/SubscribeForm";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata("/insights/detail", {
-  title: "自建 Agent 平台的四道墙 · 行业研究 | 启盟科技",
+  title: "自建 Agent 平台的四道墙 | 启盟科技",
   description:
     "自己搭一个 Agent 平台，会先后撞上四堵墙：模型墙、工程墙、数据墙、时间墙。这篇文章把它们一一拆开。",
 });
@@ -16,7 +16,7 @@ export default function Page() {
       <section className="phero">
         <div className="hero-mesh"></div>
         <div className="wrap">
-          <div className="crumb reveal"><Link href="/insights">行业研究</Link> / 原理与架构</div>
+          <div className="crumb reveal"><Link href="/insights">知识中心</Link> / 原理与架构</div>
           <span className="eyebrow reveal">原理与架构</span>
           <h1 className="reveal" style={{ marginTop: "20px" }}>自建 Agent 平台的四道墙</h1>
           <div className="artmeta reveal">潘晓良 · 2026 · 05 · 06 · 12 分钟阅读 · 技术工程</div>

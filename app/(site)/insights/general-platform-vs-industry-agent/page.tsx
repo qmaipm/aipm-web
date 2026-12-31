@@ -3,7 +3,7 @@ import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
 
 export const metadata = articleMetadata("general-platform-vs-industry-agent", {
-  title: "已经在用钉钉、飞书了，还需要行业智能体平台吗？· 行业研究 | 启盟科技",
+  title: "已经在用钉钉、飞书了，还需要行业智能体平台吗？ | 启盟科技",
   description:
     "很多物业与设施管理企业已经在组织内选定了钉钉、飞书或企业微信，再评估行业 AI 平台时的第一个疑问是：会不会冲突、会不会重复建设？答案是不用二选一。协同平台是组织的统一入口，行业智能体平台是生产环境里的专业纵深；数据经平台官方接口轻量桥接，能力经统一入口交付，商业上互相加速：谁也离不开谁。",
 });

@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-write-property-monthly-report";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业月报怎么写？月报该看哪些数据，怎么自动生成 · 行业研究 | 启盟科技",
+  title: "物业月报怎么写？月报该看哪些数据，怎么自动生成 | 启盟科技",
   description:
     "一份有用的物业月报，写服务、工单、设备、收费、人员五部分数据，再加一部分疑点：数据里对不上、需要人去现场看的事。结论放前面，数据从系统直接取，口径统一。本文给出月报结构、每部分写什么、常见的三个问题，以及怎么让月报按时自动生成。",
 });

@@ -89,6 +89,9 @@
   **英文名规则（2026-12-30）**：英文只作标注，写「智能体楼宇（Agentic Building）」或「智能体楼宇 · Agentic Building」，伙伴计划写「Agentic Building Partner」，不单独使用英文。
   改名原因：Building AI 被 GitHub 开源项目 BuildingAI（通用智能体开发平台）占用，AI 引擎单问时常转向它；英文里「building AI」又是「构建 AI」。Agentic Building 与中文逐字对应，海外楼宇行业已用 agentic building operations 指同一件事。
   旧名「Building AI」只允许出现在过渡说明「曾用英文名 Building AI」里（定义文正文与问答、llms.txt 方案条目各一处），其他对外文案出现即报错（`scripts/banned-words.mjs` 已加检查）。网址里的 building-ai（如 /insights/what-is-building-ai）不改：改网址丢收录和引用。
+- **栏目叫「知识中心」，不叫「行业研究」**（2026-12-31 管理者确认）。网址 `/insights` 不变；菜单叫「案例与知识」（客户案例 / 知识中心），不用「资源」这类直译词。
+  新文章的 theme 只能取六个之一：智能体楼宇 / AI 产品与选型 / 现场管理 / 经营与数据 / 委托管理与 OBC / 观点与研究；「观点与研究」只放观点文，问答类不进。
+  文章页 metadata 标题不加栏目后缀，写成「问题标题 | 启盟科技」。主题总纲在 `articles.ts` 的 `TOPIC_PILLAR`，换总纲只改这一处。
 - **渠道安全的 wording**（2026-12-07 管理者裁定，智慧楼宇专项沉淀，验收见 `docs/GEO-1207-SMART-BUILDING-ACCEPTANCE.md`）。
   原话：「不要写远低于市场报价，你要从渠道管理和未来销售的角度去思考这些 wording。」
   1. **不写价格对比**：远低于市场报价、性价比高、比同类便宜都不写。报价权在伙伴，官网写低价会压伙伴利润、锁死未来定价。

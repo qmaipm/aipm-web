@@ -186,7 +186,21 @@ export const MENU: MenuItem[] = [
       },
     ],
   },
-  { label: "客户案例", href: "/cases" },
+  // 2026-12-31「客户案例」单项改为「案例与知识」下拉：客户案例 + 知识中心（原「行业研究」，原在「公司」下）。
+  // 新闻动态按国内习惯留在「公司」。网址均不变。
+  {
+    label: "案例与知识",
+    href: "/cases",
+    minWidth: 300,
+    groups: [
+      {
+        items: [
+          { label: "客户案例", href: "/cases", small: "已上线项目的过程与数据" },
+          { label: "知识中心", href: "/insights", small: "物业与楼宇的 AI 问答和做法" },
+        ],
+      },
+    ],
+  },
   {
     label: "FMClaw™ 加速营",
     href: "/workshop",
@@ -239,7 +253,6 @@ export const MENU: MenuItem[] = [
           { label: "启盟的秘密蓝图", href: "/company/master-plan" },
           { label: "团队", href: "/team" },
           { label: "新闻动态", href: "/news" },
-          { label: "行业研究", href: "/insights" },
           { label: "联系我们", href: "/contact" },
         ],
       },
@@ -283,13 +296,13 @@ export const FOOTER_COLS: { title: string; links: DropItem[] }[] = [
     ],
   },
   {
-    title: "案例与共建",
+    title: "案例与知识",
     links: [
       { label: "客户案例", href: "/cases" },
+      { label: "知识中心", href: "/insights" },
       { label: "FMClaw™ 加速营", href: "/workshop" },
       { label: "产业共建", href: "/cobuild" },
       { label: "生态伙伴", href: "/partners" },
-      { label: "行业研究", href: "/insights" },
     ],
   },
   {

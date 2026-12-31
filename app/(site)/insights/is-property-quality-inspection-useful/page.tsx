@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "is-property-quality-inspection-useful";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业品质巡查真的有用吗？走过场的原因和改法 · 行业研究 | 启盟科技",
+  title: "物业品质巡查真的有用吗？走过场的原因和改法 | 启盟科技",
   description:
     "物业品质巡查本身有用，常走过场是因为四件事：打分项太多、巡检员难培训；逐项打分太费时，只能抽查一小部分；每个人标准不一样，分数不服众；发现的问题没人跟、责任说不清。本文拆解这四个原因，给出让巡查真正起作用的改法，以及外包供应商考核怎么用同一套标准。",
 });

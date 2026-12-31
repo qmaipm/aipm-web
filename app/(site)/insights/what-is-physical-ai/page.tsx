@@ -3,7 +3,7 @@ import ArticleShell, { Figure } from "../_ArticleShell";
 import { articleMetadata } from "../articles";
 
 export const metadata = articleMetadata("what-is-physical-ai", {
-  title: "什么是物理 AI(Physical AI)？定义、与 IoT 的区别、已落地场景 · 行业研究 | 启盟科技",
+  title: "什么是物理 AI(Physical AI)？定义、与 IoT 的区别、已落地场景 | 启盟科技",
   description:
     "物理 AI（Physical AI）是能感知、理解并作用于物理世界的 AI 系统。它不等于人形机器人：楼里的传感器、看得懂监控画面的视觉模型、3 分钟内派人到场的智能体，都是在生产环境里运行的物理 AI。附可引用的定义、与 IoT 的边界和楼宇案例。",
 });

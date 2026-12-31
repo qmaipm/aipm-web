@@ -9,7 +9,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "building-alarm-auto-dispatch";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "楼宇告警太多人看不过来？告警自动派单的做法和关单标准 · 行业研究 | 启盟科技",
+  title: "楼宇告警太多人看不过来？告警自动派单的做法和关单标准 | 启盟科技",
   description:
     "楼宇告警看不过来，办法是让智能体先判断、再派单。本文讲清智慧楼宇运维方案里要先写的一段：告警分三档，派单规则写四个要素，关单看数据恢复。另附一座省级公共文化场馆和一个园区的做法。",
 });

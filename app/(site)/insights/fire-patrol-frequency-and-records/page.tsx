@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "fire-patrol-frequency-and-records";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "消防巡查多久一次？巡查记录表怎么填、保存多久 · 行业研究 | 启盟科技",
+  title: "消防巡查多久一次？巡查记录表怎么填、保存多久 | 启盟科技",
   description:
     "按公安部令第 61 号，消防安全重点单位要每日防火巡查，公众聚集场所营业期间至少每二小时一次；巡查记录要写明人员、时间、部位、内容、隐患和处理措施，巡查人员和主管签名。GB 25201-2010 规定巡查记录存档不少于一年。本文整理法规要点、记录怎么填、防火巡查和防火检查的区别，以及怎么让记录既合规又真实。",
 });

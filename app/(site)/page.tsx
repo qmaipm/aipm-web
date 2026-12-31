@@ -537,7 +537,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ⑨ 行业研究 */}
+      {/* ⑨ 知识中心（原行业研究） */}
       <section className="h-band mist" id="research">
         <div className="wrap">
           <div className="h-sechead">
@@ -554,7 +554,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <p className="h-cases-more light reveal"><Link href="/insights">查看全部研究 <ArrowR s={13} /></Link></p>
+          <p className="h-cases-more light reveal"><Link href="/insights">进入知识中心 <ArrowR s={13} /></Link></p>
         </div>
       </section>
 

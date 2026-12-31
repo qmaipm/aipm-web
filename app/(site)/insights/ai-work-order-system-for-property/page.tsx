@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "ai-work-order-system-for-property";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "物业工单系统带 AI 的有哪些？建单、跟进、分析怎么更自动 · 行业研究 | 启盟科技",
+  title: "物业工单系统带 AI 的有哪些？建单、跟进、分析怎么更自动 | 启盟科技",
   description:
     "物业工单系统最大的不满是不够自动：建单靠客服手录，跟进靠人记着催，分析靠月底导数。带 AI 的工单系统按 AI 接手的程度分三类：AI 客服接咨询、工单系统里的 AI 助手、AI 自动推进整张工单。本文说明三类各做到哪一步、适合谁，以及演示时要测的五件事。",
 });

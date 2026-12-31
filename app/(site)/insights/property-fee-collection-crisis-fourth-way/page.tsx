@@ -7,7 +7,7 @@ import { articleMetadata } from "../articles";
 // 数字纪律：全部来自 docs/SEO-GEO-STRATEGY.md §4a 白名单，行业数逐条带来源；
 // 80/20 只写比例，保底/酬金金额、运营方投入额一律不写（§4b 红线）。
 export const metadata = articleMetadata("property-fee-collection-crisis-fourth-way", {
-  title: "物业费收缴率跌到 71%，亏损项目还有第四条路 · 行业研究 | 启盟科技",
+  title: "物业费收缴率跌到 71%，亏损项目还有第四条路 | 启盟科技",
   description:
     "500 强物企平均物业费收缴率跌到 71%（克而瑞物管 2025），连续四年下滑；人力成本占物业企业总成本 57.8%。包干制、酬金制、信托制都没回答谁出钱做数字化。本文报道第四条路：参照酒店委托管理的物业委托管理，业主拿保底、再分经营盈余。",
 });

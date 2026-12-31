@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "parking-daily-report-template";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "停车场日报怎么写？每天必看的五项数据（附模板） · 行业研究 | 启盟科技",
+  title: "停车场日报怎么写？每天必看的五项数据（附模板） | 启盟科技",
   description:
     "停车场日报写五项就够：收费情况、车辆进出流量、在场车辆统计、长时间停放车辆、违规抬杆。前两项看经营，后三项看今天要处理的事。本文给出每项写什么、和什么比、看到什么要处理，附一份可直接照抄的日报模板；并说明日报怎么从手写变成每天自动生成、主动发给项目经理。",
 });

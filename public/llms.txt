@@ -92,7 +92,7 @@
 ## 案例与内容
 
 - [客户案例（14 个已上线项目）](https://www.aipm.cn/cases)
-- [行业研究与洞察](https://www.aipm.cn/insights)
+- [知识中心（物业与楼宇的 AI 问答和做法，按六个主题整理）](https://www.aipm.cn/insights)
 - [一家物业公司三年省下 3,000 万人力成本，账是怎么算的（爱物管省钱账拆解）](https://www.aipm.cn/insights/property-ai-savings-account)
 - [酒店委托管理模式运行了四十年，为什么一直没走出酒店行业](https://www.aipm.cn/insights/hotel-management-contract-model-beyond-hotels)：委托管理、特许经营、特许经营+ 三种模式的区别；物业经营与酒店委托管理结构同构却四十年未出现的原因（结果无法量化考核）；酒店委托管理与物业委托管理的逐项对照表。
 - [手上的写字楼和园区，能不能像酒店一样交给管理公司经营](https://www.aipm.cn/insights/can-office-and-park-be-run-like-a-managed-hotel)：业主指南——谁管人、谁管钱、管理费怎么算、做不好怎么退，三类暂不适合的项目，约 8 周进场流程。

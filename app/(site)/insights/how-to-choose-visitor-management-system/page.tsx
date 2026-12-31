@@ -8,7 +8,7 @@ import { articleMetadata } from "../articles";
 const SLUG = "how-to-choose-visitor-management-system";
 
 export const metadata = articleMetadata(SLUG, {
-  title: "访客管理系统怎么选？小区、园区、写字楼各看什么 · 行业研究 | 启盟科技",
+  title: "访客管理系统怎么选？小区、园区、写字楼各看什么 | 启盟科技",
   description:
     "选访客管理系统，先看场景：小区重在业主邀请与封闭管理，园区重在按企业、按区域授权，写字楼重在闸机与电梯联动。再看四件事：邀请是否足够简单、访客车能否一起放行、门禁设备坏了能否自动发现、人脸数据是否合规。本文给出三类场景的选型重点、四条通用标准和一份演示时可以照着问的清单。",
 });
